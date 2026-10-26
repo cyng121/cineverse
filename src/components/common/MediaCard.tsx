@@ -63,7 +63,7 @@ export default function MediaCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={handleClick}
-      className="block w-[130px] sm:w-[160px] md:w-[190px] lg:w-[215px] group select-none shrink-0"
+      className="block w-[120px] sm:w-[160px] md:w-[190px] lg:w-[215px] group select-none shrink-0"
     >
       <div
         className="relative rounded-md overflow-hidden bg-[#202020]"

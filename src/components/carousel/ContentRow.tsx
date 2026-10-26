@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import MediaCard from '@/components/common/MediaCard'
 import ExpandedPreviewCard, { type MediaItem } from '@/components/carousel/ExpandedPreviewCard'
+import HalloweenPumpkinLogo from '@/components/common/HalloweenPumpkinLogo'
 import type { Movie } from '@/types/movie'
 
 interface ContentRowProps {
@@ -170,14 +171,17 @@ export default function ContentRow({ title, items, mediaType }: ContentRowProps)
 
   return (
     <section className="relative w-full group/row">
-      {/* Section Title with 'See All >' on right matching reference UI */}
-      <div className="px-8 sm:px-12 md:px-16 lg:px-20 xl:px-24 mb-2.5 sm:mb-3 flex items-center justify-between">
-        <h2 className="text-base sm:text-lg md:text-xl font-bold text-white tracking-tight">
-          {title}
-        </h2>
+      {/* Section Title with Pumpkin Logo and 'See All >' */}
+      <div className="px-3 sm:px-8 md:px-12 lg:px-16 xl:px-24 mb-2 sm:mb-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <h2 className="text-base sm:text-lg md:text-xl font-bold text-white tracking-tight truncate">
+            {title}
+          </h2>
+          <HalloweenPumpkinLogo className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
+        </div>
         <Link
           to={explorePath}
-          className="text-xs sm:text-sm text-white/60 hover:text-white font-medium flex items-center gap-0.5 transition-colors cursor-pointer select-none"
+          className="text-xs sm:text-sm text-white/60 hover:text-white font-medium flex items-center gap-0.5 transition-colors cursor-pointer select-none shrink-0"
         >
           <span>See All</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -212,7 +216,7 @@ export default function ContentRow({ title, items, mediaType }: ContentRowProps)
         <div
           ref={scrollRef}
           onScroll={updateScrollState}
-          className="flex gap-2 sm:gap-2.5 md:gap-3 overflow-x-auto scrollbar-hide px-8 sm:px-12 md:px-16 lg:px-20 xl:px-24 py-2"
+          className="flex gap-2 sm:gap-2.5 md:gap-3 overflow-x-auto scrollbar-hide px-3 sm:px-8 md:px-12 lg:px-16 xl:px-24 py-2"
         >
           {items.map((item) => (
             <MediaCard

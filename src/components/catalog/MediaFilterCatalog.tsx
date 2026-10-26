@@ -124,14 +124,14 @@ function CatalogCard({
       </div>
 
       {/* Card Metadata */}
-      <div className="mt-2 px-0.5">
-        <p className="text-xs sm:text-sm font-semibold text-white/90 group-hover:text-white transition-colors truncate">
+      <div className="mt-1.5 sm:mt-2 px-0.5">
+        <p className="text-[11px] sm:text-xs md:text-sm font-semibold text-white/90 group-hover:text-white transition-colors truncate">
           {itemTitle}
         </p>
-        <div className="flex items-center justify-between mt-1 text-[11px] text-[#808080]">
+        <div className="flex items-center justify-between mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] text-[#808080]">
           <span>{year || '2026'}</span>
-          <span className="flex items-center gap-1 text-amber-400 font-semibold text-[11px]">
-            <Star className="w-3 h-3 fill-amber-400 text-amber-400 shrink-0" />
+          <span className="flex items-center gap-0.5 sm:gap-1 text-amber-400 font-semibold text-[10px] sm:text-[11px]">
+            <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-amber-400 text-amber-400 shrink-0" />
             <span>{rating}</span>
           </span>
         </div>
@@ -383,11 +383,11 @@ export default function MediaFilterCatalog({
   return (
     <div className="w-full">
       {/* ─── Top Filter Controls (Matching Reference Image) ─── */}
-      <div className="flex flex-col items-center justify-center mb-10 select-none">
-        <div className="flex flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-xl">
+      <div className="flex flex-col items-center justify-center mb-6 sm:mb-10 select-none px-4 sm:px-8 md:px-12">
+        <div className="flex flex-row items-stretch gap-2.5 sm:gap-4 w-full max-w-xl">
           {/* Type Dropdown */}
-          <div ref={typeDropdownRef} className="relative flex-1 max-w-[260px]">
-            <span className="block text-xs text-neutral-400 font-medium mb-1.5 pl-0.5">
+          <div ref={typeDropdownRef} className="relative flex-1 min-w-0">
+            <span className="block text-[11px] sm:text-xs text-neutral-400 font-medium mb-1 sm:mb-1.5 pl-0.5">
               Type
             </span>
             <button
@@ -395,17 +395,17 @@ export default function MediaFilterCatalog({
                 setTypeDropdownOpen(!typeDropdownOpen)
                 setGenreDropdownOpen(false)
               }}
-              className="w-full h-11 px-4 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
+              className="w-full h-10 sm:h-11 px-3 sm:px-4 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
             >
               <span className="truncate">{currentTypeLabel}</span>
               <ChevronDown
-                className={`w-4 h-4 text-neutral-400 shrink-0 ml-2 transition-transform duration-200 ${typeDropdownOpen ? 'rotate-180' : ''
+                className={`w-4 h-4 text-neutral-400 shrink-0 ml-1.5 sm:ml-2 transition-transform duration-200 ${typeDropdownOpen ? 'rotate-180' : ''
                   }`}
               />
             </button>
 
             {typeDropdownOpen && (
-              <div className="absolute left-0 right-0 top-full mt-2 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-60 overflow-y-auto">
+              <div className="absolute left-0 right-0 top-full mt-1.5 sm:mt-2 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-60 overflow-y-auto">
                 {typeOptions.map((option) => (
                   <button
                     key={option.id}
@@ -413,7 +413,7 @@ export default function MediaFilterCatalog({
                       setSelectedType(option.id)
                       setTypeDropdownOpen(false)
                     }}
-                    className={`w-full text-left px-4 py-2.5 text-sm transition-colors cursor-pointer ${selectedType === option.id
+                    className={`w-full text-left px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors cursor-pointer ${selectedType === option.id
                       ? 'bg-red-600/20 text-white font-semibold'
                       : 'text-neutral-300 hover:text-white hover:bg-white/5'
                       }`}
@@ -426,8 +426,8 @@ export default function MediaFilterCatalog({
           </div>
 
           {/* Genres Dropdown */}
-          <div ref={genreDropdownRef} className="relative flex-1 max-w-[260px]">
-            <span className="block text-xs text-neutral-400 font-medium mb-1.5 pl-0.5">
+          <div ref={genreDropdownRef} className="relative flex-1 min-w-0">
+            <span className="block text-[11px] sm:text-xs text-neutral-400 font-medium mb-1 sm:mb-1.5 pl-0.5">
               Genres
             </span>
             <button
@@ -435,7 +435,7 @@ export default function MediaFilterCatalog({
                 setGenreDropdownOpen(!genreDropdownOpen)
                 setTypeDropdownOpen(false)
               }}
-              className="w-full h-11 px-4 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
+              className="w-full h-10 sm:h-11 px-3 sm:px-4 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
             >
               <span
                 className={`truncate ${selectedGenre !== null ? 'text-white font-medium' : 'text-neutral-300'
@@ -444,19 +444,19 @@ export default function MediaFilterCatalog({
                 {currentGenreLabel}
               </span>
               <ChevronDown
-                className={`w-4 h-4 text-neutral-400 shrink-0 ml-2 transition-transform duration-200 ${genreDropdownOpen ? 'rotate-180' : ''
+                className={`w-4 h-4 text-neutral-400 shrink-0 ml-1.5 sm:ml-2 transition-transform duration-200 ${genreDropdownOpen ? 'rotate-180' : ''
                   }`}
               />
             </button>
 
             {genreDropdownOpen && (
-              <div className="absolute left-0 right-0 top-full mt-2 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-64 overflow-y-auto">
+              <div className="absolute left-0 right-0 top-full mt-1.5 sm:mt-2 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-56 sm:max-h-64 overflow-y-auto">
                 <button
                   onClick={() => {
                     setSelectedGenre(null)
                     setGenreDropdownOpen(false)
                   }}
-                  className={`w-full text-left px-4 py-2.5 text-sm transition-colors cursor-pointer ${selectedGenre === null
+                  className={`w-full text-left px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors cursor-pointer ${selectedGenre === null
                     ? 'bg-red-600/20 text-white font-semibold'
                     : 'text-neutral-300 hover:text-white hover:bg-white/5'
                     }`}
@@ -470,7 +470,7 @@ export default function MediaFilterCatalog({
                       setSelectedGenre(genre.id)
                       setGenreDropdownOpen(false)
                     }}
-                    className={`w-full text-left px-4 py-2.5 text-sm transition-colors cursor-pointer ${selectedGenre === genre.id
+                    className={`w-full text-left px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors cursor-pointer ${selectedGenre === genre.id
                       ? 'bg-red-600/20 text-white font-semibold'
                       : 'text-neutral-300 hover:text-white hover:bg-white/5'
                       }`}
@@ -484,7 +484,7 @@ export default function MediaFilterCatalog({
         </div>
 
         {/* Reset Filters Button */}
-        <div className="mt-3.5">
+        <div className="mt-3 sm:mt-3.5">
           <button
             onClick={handleResetFilters}
             className="px-4 py-1.5 rounded-md bg-[#2b2b2b] hover:bg-[#363636] active:bg-[#222222] text-xs font-medium text-white/80 hover:text-white border border-white/5 transition-all cursor-pointer shadow-sm"
@@ -496,12 +496,12 @@ export default function MediaFilterCatalog({
 
       {/* ─── Media Grid (Matching Reference Image) ─── */}
       {isLoading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 sm:gap-4 md:gap-4.5 lg:gap-5 px-8 sm:px-12 md:px-16 lg:px-20 xl:px-24">
+        <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-2 sm:gap-3.5 md:gap-4 lg:gap-5 px-2.5 sm:px-8 md:px-12 lg:px-16 xl:px-24">
           {Array.from({ length: 18 }).map((_, i) => (
             <div key={i} className="animate-pulse">
-              <div className="aspect-[2/3] bg-white/5 rounded-md mb-2.5" />
-              <div className="h-4 w-3/4 bg-white/5 rounded mb-1.5" />
-              <div className="h-3 w-1/2 bg-white/5 rounded" />
+              <div className="aspect-[2/3] bg-white/5 rounded-md mb-2" />
+              <div className="h-3.5 sm:h-4 w-3/4 bg-white/5 rounded mb-1" />
+              <div className="h-2.5 sm:h-3 w-1/2 bg-white/5 rounded" />
             </div>
           ))}
         </div>
@@ -527,7 +527,7 @@ export default function MediaFilterCatalog({
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 sm:gap-4 md:gap-4.5 lg:gap-5 px-8 sm:px-12 md:px-16 lg:px-20 xl:px-24">
+          <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-2 sm:gap-3.5 md:gap-4 lg:gap-5 px-2.5 sm:px-8 md:px-12 lg:px-16 xl:px-24">
             {items.map((item) => (
               <CatalogCard
                 key={item.id}

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import HeroSection from '@/components/hero/HeroSection'
 import ContentRow from '@/components/carousel/ContentRow'
 import { HeroSkeleton, ContentRowSkeleton } from '@/components/feedback/Skeletons'
+import SpiderWebCorners from '@/components/common/SpiderWebCorners'
 import { getTrendingMovies, getPopularMovies, getTopRatedMovies, getNowPlayingMovies } from '@/services/movies/movieService'
 import { getTrendingTVShows, getPopularTVShows } from '@/services/tv/tvService'
 import type { Movie } from '@/types/movie'
@@ -20,6 +21,18 @@ export default function HomePage() {
   const [data, setData] = useState<HomeData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  // Ensure clean body state if halloween.js previously added elements
+  useEffect(() => {
+    document.body.classList.remove(
+      'halloween',
+      'halloween-screen-left-top',
+      'halloween-screen-right-top',
+      'halloween-screen-left-bottom',
+      'halloween-screen-right-bottom'
+    )
+    document.querySelectorAll('.halloween-page-layer, #halloween-styles').forEach(el => el.remove())
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -97,6 +110,9 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#141414] overflow-x-hidden">
+      {/* Halloween Theme: Top-Left and Bottom-Right Webs */}
+      <SpiderWebCorners />
+
       {/* Netflix Hero Billboard */}
       <HeroSection movies={data.trendingMovies} />
 

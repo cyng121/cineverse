@@ -16,7 +16,7 @@ const ANIME_TYPE_OPTIONS: FilterOption[] = [
 
 export default function AnimePage() {
   return (
-    <main className="min-h-screen bg-[#141414] pt-24 sm:pt-28 pb-24">
+    <main className="min-h-screen bg-[#141414] pt-20 sm:pt-24 md:pt-28 pb-24">
       <MediaFilterCatalog
         mediaType="tv"
         genres={ANIME_GENRES}

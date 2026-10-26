@@ -46,7 +46,7 @@ export function ContentRowSkeleton() {
       <div className="h-6 w-48 rounded bg-white/10 mb-3 animate-pulse" />
       <div className="flex gap-2 sm:gap-2.5 md:gap-3 overflow-hidden py-2">
         {Array.from({ length: 7 }).map((_, i) => (
-          <div key={i} className="shrink-0 w-[130px] sm:w-[160px] md:w-[190px] lg:w-[215px]">
+          <div key={i} className="shrink-0 w-[120px] sm:w-[160px] md:w-[190px] lg:w-[215px]">
             <div className="aspect-[2/3] rounded-md bg-white/10 animate-pulse" />
             <div className="mt-2 space-y-1">
               <div className="h-3.5 w-3/4 rounded bg-white/10 animate-pulse" />

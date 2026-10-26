@@ -4,7 +4,6 @@ import {
   Home,
   Tv,
   Film,
-  Sparkles,
   Flame,
   Search,
   Settings,
@@ -14,12 +13,13 @@ import {
   X,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { AnimeIcon } from '@/components/navigation/Dock'
 
 const NAV_LINKS = [
   { label: 'Home', path: '/', icon: Home },
   { label: 'TV Shows', path: '/tv', icon: Tv },
   { label: 'Movies', path: '/movies', icon: Film },
-  { label: 'Anime', path: '/anime', icon: Sparkles },
+  { label: 'Anime', path: '/anime', icon: AnimeIcon },
   { label: 'Upcoming & New', path: '/trending', icon: Flame },
 ]
 

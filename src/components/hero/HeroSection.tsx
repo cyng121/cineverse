@@ -60,7 +60,7 @@ export default function HeroSection({ movies, items, mediaType }: HeroSectionPro
   const detailsUrl = itemMediaType === 'movie' ? `/movies/${current.id}` : `/tv/${current.id}`
 
   return (
-    <section className="relative w-full h-screen min-h-[640px] overflow-hidden select-none">
+    <section className="relative w-full h-[85vh] sm:h-screen min-h-[500px] sm:min-h-[640px] overflow-hidden select-none">
       {/* Full-Screen Billboard Backdrop */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -90,7 +90,7 @@ export default function HeroSection({ movies, items, mediaType }: HeroSectionPro
       <div className="absolute inset-x-0 bottom-0 h-64 sm:h-80 md:h-96 bg-gradient-to-t from-[#141414] via-[#141414]/85 via-40% to-transparent pointer-events-none" />
 
       {/* ─── Hero Content: Vertically anchored in the lower-third with comfortable bottom padding (bottom-16 / bottom-20 / bottom-24) ─── */}
-      <div className="absolute bottom-16 sm:bottom-20 md:bottom-24 left-0 right-0 px-8 sm:px-12 md:px-16 lg:px-20 xl:px-24 pointer-events-none z-10">
+      <div className="absolute bottom-20 sm:bottom-20 md:bottom-24 left-0 right-0 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 pointer-events-none z-10">
         <div className="max-w-xl md:max-w-2xl pointer-events-auto">
           <AnimatePresence mode="wait">
             <motion.div

@@ -135,12 +135,12 @@ export default function SearchResultsGrid({
   // ─── Loading Skeletons ──────────────────────────────────────
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6 pt-4">
+      <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-4 md:gap-6 pt-4">
         {Array.from({ length: 12 }).map((_, i) => (
-          <div key={i} className="flex flex-col gap-2">
-            <div className="aspect-[2/3] w-full rounded-lg bg-white/5 animate-pulse" />
-            <div className="h-4 w-3/4 rounded bg-white/10 animate-pulse mt-1" />
-            <div className="h-3 w-1/3 rounded bg-white/5 animate-pulse" />
+          <div key={i} className="flex flex-col gap-1.5 sm:gap-2">
+            <div className="aspect-[2/3] w-full rounded-md sm:rounded-lg bg-white/5 animate-pulse" />
+            <div className="h-3.5 sm:h-4 w-3/4 rounded bg-white/10 animate-pulse mt-1" />
+            <div className="h-2.5 sm:h-3 w-1/3 rounded bg-white/5 animate-pulse" />
           </div>
         ))}
       </div>
@@ -176,7 +176,7 @@ export default function SearchResultsGrid({
   // ─── Results Grid ──────────────────────────────────────────
   return (
     <div className="relative pt-2">
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6">
+      <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-4 md:gap-6">
         {items.map((item) => (
           <SearchResultCard
             key={`${item.media_type}-${item.id}`}

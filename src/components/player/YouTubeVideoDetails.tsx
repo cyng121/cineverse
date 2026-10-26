@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { getMediaLogo } from '@/services/api/logoService'
 import { tmdbImage } from '@/services/api/client'
+import HalloweenPumpkinLogo from '@/components/common/HalloweenPumpkinLogo'
 import type { MovieDetails } from '@/types/movie'
 import type { TVShowDetails } from '@/types/tv'
 
@@ -167,6 +168,9 @@ export default function YouTubeVideoDetails({
 
         {/* Right Side: Action Buttons */}
         <div className="flex items-center gap-2">
+          {/* Halloween Pumpkin Logo left of watchlist */}
+          <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+
           {/* Watchlist Button */}
           <button
             onClick={onToggleWatchlist}

@@ -102,11 +102,11 @@ export default function SearchResultCard({
       </div>
 
       {/* Info bottom text */}
-      <div className="mt-2.5 px-0.5">
-        <h3 className="text-xs sm:text-sm font-semibold text-white/95 group-hover:text-white transition-colors truncate">
+      <div className="mt-1.5 sm:mt-2.5 px-0.5">
+        <h3 className="text-[11px] sm:text-xs md:text-sm font-semibold text-white/95 group-hover:text-white transition-colors truncate">
           {item.title}
         </h3>
-        <div className="flex items-center justify-between mt-1 text-[11px] text-[#808080]">
+        <div className="flex items-center justify-between mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] text-[#808080]">
           <span>{year || '2026'}</span>
           <span className="capitalize text-white/40">{item.original_language?.toUpperCase() || 'EN'}</span>
         </div>

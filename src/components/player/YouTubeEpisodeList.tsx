@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ChevronDown, Play, Clock } from 'lucide-react'
 import { tmdbImage } from '@/services/api/client'
+import HalloweenPumpkinLogo from '@/components/common/HalloweenPumpkinLogo'
 import type { Season, Episode } from '@/types/tv'
 
 interface YouTubeEpisodeListProps {
@@ -45,43 +46,47 @@ export default function YouTubeEpisodeList({
             Episodes
           </span>
 
-          <div className="relative">
-            <button
-              onClick={() => setSeasonDropdownOpen(!seasonDropdownOpen)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-            >
-              <span>Season {currentSeasonNumber}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 text-white/70 transition-transform ${
-                  seasonDropdownOpen ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
+          <div className="flex items-center gap-2">
+            <div className="relative">
+              <button
+                onClick={() => setSeasonDropdownOpen(!seasonDropdownOpen)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+              >
+                <span>Season {currentSeasonNumber}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-white/70 transition-transform ${
+                    seasonDropdownOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
 
-            {/* Dropdown Menu */}
-            {seasonDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-48 bg-[#202020] border border-white/15 rounded-xl shadow-2xl py-1 z-30 overflow-hidden">
-                {validSeasons.map((s) => (
-                  <button
-                    key={s.id}
-                    onClick={() => {
-                      onSelectSeason(s.season_number)
-                      setSeasonDropdownOpen(false)
-                    }}
-                    className={`w-full text-left px-3.5 py-2 text-xs transition-colors cursor-pointer flex items-center justify-between ${
-                      s.season_number === currentSeasonNumber
-                        ? 'bg-[#E50914] text-white font-bold'
-                        : 'text-white/80 hover:bg-white/10'
-                    }`}
-                  >
-                    <span>{s.name}</span>
-                    <span className="text-[11px] opacity-70">
-                      {s.episode_count} eps
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
+              {/* Dropdown Menu */}
+              {seasonDropdownOpen && (
+                <div className="absolute top-full left-0 mt-2 w-48 bg-[#202020] border border-white/15 rounded-xl shadow-2xl py-1 z-30 overflow-hidden">
+                  {validSeasons.map((s) => (
+                    <button
+                      key={s.id}
+                      onClick={() => {
+                        onSelectSeason(s.season_number)
+                        setSeasonDropdownOpen(false)
+                      }}
+                      className={`w-full text-left px-3.5 py-2 text-xs transition-colors cursor-pointer flex items-center justify-between ${
+                        s.season_number === currentSeasonNumber
+                          ? 'bg-[#E50914] text-white font-bold'
+                          : 'text-white/80 hover:bg-white/10'
+                      }`}
+                    >
+                      <span>{s.name}</span>
+                      <span className="text-[11px] opacity-70">
+                        {s.episode_count} eps
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
           </div>
         </div>
 

@@ -1,10 +1,12 @@
 import { Outlet } from 'react-router-dom'
 import Navbar from '@/components/navigation/Navbar'
+import Dock from '@/components/navigation/Dock'
 import Footer from '@/components/layout/Footer'
 
 /**
  * Root layout shell shared by all routes.
  * Standard top header navbar with full-width content.
+ * Mobile/tablet bottom dock for quick navigation.
  */
 export default function RootLayout() {
   return (
@@ -19,6 +21,9 @@ export default function RootLayout() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Mobile/Tablet Bottom Dock */}
+      <Dock />
     </div>
   )
 }
