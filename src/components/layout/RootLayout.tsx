@@ -1,0 +1,24 @@
+import { Outlet } from 'react-router-dom'
+import Navbar from '@/components/navigation/Navbar'
+import Footer from '@/components/layout/Footer'
+
+/**
+ * Root layout shell shared by all routes.
+ * Standard top header navbar with full-width content.
+ */
+export default function RootLayout() {
+  return (
+    <div className="min-h-screen bg-[#141414] text-white flex flex-col">
+      {/* Fixed Top Header Navbar */}
+      <Navbar />
+
+      {/* Main Content Area */}
+      <main className="flex-1 w-full min-w-0">
+        <Outlet />
+      </main>
+
+      {/* Footer */}
+      <Footer />
+    </div>
+  )
+}

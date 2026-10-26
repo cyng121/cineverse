@@ -1,0 +1,38 @@
+import MediaFilterCatalog, { type GenreOption, type FilterOption } from '@/components/catalog/MediaFilterCatalog'
+
+const TV_GENRES: GenreOption[] = [
+  { id: 10759, name: 'Action & Adventure' },
+  { id: 16, name: 'Animation' },
+  { id: 35, name: 'Comedy' },
+  { id: 80, name: 'Crime' },
+  { id: 99, name: 'Documentary' },
+  { id: 18, name: 'Drama' },
+  { id: 10751, name: 'Family' },
+  { id: 10762, name: 'Kids' },
+  { id: 9648, name: 'Mystery' },
+  { id: 10764, name: 'Reality' },
+  { id: 10765, name: 'Sci-Fi & Fantasy' },
+  { id: 10768, name: 'War & Politics' },
+  { id: 37, name: 'Western' },
+]
+
+const TV_TYPE_OPTIONS: FilterOption[] = [
+  { id: 'discover', label: 'Discover' },
+  { id: 'popular', label: 'Popular' },
+  { id: 'top_rated', label: 'Top Rated' },
+  { id: 'trending', label: 'Trending' },
+  { id: 'airing_today', label: 'Airing Today' },
+]
+
+export default function TVShowsPage() {
+  return (
+    <main className="min-h-screen bg-[#141414] pt-24 sm:pt-28 pb-24">
+      <MediaFilterCatalog
+        mediaType="tv"
+        genres={TV_GENRES}
+        typeOptions={TV_TYPE_OPTIONS}
+        defaultType="discover"
+      />
+    </main>
+  )
+}
