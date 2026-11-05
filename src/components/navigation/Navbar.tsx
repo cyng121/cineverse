@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Search, ChevronDown, Menu, X, Snowflake } from 'lucide-react'
 import SantaHat from '@/components/common/SantaHat'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
+import { getCurrentUser, onAuthStateChange, signOut, type AuthUser } from '@/services/auth/authService'
 
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
@@ -19,6 +20,13 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
+  const [user, setUser] = useState<AuthUser | null>(() => getCurrentUser())
+
+  useEffect(() => {
+    return onAuthStateChange((newUser) => {
+      setUser(newUser)
+    })
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -96,8 +104,14 @@ export default function Navbar() {
               className="flex items-center gap-2 group cursor-pointer focus:outline-none"
               aria-label="User profile"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#E50914] via-[#7F1D1D] to-[#1E3A8A] flex items-center justify-center text-[#F8FAFC] text-xs font-black shadow-md border border-white/20 ring-2 ring-transparent group-hover:ring-white/40 transition-all">
-                C
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#E50914] via-[#7F1D1D] to-[#1E3A8A] flex items-center justify-center text-[#F8FAFC] text-xs font-black shadow-md border border-white/20 ring-2 ring-transparent group-hover:ring-white/40 transition-all overflow-hidden">
+                {user?.avatarUrl ? (
+                  <img src={user.avatarUrl} alt={user.username} className="w-full h-full object-cover" />
+                ) : user?.username ? (
+                  user.username[0].toUpperCase()
+                ) : (
+                  'C'
+                )}
               </div>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-white/80 group-hover:text-white transition-transform duration-200 ${
@@ -114,8 +128,24 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.95 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 mt-3 w-44 rounded-md bg-[#191919] border border-white/10 shadow-2xl py-2 z-50 text-sm"
+                  className="absolute right-0 mt-3 w-52 rounded-lg bg-[#191919] border border-white/10 shadow-2xl py-2 z-50 text-sm overflow-hidden"
                 >
+                  {user ? (
+                    <div className="px-4 py-2 border-b border-white/10">
+                      <p className="text-[11px] text-neutral-400">Signed in as</p>
+                      <p className="text-xs font-semibold text-white truncate">{user.username}</p>
+                    </div>
+                  ) : (
+                    <div className="p-2 border-b border-white/10">
+                      <Link
+                        to="/auth"
+                        className="w-full px-3 py-1.5 rounded-md bg-[#E50914] hover:bg-[#d00812] text-white text-xs font-semibold flex items-center justify-center transition-colors shadow-sm"
+                      >
+                        Sign In / Register
+                      </Link>
+                    </div>
+                  )}
+
                   <Link
                     to="/profile"
                     className="block px-4 py-2 text-[#e5e5e5] hover:text-white hover:bg-white/10 transition-colors"
@@ -148,6 +178,18 @@ export default function Navbar() {
                       {isChristmas ? 'ON' : 'OFF'}
                     </span>
                   </button>
+
+                  {user && (
+                    <button
+                      onClick={() => {
+                        signOut()
+                        setProfileDropdownOpen(false)
+                      }}
+                      className="w-full text-left px-4 py-2 text-xs text-red-400 hover:text-red-300 hover:bg-white/5 transition-colors border-t border-white/5 cursor-pointer"
+                    >
+                      Sign Out
+                    </button>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
