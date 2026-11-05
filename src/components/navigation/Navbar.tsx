@@ -5,6 +5,7 @@ import { Search, ChevronDown, Menu, X, Snowflake } from 'lucide-react'
 import SantaHat from '@/components/common/SantaHat'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
 import { getCurrentUser, onAuthStateChange, signOut, type AuthUser } from '@/services/auth/authService'
+import { isVideoMedia } from '@/utils/mediaStorage'
 
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
@@ -106,7 +107,18 @@ export default function Navbar() {
             >
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#E50914] via-[#7F1D1D] to-[#1E3A8A] flex items-center justify-center text-[#F8FAFC] text-xs font-black shadow-md border border-white/20 ring-2 ring-transparent group-hover:ring-white/40 transition-all overflow-hidden">
                 {user?.avatarUrl ? (
-                  <img src={user.avatarUrl} alt={user.username} className="w-full h-full object-cover" />
+                  isVideoMedia(user.avatarUrl) ? (
+                    <video
+                      src={user.avatarUrl}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover pointer-events-none"
+                    />
+                  ) : (
+                    <img src={user.avatarUrl} alt={user.username} className="w-full h-full object-cover" />
+                  )
                 ) : user?.username ? (
                   user.username[0].toUpperCase()
                 ) : (

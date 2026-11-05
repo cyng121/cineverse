@@ -5,8 +5,10 @@ import {
   Trash2,
   Clock,
   Bookmark,
+  Heart,
   Camera,
   Image as ImageIcon,
+  Sparkles,
   Check,
   X,
   LogOut,
@@ -36,9 +38,18 @@ import {
   syncWatchlistFromSupabase,
   type WatchlistItem,
 } from '@/services/database/watchlistService'
+import {
+  getFavorites,
+  removeFromFavorites,
+  clearFavorites,
+  subscribeFavorites,
+  syncFavoritesFromSupabase,
+  type FavoriteItem,
+} from '@/services/database/favoritesService'
 import { tmdbImage } from '@/services/api/client'
+import { isVideoMedia } from '@/utils/mediaStorage'
 
-type ProfileTab = 'history' | 'watchlist'
+type ProfileTab = 'history' | 'watchlist' | 'favorites'
 
 export default function ProfilePage() {
   const navigate = useNavigate()

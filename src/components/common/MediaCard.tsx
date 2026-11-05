@@ -1,9 +1,14 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { useRef, useState } from 'react'
-import { Star } from 'lucide-react'
+import { useRef, useState, useEffect } from 'react'
+import { Star, Heart } from 'lucide-react'
 import { tmdbImage } from '@/services/api/client'
 import type { MediaItem } from '@/components/carousel/ExpandedPreviewCard'
+import {
+  isFavorite,
+  toggleFavorite,
+  subscribeFavorites,
+} from '@/services/database/favoritesService'
 
 interface MediaCardProps {
   id: number
@@ -31,9 +36,34 @@ export default function MediaCard({
   onCardTap,
 }: MediaCardProps) {
   const [isHovered, setIsHovered] = useState(false)
+  const [isFav, setIsFav] = useState(() => isFavorite(id, mediaType))
   const cardRef = useRef<HTMLAnchorElement>(null)
   const year = releaseDate ? new Date(releaseDate).getFullYear() : null
   const detailPath = mediaType === 'movie' ? `/movies/${id}` : `/tv/${id}`
+
+  // Keep favorite state synchronized with database/storage
+  useEffect(() => {
+    const unsub = subscribeFavorites(() => {
+      setIsFav(isFavorite(id, mediaType))
+    })
+    return unsub
+  }, [id, mediaType])
+
+  const handleFavoriteToggle = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    const newState = toggleFavorite({
+      id,
+      title,
+      poster_path: posterPath,
+      backdrop_path: item?.backdrop_path || null,
+      vote_average: voteAverage,
+      release_date: releaseDate,
+      media_type: mediaType,
+      overview: item?.overview,
+    })
+    setIsFav(newState)
+  }
 
   const handleMouseEnter = () => {
     setIsHovered(true)
@@ -111,6 +141,25 @@ export default function MediaCard({
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* Favorite Heart Button reflecting current user state */}
+          <button
+            type="button"
+            onClick={handleFavoriteToggle}
+            className={`absolute top-2 right-2 z-30 p-1.5 sm:p-2 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-md ${
+              isFav
+                ? 'bg-black/70 text-red-500 border border-red-500/50 scale-100 opacity-100'
+                : 'bg-black/45 text-white/80 hover:text-white hover:bg-black/75 border border-white/20 opacity-0 group-hover:opacity-100'
+            } active:scale-90`}
+            aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'}
+            title={isFav ? 'Favorited' : 'Add to favorites'}
+          >
+            <Heart
+              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 ${
+                isFav ? 'fill-red-500 text-red-500 scale-110' : ''
+              }`}
+            />
+          </button>
 
           {/* Subtle animated outline border on hover (#E5E7EB, 3px solid, no glow, no shadow) */}
           <div

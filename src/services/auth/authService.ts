@@ -12,17 +12,42 @@ export interface AuthUser {
   sessionId?: string
 }
 
+import { getMediaItem, saveMediaItem, deleteMediaItem } from '@/utils/mediaStorage'
+
 const STORAGE_KEY = 'cineverse_auth_user'
+
+let cachedUser: AuthUser | null = null
 
 type AuthListener = (user: AuthUser | null) => void
 const listeners: Set<AuthListener> = new Set()
 
+// Load high-quality media from IndexedDB on startup if available
+if (typeof window !== 'undefined') {
+  Promise.all([
+    getMediaItem('cineverse_avatar_hq'),
+    getMediaItem('cineverse_banner_hq'),
+  ]).then(([avatarHq, bannerHq]) => {
+    const current = getCurrentUser()
+    if (current && (avatarHq || bannerHq)) {
+      const merged: AuthUser = {
+        ...current,
+        avatarUrl: avatarHq || current.avatarUrl,
+        bannerUrl: bannerHq || current.bannerUrl,
+      }
+      cachedUser = merged
+      notify(merged)
+    }
+  }).catch(() => {})
+}
+
 export function getCurrentUser(): AuthUser | null {
+  if (cachedUser) return cachedUser
   if (typeof window === 'undefined') return null
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return null
-    return JSON.parse(raw) as AuthUser
+    cachedUser = JSON.parse(raw) as AuthUser
+    return cachedUser
   } catch {
     return null
   }
@@ -36,6 +61,7 @@ export function onAuthStateChange(callback: AuthListener): () => void {
 }
 
 function notify(user: AuthUser | null) {
+  cachedUser = user
   listeners.forEach((fn) => fn(user))
 }
 
@@ -137,8 +163,31 @@ export function updateUserProfile(updates: Partial<AuthUser>): AuthUser | null {
     ...updates,
   }
 
+  // Handle high quality media in IndexedDB
+  if (updates.avatarUrl !== undefined) {
+    if (updates.avatarUrl) {
+      saveMediaItem('cineverse_avatar_hq', updates.avatarUrl).catch(() => {})
+    } else {
+      deleteMediaItem('cineverse_avatar_hq').catch(() => {})
+    }
+  }
+
+  if (updates.bannerUrl !== undefined) {
+    if (updates.bannerUrl) {
+      saveMediaItem('cineverse_banner_hq', updates.bannerUrl).catch(() => {})
+    } else {
+      deleteMediaItem('cineverse_banner_hq').catch(() => {})
+    }
+  }
+
+  // Save lightweight version to localStorage to avoid QuotaExceededError
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
+    const forStorage = {
+      ...updated,
+      avatarUrl: updated.avatarUrl?.startsWith('data:') && updated.avatarUrl.length > 200000 ? 'idb:avatar' : updated.avatarUrl,
+      bannerUrl: updated.bannerUrl?.startsWith('data:') && updated.bannerUrl.length > 200000 ? 'idb:banner' : updated.bannerUrl,
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(forStorage))
   } catch {
     // Ignore storage quota errors
   }
@@ -150,6 +199,8 @@ export function updateUserProfile(updates: Partial<AuthUser>): AuthUser | null {
 export function signOut(): void {
   try {
     localStorage.removeItem(STORAGE_KEY)
+    deleteMediaItem('cineverse_avatar_hq').catch(() => {})
+    deleteMediaItem('cineverse_banner_hq').catch(() => {})
   } catch {
     // Ignore storage errors
   }

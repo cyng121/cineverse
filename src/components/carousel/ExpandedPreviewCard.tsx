@@ -2,7 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Plus, Check, Info, X } from 'lucide-react'
+import { Plus, Check, Info, X, Heart } from 'lucide-react'
 import { tmdbBackdrop, tmdbImage } from '@/services/api/client'
 import { getMediaLogo, getCachedMediaLogo } from '@/services/api/logoService'
 import { MOVIE_GENRES, TV_GENRES } from '@/constants'
@@ -12,6 +12,11 @@ import {
   toggleWatchlist,
   subscribeWatchlist,
 } from '@/services/database/watchlistService'
+import {
+  isFavorite,
+  toggleFavorite,
+  subscribeFavorites,
+} from '@/services/database/favoritesService'
 import type { Movie } from '@/types/movie'
 import type { TVShow } from '@/types/tv'
 
@@ -43,13 +48,20 @@ export default function ExpandedPreviewCard({
   // Synchronous cache lookup so cached logos display immediately on frame 0
   const [logoUrl, setLogoUrl] = useState<string | null>(() => getCachedMediaLogo(mediaType, item.id) ?? null)
   const [inWatchlist, setInWatchlist] = useState(() => isInWatchlist(item.id, mediaType))
+  const [isFav, setIsFav] = useState(() => isFavorite(item.id, mediaType))
 
-  // Sync watchlist status when external updates occur
+  // Sync watchlist & favorites status when external updates occur
   useEffect(() => {
-    const unsubscribe = subscribeWatchlist(() => {
+    const unsubWatchlist = subscribeWatchlist(() => {
       setInWatchlist(isInWatchlist(item.id, mediaType))
     })
-    return unsubscribe
+    const unsubFavorites = subscribeFavorites(() => {
+      setIsFav(isFavorite(item.id, mediaType))
+    })
+    return () => {
+      unsubWatchlist()
+      unsubFavorites()
+    }
   }, [item.id, mediaType])
 
   const [coords, setCoords] = useState<{
@@ -167,6 +179,22 @@ export default function ExpandedPreviewCard({
     })
   }
 
+  const handleFavoriteToggle = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    const newState = toggleFavorite({
+      id: item.id,
+      title,
+      poster_path: item.poster_path,
+      backdrop_path: item.backdrop_path,
+      vote_average: item.vote_average,
+      release_date: date,
+      media_type: mediaType,
+      overview: item.overview,
+    })
+    setIsFav(newState)
+  }
+
   const backdropSrc = item.backdrop_path
     ? tmdbBackdrop(item.backdrop_path)
     : item.poster_path
@@ -242,10 +270,22 @@ export default function ExpandedPreviewCard({
 
                 <button
                   onClick={handleWatchlistToggle}
-                  className="w-10 h-10 rounded-full border border-white/30 bg-white/10 text-white flex items-center justify-center"
+                  className="w-10 h-10 rounded-full border border-white/30 bg-white/10 text-white flex items-center justify-center cursor-pointer"
                   aria-label="Watchlist"
+                  title="Watchlist"
                 >
                   {inWatchlist ? <Check className="w-4 h-4 text-[#46d369]" /> : <Plus className="w-4 h-4" />}
+                </button>
+
+                <button
+                  onClick={handleFavoriteToggle}
+                  className={`w-10 h-10 rounded-full border border-white/30 bg-white/10 flex items-center justify-center transition-colors cursor-pointer ${
+                    isFav ? 'text-red-500 fill-red-500 border-red-500/50' : 'text-white'
+                  }`}
+                  aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'}
+                  title={isFav ? 'Favorited' : 'Add to favorites'}
+                >
+                  <Heart className={`w-4 h-4 ${isFav ? 'fill-red-500 text-red-500' : ''}`} />
                 </button>
 
                 <Link
@@ -386,6 +426,20 @@ export default function ExpandedPreviewCard({
                   ) : (
                     <Plus className="w-3.5 h-3.5" />
                   )}
+                </button>
+
+                {/* Favorite Heart Button */}
+                <button
+                  onClick={handleFavoriteToggle}
+                  className={`w-7 h-7 rounded-full border transition cursor-pointer flex items-center justify-center active:scale-95 ${
+                    isFav
+                      ? 'border-red-500/60 bg-red-950/60 text-red-500'
+                      : 'border-white/40 bg-neutral-800/80 hover:bg-neutral-700/80 hover:border-white text-white'
+                  }`}
+                  title={isFav ? 'Favorited' : 'Add to Favorites'}
+                  aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'}
+                >
+                  <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-red-500 text-red-500' : ''}`} />
                 </button>
               </div>
 

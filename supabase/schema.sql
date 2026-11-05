@@ -60,3 +60,33 @@ ON public.watchlist
 FOR ALL
 USING (true)
 WITH CHECK (true);
+
+
+-- 3. Create Favorites Table
+CREATE TABLE IF NOT EXISTS public.favorites (
+    id BIGSERIAL PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    media_id BIGINT NOT NULL,
+    media_type TEXT NOT NULL CHECK (media_type IN ('movie', 'tv')),
+    title TEXT NOT NULL,
+    poster_path TEXT,
+    backdrop_path TEXT,
+    vote_average NUMERIC DEFAULT 0,
+    release_date TEXT,
+    overview TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    CONSTRAINT unique_user_favorite UNIQUE (user_id, media_id, media_type)
+);
+
+-- Index for fast user favorites queries
+CREATE INDEX IF NOT EXISTS idx_favorites_user ON public.favorites (user_id, created_at DESC);
+
+-- Enable RLS and open policies for anon key
+ALTER TABLE public.favorites ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Allow anon and authenticated all on favorites"
+ON public.favorites
+FOR ALL
+USING (true)
+WITH CHECK (true);
+
