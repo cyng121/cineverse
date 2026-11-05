@@ -32,6 +32,7 @@ export default function TVShowsPage() {
         genres={TV_GENRES}
         typeOptions={TV_TYPE_OPTIONS}
         defaultType="discover"
+        pageTitle="TV Shows"
       />
     </main>
   )

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Star } from 'lucide-react'
 import { tmdbImage } from '@/services/api/client'
-import HalloweenPumpkinLogo from '@/components/common/HalloweenPumpkinLogo'
+import { ChristmasGiftIcon } from '@/components/common/ChristmasIcons'
 import type { Movie } from '@/types/movie'
 import type { TVShow } from '@/types/tv'
 
@@ -33,7 +33,7 @@ export default function YouTubeUpNextList({
           <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
             Up Next
           </h3>
-          <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+          <ChristmasGiftIcon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
         </div>
         <span className="text-[11px] text-white/50 font-medium">
           {displayItems.length} videos

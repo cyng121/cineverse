@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Home, Tv, Film, Flame, Search } from 'lucide-react'
+import useChristmasTheme from '@/hooks/useChristmasTheme'
 
 // Anime-inspired icon component using '仝' glyph
 export function AnimeIcon({ className }: { className?: string; strokeWidth?: number }) {
@@ -30,15 +31,16 @@ const DOCK_ITEMS = [
  */
 export default function Dock() {
   const location = useLocation()
+  const { isChristmas } = useChristmasTheme()
 
   return (
     <nav
-      className="
+      className={`
         md:hidden fixed bottom-0 left-0 right-0 z-50
         bg-[#0a0a0a]/85 backdrop-blur-2xl
-        border-t border-white/[0.08]
+        border-t ${isChristmas ? 'border-white/15 shadow-[0_-4px_24px_rgba(229,9,20,0.15)]' : 'border-white/[0.08]'}
         safe-area-bottom
-      "
+      `}
       role="navigation"
       aria-label="Mobile navigation dock"
     >

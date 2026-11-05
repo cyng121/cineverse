@@ -37,6 +37,7 @@ export default function MoviesPage() {
         genres={MOVIE_GENRES}
         typeOptions={MOVIE_TYPE_OPTIONS}
         defaultType="discover"
+        pageTitle="Movies"
       />
     </main>
   )

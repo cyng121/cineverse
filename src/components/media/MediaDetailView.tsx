@@ -22,7 +22,7 @@ import SeasonEpisodeSelector from '@/components/media/SeasonEpisodeSelector'
 import CastRow from '@/components/media/CastRow'
 import MediaCard from '@/components/common/MediaCard'
 import ExpandedPreviewCard, { type MediaItem } from '@/components/carousel/ExpandedPreviewCard'
-import HalloweenPumpkinLogo from '@/components/common/HalloweenPumpkinLogo'
+import { ChristmasTreeIcon, ChristmasGiftIcon } from '@/components/common/ChristmasIcons'
 import type { MovieDetails, Movie } from '@/types/movie'
 import type { TVShowDetails, TVShow } from '@/types/tv'
 
@@ -395,7 +395,7 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
             <div className="flex items-center gap-2.5">
               <span className="w-1.5 h-5 bg-[#E50914] rounded-full shrink-0 shadow-[0_0_10px_rgba(229,9,20,0.6)]" />
               <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">Story Line</h3>
-              <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6" />
+              <ChristmasTreeIcon className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-normal max-w-2xl lg:max-w-3xl">
               {data.overview || 'No description available for this title.'}
@@ -474,7 +474,7 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
             <div className="flex items-center gap-2.5">
               <span className="w-1.5 h-6 bg-[#E50914] rounded-full shrink-0 shadow-[0_0_10px_rgba(229,9,20,0.6)]" />
               <h3 className="text-xl font-bold text-white tracking-tight">Trailers & Clips</h3>
-              <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6" />
+              <ChristmasGiftIcon className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {videos.slice(0, 8).map((vid) => (
@@ -517,7 +517,7 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
             <div className="flex items-center gap-2.5">
               <span className="w-1.5 h-6 bg-[#E50914] rounded-full shrink-0 shadow-[0_0_10px_rgba(229,9,20,0.6)]" />
               <h3 className="text-xl font-bold text-white tracking-tight">Photos</h3>
-              <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6" />
+              <ChristmasTreeIcon className="w-5 h-5 sm:w-6 sm:h-6" />
               <span className="text-xs text-white/40 ml-1 font-medium">({photosList.length})</span>
             </div>
 
@@ -581,7 +581,7 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
             <div className="flex items-center gap-2.5">
               <span className="w-1.5 h-6 bg-[#E50914] rounded-full shrink-0 shadow-[0_0_10px_rgba(229,9,20,0.6)]" />
               <h3 className="text-xl font-bold text-white tracking-tight">Cast</h3>
-              <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6" />
+              <ChristmasGiftIcon className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <CastRow cast={data.credits.cast} />
           </div>
@@ -595,7 +595,7 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
               <div className="flex items-center gap-2.5">
                 <span className="w-1.5 h-6 bg-[#E50914] rounded-full shrink-0 shadow-[0_0_10px_rgba(229,9,20,0.6)]" />
                 <h3 className="text-xl font-bold text-white tracking-tight">You may like</h3>
-                <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6" />
+                <ChristmasTreeIcon className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
 
               {/* Right Tabs: Recommendations | Similar */}

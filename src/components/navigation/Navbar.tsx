@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
-import { Search, ChevronDown, Menu, X } from 'lucide-react'
+import { Search, ChevronDown, Menu, X, Snowflake } from 'lucide-react'
+import SantaHat from '@/components/common/SantaHat'
+import useChristmasTheme from '@/hooks/useChristmasTheme'
 
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
@@ -13,6 +15,7 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const location = useLocation()
+  const { isChristmas, toggleChristmas } = useChristmasTheme()
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
@@ -42,8 +45,13 @@ export default function Navbar() {
       <div className="h-16 md:h-[70px] px-8 sm:px-12 md:px-16 lg:px-20 xl:px-24 flex items-center justify-between">
         {/* Left Side: Brand Logo + Primary Nav Links */}
         <div className="flex items-center gap-10 lg:gap-14">
-          {/* Brand Logo - Simple & Crisp Solid Red */}
-          <Link to="/" className="flex items-center shrink-0">
+          {/* Brand Logo - Crisp Solid Red with Santa Hat in Christmas mode */}
+          <Link to="/" className="flex items-center shrink-0 relative group">
+            {isChristmas && (
+              <span className="absolute -top-3.5 -left-2.5 z-10 transition-transform group-hover:rotate-6">
+                <SantaHat className="w-6 h-6 sm:w-7 sm:h-7" />
+              </span>
+            )}
             <span className="font-[family-name:var(--font-logo)] text-3xl sm:text-4xl tracking-wider text-[#E50914] leading-none select-none">
               CINEVERSE
             </span>
@@ -71,7 +79,7 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {/* Right Side: Search & Crimson-Navy Circular Profile Avatar (Strictly No Notification Button) */}
+        {/* Right Side: Search & Profile Avatar */}
         <div className="flex items-center gap-6 lg:gap-7 text-white">
           <Link
             to="/search"
@@ -120,6 +128,26 @@ export default function Navbar() {
                   >
                     Settings
                   </Link>
+
+                  {/* Holiday Mode Quick Toggle */}
+                  <button
+                    onClick={() => {
+                      toggleChristmas()
+                    }}
+                    className="w-full text-left px-4 py-2 text-xs flex items-center justify-between text-[#e5e5e5] hover:text-white hover:bg-white/10 transition-colors border-t border-white/5 cursor-pointer"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <Snowflake className="w-3.5 h-3.5 text-blue-300" />
+                      Holiday Mode
+                    </span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${
+                        isChristmas ? 'bg-[#E50914] text-white' : 'bg-white/10 text-white/50'
+                      }`}
+                    >
+                      {isChristmas ? 'ON' : 'OFF'}
+                    </span>
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>

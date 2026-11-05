@@ -2,9 +2,15 @@ import { useState, useEffect } from 'react'
 import HeroSection from '@/components/hero/HeroSection'
 import ContentRow from '@/components/carousel/ContentRow'
 import { HeroSkeleton, ContentRowSkeleton } from '@/components/feedback/Skeletons'
-import SpiderWebCorners from '@/components/common/SpiderWebCorners'
-import { getTrendingMovies, getPopularMovies, getTopRatedMovies, getNowPlayingMovies } from '@/services/movies/movieService'
+import {
+  getTrendingMovies,
+  getPopularMovies,
+  getTopRatedMovies,
+  getNowPlayingMovies,
+  getHolidayMovies,
+} from '@/services/movies/movieService'
 import { getTrendingTVShows, getPopularTVShows } from '@/services/tv/tvService'
+import useChristmasTheme from '@/hooks/useChristmasTheme'
 import type { Movie } from '@/types/movie'
 import type { TVShow } from '@/types/tv'
 
@@ -15,24 +21,14 @@ interface HomeData {
   nowPlaying: Movie[]
   trendingTV: TVShow[]
   popularTV: TVShow[]
+  holidayMovies: Movie[]
 }
 
 export default function HomePage() {
+  const { isChristmas } = useChristmasTheme()
   const [data, setData] = useState<HomeData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-
-  // Ensure clean body state if halloween.js previously added elements
-  useEffect(() => {
-    document.body.classList.remove(
-      'halloween',
-      'halloween-screen-left-top',
-      'halloween-screen-right-top',
-      'halloween-screen-left-bottom',
-      'halloween-screen-right-bottom'
-    )
-    document.querySelectorAll('.halloween-page-layer, #halloween-styles').forEach(el => el.remove())
-  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -46,6 +42,7 @@ export default function HomePage() {
           nowPlayingRes,
           trendingTVRes,
           popularTVRes,
+          holidayMoviesRes,
         ] = await Promise.all([
           getTrendingMovies('week'),
           getPopularMovies(),
@@ -53,6 +50,7 @@ export default function HomePage() {
           getNowPlayingMovies(),
           getTrendingTVShows('week'),
           getPopularTVShows(),
+          getHolidayMovies(),
         ])
 
         if (!cancelled) {
@@ -63,6 +61,7 @@ export default function HomePage() {
             nowPlaying: nowPlayingRes.results,
             trendingTV: trendingTVRes.results,
             popularTV: popularTVRes.results,
+            holidayMovies: holidayMoviesRes.results,
           })
         }
       } catch (err) {
@@ -77,7 +76,9 @@ export default function HomePage() {
     }
 
     fetchAll()
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   if (error) {
@@ -110,14 +111,20 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#141414] overflow-x-hidden">
-      {/* Halloween Theme: Top-Left and Bottom-Right Webs */}
-      <SpiderWebCorners />
-
       {/* Netflix Hero Billboard */}
       <HeroSection movies={data.trendingMovies} />
 
       {/* Netflix Rows Section */}
       <div className="relative z-20 -mt-8 sm:-mt-12 md:-mt-16 pb-24 space-y-8 sm:space-y-11 md:space-y-14">
+        {/* Curated Christmas / Holiday Row (Only visible when Holiday Mode is active) */}
+        {isChristmas && data.holidayMovies.length > 0 && (
+          <ContentRow
+            title="Holiday Classics & Winter Cinema"
+            items={data.holidayMovies}
+            mediaType="movie"
+          />
+        )}
+
         <ContentRow title="Trending Now" items={data.trendingMovies} mediaType="movie" />
         <ContentRow title="Now Playing in Theatres" items={data.nowPlaying} mediaType="movie" />
         <ContentRow title="Top Rated Movies" items={data.topRatedMovies} mediaType="movie" />

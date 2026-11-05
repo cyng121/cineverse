@@ -1,7 +1,10 @@
-import useSpookyTheme from '@/hooks/useSpookyTheme'
+import { Snowflake } from 'lucide-react'
+import useChristmasTheme from '@/hooks/useChristmasTheme'
+
+const CURRENT_YEAR = new Date().getFullYear()
 
 export default function Footer() {
-  const { isSpooky, toggleSpooky } = useSpookyTheme()
+  const { isChristmas, toggleChristmas } = useChristmasTheme()
 
   return (
     <footer className="w-full bg-[#141414] text-[#808080] text-xs pt-14 pb-28 sm:pb-28 md:pb-12 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-white/[0.05]">
@@ -28,24 +31,34 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Bottom Bar: Copyright & Actions */}
+        {/* Bottom Bar: Copyright & Holiday Mode Toggle */}
         <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/[0.05]">
           <p className="text-[11px] text-[#606060]">
-            © {new Date().getFullYear()} Cineverse. Powered by TMDB API. All rights reserved.
+            © {CURRENT_YEAR} Cineverse. Powered by TMDB API. All rights reserved.
           </p>
 
           <button
-            onClick={toggleSpooky}
+            onClick={toggleChristmas}
             type="button"
-            className="border border-[#808080]/50 hover:border-white text-white/80 hover:text-white px-2.5 py-1 text-xs transition-colors cursor-pointer flex items-center gap-1.5 rounded"
-            aria-pressed={isSpooky}
+            className="border border-white/10 hover:border-white/30 text-white/80 hover:text-white px-3 py-1.5 text-xs transition-all cursor-pointer flex items-center gap-2 rounded-lg bg-white/[0.03] active:scale-95"
+            aria-label="Toggle Holiday Theme"
+            aria-pressed={isChristmas}
           >
-            <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                isSpooky ? 'bg-[#ff7a1a]' : 'bg-[#505050]'
+            <Snowflake
+              className={`w-3.5 h-3.5 ${
+                isChristmas ? 'text-sky-300' : 'text-white/40'
               }`}
             />
-            <span>Spooky Mode: {isSpooky ? 'On' : 'Off'}</span>
+            <span>Holiday Mode</span>
+            <span
+              className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                isChristmas
+                  ? 'bg-[#E50914] text-white shadow-sm shadow-[#E50914]/40'
+                  : 'bg-white/10 text-white/50'
+              }`}
+            >
+              {isChristmas ? 'ON' : 'OFF'}
+            </span>
           </button>
         </div>
       </div>

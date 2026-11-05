@@ -20,7 +20,7 @@ export default function EmbedVideoPlayer({
   const [isLoading, setIsLoading] = useState(true)
 
   return (
-    <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl">
+    <div className="relative z-20 w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl">
       {/* Background loading spinner (only while iframe is connecting) */}
       {isLoading && (
         <div className="absolute inset-0 z-10 bg-black flex flex-col items-center justify-center gap-3 pointer-events-none">

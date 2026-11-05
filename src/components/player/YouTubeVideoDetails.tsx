@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 import { getMediaLogo } from '@/services/api/logoService'
 import { tmdbImage } from '@/services/api/client'
-import HalloweenPumpkinLogo from '@/components/common/HalloweenPumpkinLogo'
+import { ChristmasGiftIcon } from '@/components/common/ChristmasIcons'
 import type { MovieDetails } from '@/types/movie'
 import type { TVShowDetails } from '@/types/tv'
 
@@ -43,25 +43,28 @@ export default function YouTubeVideoDetails({
   currentEpisodeNumber,
 }: YouTubeVideoDetailsProps) {
   const [isExpanded, setIsExpanded] = useState(false)
+  const [logoUrl, setLogoUrl] = useState<string | null>(null)
+
   const activeItem = movie || tvShow
+  const activeItemId = activeItem?.id
+
+  useEffect(() => {
+    if (!activeItemId) return
+    let active = true
+    getMediaLogo(mediaType, activeItemId, 'en').then((url) => {
+      if (active) setLogoUrl(url)
+    })
+    return () => {
+      active = false
+    }
+  }, [mediaType, activeItemId])
+
   if (!activeItem) return null
 
   const isMovie = mediaType === 'movie'
   const title = movie?.title || tvShow?.name || 'Watch'
   const releaseDate = movie?.release_date || tvShow?.first_air_date
   const releaseYear = releaseDate ? new Date(releaseDate).getFullYear() : null
-
-  // Fetch official transparent Clear Logo art
-  const [logoUrl, setLogoUrl] = useState<string | null>(null)
-  useEffect(() => {
-    let active = true
-    getMediaLogo(mediaType, activeItem.id, 'en').then((url) => {
-      if (active) setLogoUrl(url)
-    })
-    return () => {
-      active = false
-    }
-  }, [mediaType, activeItem.id])
 
   // Poster URL
   const posterUrl = activeItem.poster_path
@@ -168,8 +171,8 @@ export default function YouTubeVideoDetails({
 
         {/* Right Side: Action Buttons */}
         <div className="flex items-center gap-2">
-          {/* Halloween Pumpkin Logo left of watchlist */}
-          <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+          {/* Christmas Gift Icon */}
+          <ChristmasGiftIcon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
 
           {/* Watchlist Button */}
           <button

@@ -4,6 +4,7 @@ import { AlertCircle, RefreshCw, Hash, Calendar, X } from 'lucide-react'
 import SearchBar from '@/components/search/SearchBar'
 import SearchFilterBar from '@/components/search/SearchFilterBar'
 import SearchResultsGrid from '@/components/search/SearchResultsGrid'
+import { ChristmasTreeIcon, ChristmasGiftIcon } from '@/components/common/ChristmasIcons'
 import { searchMulti, searchMovies, searchTVShows } from '@/services/search/searchService'
 import { parseSearchQuery } from '@/services/search/searchParser'
 import { getTrendingMovies, getMoviesByGenre } from '@/services/movies/movieService'
@@ -332,8 +333,10 @@ export default function SearchPage() {
     <main className="min-h-screen bg-[#141414] pt-24 sm:pt-28 pb-24 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24">
       {/* ─── Minimal Search Header ─────────────────────────────── */}
       <section className="max-w-lg mx-auto text-center mb-8">
-        <h1 className="text-xl sm:text-2xl font-medium tracking-tight text-white/90 mb-4">
-          Search
+        <h1 className="text-xl sm:text-2xl font-medium tracking-tight text-white/90 mb-4 inline-flex items-center justify-center gap-2">
+          <ChristmasTreeIcon className="w-5 h-5" />
+          <span>Search</span>
+          <ChristmasGiftIcon className="w-5 h-5" />
         </h1>
 
         {/* Search Bar Input */}
@@ -431,8 +434,9 @@ export default function SearchPage() {
           {/* Popular Right Now Preview Grid */}
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xs font-semibold text-white/40 uppercase tracking-wider">
-                Popular Right Now
+              <h2 className="text-xs font-semibold text-white/40 uppercase tracking-wider flex items-center gap-2">
+                <ChristmasTreeIcon className="w-4 h-4" />
+                <span>Popular Right Now</span>
               </h2>
             </div>
 

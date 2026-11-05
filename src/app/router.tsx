@@ -1,35 +1,43 @@
+import { lazy, Suspense } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import RootLayout from '@/components/layout/RootLayout'
-import HomePage from '@/pages/HomePage'
-import MoviesPage from '@/pages/MoviesPage'
-import TVShowsPage from '@/pages/TVShowsPage'
-import AnimePage from '@/pages/AnimePage'
-import TrendingPage from '@/pages/TrendingPage'
-import SearchPage from '@/pages/SearchPage'
-import MovieDetailsPage from '@/pages/MovieDetailsPage'
-import TVDetailsPage from '@/pages/TVDetailsPage'
-import WatchPage from '@/pages/WatchPage'
-import ProfilePage from '@/pages/ProfilePage'
-import SettingsPage from '@/pages/SettingsPage'
-import NotFoundPage from '@/pages/NotFoundPage'
+import { PageLoader } from '@/components/feedback/Skeletons'
+
+// Code-split page routes for optimal initial bundle size and rapid Time-To-Interactive
+const HomePage = lazy(() => import('@/pages/HomePage'))
+const MoviesPage = lazy(() => import('@/pages/MoviesPage'))
+const MovieDetailsPage = lazy(() => import('@/pages/MovieDetailsPage'))
+const TVShowsPage = lazy(() => import('@/pages/TVShowsPage'))
+const TVDetailsPage = lazy(() => import('@/pages/TVDetailsPage'))
+const AnimePage = lazy(() => import('@/pages/AnimePage'))
+const TrendingPage = lazy(() => import('@/pages/TrendingPage'))
+const SearchPage = lazy(() => import('@/pages/SearchPage'))
+const WatchPage = lazy(() => import('@/pages/WatchPage'))
+const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
+const SettingsPage = lazy(() => import('@/pages/SettingsPage'))
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+
+function SuspenseWrapper({ children }: { children: React.ReactNode }) {
+  return <Suspense fallback={<PageLoader />}>{children}</Suspense>
+}
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: 'movies', element: <MoviesPage /> },
-      { path: 'movies/:id', element: <MovieDetailsPage /> },
-      { path: 'tv', element: <TVShowsPage /> },
-      { path: 'tv/:id', element: <TVDetailsPage /> },
-      { path: 'anime', element: <AnimePage /> },
-      { path: 'trending', element: <TrendingPage /> },
-      { path: 'search', element: <SearchPage /> },
-      { path: 'watch/:type/:id', element: <WatchPage /> },
-      { path: 'profile', element: <ProfilePage /> },
-      { path: 'settings', element: <SettingsPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { index: true, element: <SuspenseWrapper><HomePage /></SuspenseWrapper> },
+      { path: 'movies', element: <SuspenseWrapper><MoviesPage /></SuspenseWrapper> },
+      { path: 'movies/:id', element: <SuspenseWrapper><MovieDetailsPage /></SuspenseWrapper> },
+      { path: 'tv', element: <SuspenseWrapper><TVShowsPage /></SuspenseWrapper> },
+      { path: 'tv/:id', element: <SuspenseWrapper><TVDetailsPage /></SuspenseWrapper> },
+      { path: 'anime', element: <SuspenseWrapper><AnimePage /></SuspenseWrapper> },
+      { path: 'trending', element: <SuspenseWrapper><TrendingPage /></SuspenseWrapper> },
+      { path: 'search', element: <SuspenseWrapper><SearchPage /></SuspenseWrapper> },
+      { path: 'watch/:type/:id', element: <SuspenseWrapper><WatchPage /></SuspenseWrapper> },
+      { path: 'profile', element: <SuspenseWrapper><ProfilePage /></SuspenseWrapper> },
+      { path: 'settings', element: <SuspenseWrapper><SettingsPage /></SuspenseWrapper> },
+      { path: '*', element: <SuspenseWrapper><NotFoundPage /></SuspenseWrapper> },
     ],
   },
 ])

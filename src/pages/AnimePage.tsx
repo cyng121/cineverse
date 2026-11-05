@@ -22,6 +22,7 @@ export default function AnimePage() {
         genres={ANIME_GENRES}
         typeOptions={ANIME_TYPE_OPTIONS}
         defaultType="discover"
+        pageTitle="Anime"
         isAnime={true}
       />
     </main>

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, Star, RefreshCw } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ChristmasTreeIcon, ChristmasGiftIcon } from '@/components/common/ChristmasIcons'
 import { tmdbImage, tmdbFetch } from '@/services/api/client'
 import ExpandedPreviewCard, { type MediaItem } from '@/components/carousel/ExpandedPreviewCard'
 import type { PaginatedResponse } from '@/types/api'
@@ -81,6 +82,7 @@ function CatalogCard({
             src={tmdbImage(item.poster_path, 'w500')}
             alt={itemTitle}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover select-none transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
@@ -145,6 +147,7 @@ export default function MediaFilterCatalog({
   genres,
   defaultType = 'discover',
   typeOptions = DEFAULT_TYPE_OPTIONS,
+  pageTitle,
   isAnime = false,
 }: MediaFilterCatalogProps) {
   const [selectedType, setSelectedType] = useState<string>(defaultType)
@@ -280,6 +283,47 @@ export default function MediaFilterCatalog({
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
+  const fetchCatalogItems = useCallback(
+    async (pageNum: number): Promise<PaginatedResponse<Movie | TVShow>> => {
+      let endpoint = `/${mediaType}/popular`
+      const params: Record<string, string> = {
+        page: String(pageNum),
+      }
+
+      if (isAnime) {
+        endpoint = `/discover/${mediaType}`
+        params.with_original_language = 'ja'
+        params.with_genres = selectedGenre !== null ? `16,${selectedGenre}` : '16'
+        if (selectedType === 'top_rated') {
+          params['vote_count.gte'] = '80'
+          params.sort_by = 'vote_average.desc'
+        } else {
+          params.sort_by = 'popularity.desc'
+        }
+      } else if (selectedGenre !== null) {
+        endpoint = `/discover/${mediaType}`
+        params.with_genres = String(selectedGenre)
+        params.sort_by = 'popularity.desc'
+      } else if (selectedType === 'discover') {
+        endpoint = `/discover/${mediaType}`
+        params.sort_by = 'popularity.desc'
+      } else if (selectedType === 'top_rated') {
+        endpoint = `/${mediaType}/top_rated`
+      } else if (selectedType === 'trending') {
+        endpoint = `/trending/${mediaType}/week`
+      } else if (selectedType === 'now_playing' && mediaType === 'movie') {
+        endpoint = '/movie/now_playing'
+      } else if (selectedType === 'upcoming' && mediaType === 'movie') {
+        endpoint = '/movie/upcoming'
+      } else if (selectedType === 'airing_today' && mediaType === 'tv') {
+        endpoint = '/tv/airing_today'
+      }
+
+      return tmdbFetch<PaginatedResponse<Movie | TVShow>>(endpoint, params)
+    },
+    [mediaType, selectedType, selectedGenre, isAnime],
+  )
+
   // Fetch media items whenever type or genre changes
   useEffect(() => {
     let cancelled = false
@@ -311,45 +355,7 @@ export default function MediaFilterCatalog({
     return () => {
       cancelled = true
     }
-  }, [mediaType, selectedType, selectedGenre, isAnime, closePreview])
-
-  async function fetchCatalogItems(pageNum: number): Promise<PaginatedResponse<Movie | TVShow>> {
-    let endpoint = `/${mediaType}/popular`
-    const params: Record<string, string> = {
-      page: String(pageNum),
-    }
-
-    if (isAnime) {
-      endpoint = `/discover/${mediaType}`
-      params.with_original_language = 'ja'
-      params.with_genres = selectedGenre !== null ? `16,${selectedGenre}` : '16'
-      if (selectedType === 'top_rated') {
-        params['vote_count.gte'] = '80'
-        params.sort_by = 'vote_average.desc'
-      } else {
-        params.sort_by = 'popularity.desc'
-      }
-    } else if (selectedGenre !== null) {
-      endpoint = `/discover/${mediaType}`
-      params.with_genres = String(selectedGenre)
-      params.sort_by = 'popularity.desc'
-    } else if (selectedType === 'discover') {
-      endpoint = `/discover/${mediaType}`
-      params.sort_by = 'popularity.desc'
-    } else if (selectedType === 'top_rated') {
-      endpoint = `/${mediaType}/top_rated`
-    } else if (selectedType === 'trending') {
-      endpoint = `/trending/${mediaType}/week`
-    } else if (selectedType === 'now_playing' && mediaType === 'movie') {
-      endpoint = '/movie/now_playing'
-    } else if (selectedType === 'upcoming' && mediaType === 'movie') {
-      endpoint = '/movie/upcoming'
-    } else if (selectedType === 'airing_today' && mediaType === 'tv') {
-      endpoint = '/tv/airing_today'
-    }
-
-    return tmdbFetch<PaginatedResponse<Movie | TVShow>>(endpoint, params)
-  }
+  }, [fetchCatalogItems, closePreview])
 
   const handleLoadMore = async () => {
     if (page >= totalPages || isLoadingMore) return
@@ -382,6 +388,17 @@ export default function MediaFilterCatalog({
 
   return (
     <div className="w-full">
+      {/* ─── Page Title (Optional) ─── */}
+      {pageTitle && (
+        <div className="flex items-center justify-center gap-2.5 mb-5 sm:mb-7">
+          <ChristmasTreeIcon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
+            {pageTitle}
+          </h1>
+          <ChristmasGiftIcon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+        </div>
+      )}
+
       {/* ─── Top Filter Controls (Matching Reference Image) ─── */}
       <div className="flex flex-col items-center justify-center mb-6 sm:mb-10 select-none px-4 sm:px-8 md:px-12">
         <div className="flex flex-row items-stretch gap-2.5 sm:gap-4 w-full max-w-xl">

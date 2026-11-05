@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ChevronDown, Play, Clock } from 'lucide-react'
 import { tmdbImage } from '@/services/api/client'
-import HalloweenPumpkinLogo from '@/components/common/HalloweenPumpkinLogo'
+import { ChristmasTreeIcon } from '@/components/common/ChristmasIcons'
 import type { Season, Episode } from '@/types/tv'
 
 interface YouTubeEpisodeListProps {
@@ -86,7 +86,7 @@ export default function YouTubeEpisodeList({
               )}
             </div>
 
-            <HalloweenPumpkinLogo glowing className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+            <ChristmasTreeIcon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
           </div>
         </div>
 

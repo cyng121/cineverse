@@ -75,6 +75,7 @@ export default function MediaCard({
               src={tmdbImage(posterPath, 'w342')}
               alt={title}
               loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover select-none transition-transform duration-500 ease-out group-hover:scale-108"
             />
           ) : (

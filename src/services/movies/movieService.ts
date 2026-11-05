@@ -63,3 +63,11 @@ export async function getMovieDetails(
     include_image_language: 'en,null,ja',
   })
 }
+
+export async function getHolidayMovies(): Promise<PaginatedResponse<Movie>> {
+  return tmdbFetch<PaginatedResponse<Movie>>('/search/movie', {
+    query: 'Christmas',
+    include_adult: 'false',
+  })
+}
+
