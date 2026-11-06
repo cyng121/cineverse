@@ -77,6 +77,7 @@ export default function HeroSection({ movies, items, mediaType }: HeroSectionPro
             className="w-full h-full object-cover object-top sm:object-center"
             loading="eager"
             fetchPriority="high"
+            referrerPolicy="no-referrer"
           />
         </motion.div>
       </AnimatePresence>

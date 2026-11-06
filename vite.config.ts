@@ -9,6 +9,26 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 3000,
+    proxy: {
+      '/api/tmdb-image': {
+        target: 'https://image.tmdb.org',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api\/tmdb-image/, '/t/p'),
+        headers: {
+          Referer: 'https://www.themoviedb.org/',
+          Origin: 'https://www.themoviedb.org',
+        },
+      },
+      '/api/tmdb': {
+        target: 'https://api.themoviedb.org',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api\/tmdb/, '/3'),
+        headers: {
+          Referer: 'https://www.themoviedb.org/',
+          Origin: 'https://www.themoviedb.org',
+        },
+      },
+    },
   },
   resolve: {
     alias: {

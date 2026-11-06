@@ -8,7 +8,6 @@ import {
   Heart,
   Camera,
   Image as ImageIcon,
-  Sparkles,
   Check,
   X,
   LogOut,
@@ -46,7 +45,7 @@ import {
   syncFavoritesFromSupabase,
   type FavoriteItem,
 } from '@/services/database/favoritesService'
-import { tmdbImage } from '@/services/api/client'
+import { tmdbImage, handleImageError } from '@/services/api/client'
 import { isVideoMedia } from '@/utils/mediaStorage'
 
 type ProfileTab = 'history' | 'watchlist' | 'favorites'
@@ -58,6 +57,7 @@ export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<ProfileTab>('history')
   const [historyItems, setHistoryItems] = useState<HistoryItem[]>(() => getWatchHistory())
   const [watchlistItems, setWatchlistItems] = useState<WatchlistItem[]>(() => getWatchlist())
+  const [favoritesItems, setFavoritesItems] = useState<FavoriteItem[]>(() => getFavorites())
   const [historySearch, setHistorySearch] = useState('')
 
   // Modal for editing custom avatar and banner
@@ -67,7 +67,7 @@ export default function ProfilePage() {
   const [nameInput, setNameInput] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  // Subscribe to auth, history, and watchlist changes + background sync from Supabase
+  // Subscribe to auth, history, watchlist, and favorites changes + background sync from Supabase
   useEffect(() => {
     // Initial sync from remote Supabase tables if user is logged in
     syncHistoryFromSupabase().then((items) => {
@@ -75,6 +75,9 @@ export default function ProfilePage() {
     })
     syncWatchlistFromSupabase().then((items) => {
       if (items && items.length > 0) setWatchlistItems(items)
+    })
+    syncFavoritesFromSupabase().then((items) => {
+      if (items && items.length > 0) setFavoritesItems(items)
     })
 
     const unsubAuth = onAuthStateChange((newUser) => {
@@ -86,6 +89,9 @@ export default function ProfilePage() {
         syncWatchlistFromSupabase().then((items) => {
           if (items && items.length > 0) setWatchlistItems(items)
         })
+        syncFavoritesFromSupabase().then((items) => {
+          if (items && items.length > 0) setFavoritesItems(items)
+        })
       }
     })
     const unsubHistory = subscribeHistory(() => {
@@ -94,11 +100,15 @@ export default function ProfilePage() {
     const unsubWatchlist = subscribeWatchlist(() => {
       setWatchlistItems(getWatchlist())
     })
+    const unsubFavorites = subscribeFavorites(() => {
+      setFavoritesItems(getFavorites())
+    })
 
     return () => {
       unsubAuth()
       unsubHistory()
       unsubWatchlist()
+      unsubFavorites()
     }
   }, [])
 
@@ -116,6 +126,12 @@ export default function ProfilePage() {
   const handleClearWatchlist = () => {
     if (window.confirm('Are you sure you want to clear your watchlist?')) {
       clearWatchlist()
+    }
+  }
+
+  const handleClearFavorites = () => {
+    if (window.confirm('Are you sure you want to clear your favorites?')) {
+      clearFavorites()
     }
   }
 
@@ -190,11 +206,22 @@ export default function ProfilePage() {
           {/* User's Custom Banner */}
           <div className="h-44 xs:h-52 sm:h-64 md:h-72 w-full relative bg-[#121316] overflow-hidden group">
             {user?.bannerUrl ? (
-              <img
-                src={user.bannerUrl}
-                alt="Profile Banner"
-                className="w-full h-full object-cover select-none"
-              />
+              isVideoMedia(user.bannerUrl) ? (
+                <video
+                  src={user.bannerUrl}
+                  className="w-full h-full object-cover select-none"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                />
+              ) : (
+                <img
+                  src={user.bannerUrl}
+                  alt="Profile Banner"
+                  className="w-full h-full object-cover select-none"
+                />
+              )
             ) : (
               <div className="w-full h-full bg-gradient-to-r from-[#180a0b] via-[#1a121d] to-[#0a1128] relative">
                 <div className="absolute inset-0 bg-radial from-red-600/10 via-transparent to-transparent pointer-events-none" />
@@ -225,11 +252,22 @@ export default function ProfilePage() {
                 <div className="relative group shrink-0">
                   <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full border-4 border-[#1a1c22] bg-[#22242b] shadow-2xl overflow-hidden flex items-center justify-center text-white text-3xl sm:text-4xl font-black select-none">
                     {user?.avatarUrl ? (
-                      <img
-                        src={user.avatarUrl}
-                        alt="Profile Avatar"
-                        className="w-full h-full object-cover"
-                      />
+                      isVideoMedia(user.avatarUrl) ? (
+                        <video
+                          src={user.avatarUrl}
+                          className="w-full h-full object-cover"
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                        />
+                      ) : (
+                        <img
+                          src={user.avatarUrl}
+                          alt="Profile Avatar"
+                          className="w-full h-full object-cover"
+                        />
+                      )
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-[#E50914] via-[#7F1D1D] to-[#1E3A8A] flex items-center justify-center">
                         {user?.username ? user.username[0].toUpperCase() : 'G'}
@@ -345,6 +383,18 @@ export default function ProfilePage() {
             <Bookmark className="w-4 h-4" />
             <span>Watchlist ({watchlistItems.length})</span>
           </button>
+
+          <button
+            onClick={() => setActiveTab('favorites')}
+            className={`px-4 py-3 text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+              activeTab === 'favorites'
+                ? 'border-[#E50914] text-white font-semibold'
+                : 'border-transparent text-neutral-400 hover:text-white'
+            }`}
+          >
+            <Heart className="w-4 h-4" />
+            <span>Favorites ({favoritesItems.length})</span>
+          </button>
         </div>
 
         {/* ─── Watch History Tab (ZERO Mock Data) ─── */}
@@ -424,6 +474,8 @@ export default function ProfilePage() {
                           <img
                             src={tmdbImage(item.poster_path, 'w185')}
                             alt={item.title}
+                            referrerPolicy="no-referrer"
+                            onError={handleImageError}
                             className="w-full h-full object-cover transition-transform group-hover:scale-105"
                             loading="lazy"
                           />
@@ -547,6 +599,8 @@ export default function ProfilePage() {
                           <img
                             src={tmdbImage(item.poster_path, 'w342')}
                             alt={item.title}
+                            referrerPolicy="no-referrer"
+                            onError={handleImageError}
                             className="w-full h-full object-cover transition-transform group-hover:scale-105"
                             loading="lazy"
                           />
@@ -582,6 +636,113 @@ export default function ProfilePage() {
                           onClick={() => removeFromWatchlist(item.id, item.media_type)}
                           className="p-1 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
                           aria-label="Remove from watchlist"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* ─── Favorites Tab ─── */}
+        {activeTab === 'favorites' && (
+          <section className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-lg font-bold text-white">Your Favorited Titles</h2>
+                <p className="text-xs text-neutral-400">
+                  Movies and TV series you've marked as personal favorites.
+                </p>
+              </div>
+
+              {favoritesItems.length > 0 && (
+                <button
+                  onClick={handleClearFavorites}
+                  className="h-9 px-3 rounded-lg bg-white/5 hover:bg-red-950/40 hover:text-red-400 border border-white/10 text-xs text-neutral-300 transition-colors flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Clear All</span>
+                </button>
+              )}
+            </div>
+
+            {favoritesItems.length === 0 ? (
+              <div className="text-center py-20 px-4 rounded-xl bg-white/[0.02] border border-white/5">
+                <Heart className="w-12 h-12 text-neutral-600 mx-auto mb-3" />
+                <h3 className="text-base font-semibold text-white mb-1">No Favorites Yet</h3>
+                <p className="text-xs text-neutral-400 max-w-sm mx-auto mb-5">
+                  Click the heart icon on any movie or TV series detail page to add it to your
+                  favorites collection.
+                </p>
+                <Link
+                  to="/trending"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E50914] text-white text-xs font-semibold hover:bg-[#d00812] transition-colors"
+                >
+                  <Play className="w-3.5 h-3.5 fill-white" />
+                  <span>Browse Trending</span>
+                </Link>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+                {favoritesItems.map((item) => {
+                  const path =
+                    item.media_type === 'movie' ? `/movies/${item.id}` : `/tv/${item.id}`
+                  const playPath = `/watch/${item.media_type}/${item.id}`
+
+                  return (
+                    <div
+                      key={`${item.media_type}-${item.id}`}
+                      className="group flex flex-col justify-between rounded-xl bg-[#1a1a1a] p-2 border border-white/5 hover:border-white/15 transition-all shadow-md"
+                    >
+                      <Link
+                        to={path}
+                        className="aspect-[2/3] w-full rounded-lg overflow-hidden bg-[#242424] relative mb-2"
+                      >
+                        {item.poster_path ? (
+                          <img
+                            src={tmdbImage(item.poster_path, 'w342')}
+                            alt={item.title}
+                            referrerPolicy="no-referrer"
+                            onError={handleImageError}
+                            className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center p-2 text-center text-xs text-white/40">
+                            {item.title}
+                          </div>
+                        )}
+                      </Link>
+
+                      <div className="px-1">
+                        <Link
+                          to={path}
+                          className="text-xs sm:text-sm font-semibold text-white truncate block hover:text-red-400 transition-colors"
+                        >
+                          {item.title}
+                        </Link>
+                        <div className="flex items-center justify-between text-[11px] text-neutral-400 mt-1">
+                          <span>{item.media_type.toUpperCase()}</span>
+                          <span>★ {item.vote_average ? item.vote_average.toFixed(1) : '0.0'}</span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 pt-2.5 mt-2 border-t border-white/5 px-1">
+                        <Link
+                          to={playPath}
+                          className="text-xs font-semibold text-red-400 hover:text-red-300 flex items-center gap-1"
+                        >
+                          <Play className="w-3 h-3 fill-red-400" />
+                          <span>Watch</span>
+                        </Link>
+                        <button
+                          onClick={() => removeFromFavorites(item.id, item.media_type)}
+                          className="p-1 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
+                          aria-label="Remove from favorites"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>

@@ -343,6 +343,7 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
           <img
             src={backdropUrl}
             alt={title}
+            referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
             loading="eager"
           />
@@ -553,6 +554,7 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
                         src={imgThumb}
                         alt={`${title} Still ${index + 1}`}
                         loading="lazy"
+                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />

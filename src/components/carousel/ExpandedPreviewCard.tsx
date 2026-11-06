@@ -235,6 +235,7 @@ export default function ExpandedPreviewCard({
                 <img
                   src={backdropSrc}
                   alt={title}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               )}
@@ -378,6 +379,7 @@ export default function ExpandedPreviewCard({
                 key={backdropSrc}
                 src={backdropSrc}
                 alt={title}
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/preview:scale-105"
               />
             )}

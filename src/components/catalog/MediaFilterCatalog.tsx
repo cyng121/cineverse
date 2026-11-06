@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ChevronDown, Star, RefreshCw } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChristmasTreeIcon, ChristmasGiftIcon } from '@/components/common/ChristmasIcons'
-import { tmdbImage, tmdbFetch } from '@/services/api/client'
+import { tmdbImage, tmdbFetch, handleImageError } from '@/services/api/client'
 import ExpandedPreviewCard, { type MediaItem } from '@/components/carousel/ExpandedPreviewCard'
 import type { PaginatedResponse } from '@/types/api'
 import type { Movie } from '@/types/movie'
@@ -83,6 +83,8 @@ function CatalogCard({
             alt={itemTitle}
             loading="lazy"
             decoding="async"
+            referrerPolicy="no-referrer"
+            onError={handleImageError}
             className="w-full h-full object-cover select-none transition-transform duration-500 group-hover:scale-105"
           />
         ) : (

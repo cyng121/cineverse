@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 
-import { tmdbImage } from '@/services/api/client'
+import { tmdbImage, handleImageError } from '@/services/api/client'
 import type { SearchMediaItem } from '@/types/search'
 import type { MediaItem } from '@/components/carousel/ExpandedPreviewCard'
 
@@ -81,6 +81,8 @@ export default function SearchResultCard({
             alt={item.title}
             loading="lazy"
             decoding="async"
+            referrerPolicy="no-referrer"
+            onError={handleImageError}
             className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (

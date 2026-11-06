@@ -13,8 +13,12 @@ import {
 
 const ALL_MOVIES = [...MOCK_MOVIES, ...MOCK_HOLIDAY_MOVIES]
 
-const TMDB_BASE_URL = 'https://api.themoviedb.org/3'
-const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p'
+const TMDB_BASE_URL =
+  import.meta.env.VITE_TMDB_API_BASE_URL ||
+  'https://tmdb-proxy.arcreborn540.workers.dev/api'
+const TMDB_IMAGE_BASE =
+  import.meta.env.VITE_TMDB_IMAGE_BASE_URL ||
+  'https://tmdb-proxy.arcreborn540.workers.dev/image'
 
 function getReadAccessToken(): string {
   return import.meta.env.VITE_TMDB_READ_ACCESS_TOKEN ?? ''
@@ -174,9 +178,10 @@ export async function tmdbFetch<T>(
 ): Promise<T> {
   const token = getReadAccessToken()
   const apiKey = getApiKey()
+  const isUsingProxy = !TMDB_BASE_URL.includes('api.themoviedb.org/3')
 
-  // If no credentials supplied, skip network call and resolve mock data immediately
-  if (!token && !apiKey) {
+  // If no credentials supplied and not using a proxy, skip network call and resolve mock data immediately
+  if (!token && !apiKey && !isUsingProxy) {
     return resolveMockResponse<T>(endpoint, params)
   }
 
@@ -264,6 +269,21 @@ export function tmdbBackdrop(
   size: string = 'original',
 ): string {
   return tmdbImage(path, size)
+}
+
+export const DEFAULT_POSTER_FALLBACK =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='342' height='513' viewBox='0 0 342 513'%3E%3Crect width='100%25' height='100%25' fill='%231a1a1a'/%3E%3Cpath d='M146 220l50 36-50 36z' fill='%23e50914' opacity='0.7'/%3E%3Ctext x='50%25' y='60%25' font-family='sans-serif' font-size='14' fill='%23666666' text-anchor='middle'%3ECineverse%3C/text%3E%3C/svg%3E"
+
+/** Resilient onError handler for images to prevent broken posters or ORB block cascade */
+export function handleImageError(
+  e: { currentTarget: HTMLImageElement },
+  fallback = DEFAULT_POSTER_FALLBACK,
+): void {
+  const target = e.currentTarget
+  if (target.src !== fallback) {
+    target.onerror = null
+    target.src = fallback
+  }
 }
 
 export { TMDB_BASE_URL, TMDB_IMAGE_BASE }

@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useRef, useState, useEffect } from 'react'
 import { Star, Heart } from 'lucide-react'
-import { tmdbImage } from '@/services/api/client'
+import { tmdbImage, handleImageError } from '@/services/api/client'
 import type { MediaItem } from '@/components/carousel/ExpandedPreviewCard'
 import {
   isFavorite,
@@ -106,6 +106,8 @@ export default function MediaCard({
               alt={title}
               loading="lazy"
               decoding="async"
+              referrerPolicy="no-referrer"
+              onError={handleImageError}
               className="w-full h-full object-cover select-none transition-transform duration-500 ease-out group-hover:scale-108"
             />
           ) : (
