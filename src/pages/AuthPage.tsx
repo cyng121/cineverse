@@ -1,8 +1,14 @@
-import { useState, type FormEvent } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { User, Eye, EyeOff, AlertCircle, ArrowLeft, CheckCircle2 } from 'lucide-react'
 import SpiderWebBackground from '@/components/auth/SpiderWebBackground'
-import { signInWithCredentials, signInWithGoogle } from '@/services/auth/authService'
+import {
+  signInWithCredentials,
+  signInWithGoogle,
+  getCurrentUser,
+  onAuthStateChange,
+} from '@/services/auth/authService'
+import { supabase } from '@/utils/supabase/client'
 
 export default function AuthPage() {
   const navigate = useNavigate()
@@ -14,6 +20,70 @@ export default function AuthPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+
+  // Handle OAuth callback (both redirect return and popup communication)
+  useEffect(() => {
+    // 1. If this window was opened as a popup callback
+    if (typeof window !== 'undefined' && window.opener && supabase) {
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        if (session?.user) {
+          try {
+            window.opener.postMessage({ type: 'CINEVERSE_GOOGLE_AUTH_SUCCESS' }, '*')
+          } catch {}
+          window.close()
+        }
+      })
+    }
+
+    // 2. Check if URL has hash (#access_token=) or code (?code=) from OAuth redirect
+    if (
+      typeof window !== 'undefined' &&
+      (window.location.hash.includes('access_token') ||
+        window.location.search.includes('code=')) &&
+      supabase
+    ) {
+      setIsLoading(true)
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        if (session?.user) {
+          setSuccess(true)
+          setIsLoading(false)
+          navigate('/profile', { replace: true })
+        }
+      })
+    }
+
+    // 3. If already signed in, immediately redirect to profile
+    const existing = getCurrentUser()
+    if (existing) {
+      setSuccess(true)
+      const timer = setTimeout(() => navigate('/profile', { replace: true }), 150)
+      return () => clearTimeout(timer)
+    }
+
+    // 4. Listen for popup postMessage
+    const handleMessage = (e: MessageEvent) => {
+      if (e.data?.type === 'CINEVERSE_GOOGLE_AUTH_SUCCESS') {
+        setSuccess(true)
+        setIsLoading(false)
+        navigate('/profile', { replace: true })
+      }
+    }
+    window.addEventListener('message', handleMessage)
+
+    // 5. Listen for top-level redirect state change
+    const unsub = onAuthStateChange((user) => {
+      if (user) {
+        setSuccess(true)
+        setIsLoading(false)
+        navigate('/profile', { replace: true })
+      }
+    })
+
+    return () => {
+      window.removeEventListener('message', handleMessage)
+      unsub()
+    }
+  }, [navigate])
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -41,18 +111,13 @@ export default function AuthPage() {
     setError(null)
     setIsLoading(true)
     try {
-      const res = await signInWithGoogle(username)
-      if (res.success) {
-        setSuccess(true)
-        setTimeout(() => {
-          navigate('/profile')
-        }, 700)
-      } else {
+      const res = await signInWithGoogle()
+      if (!res.success) {
         setError(res.error || 'Google sign in could not be completed.')
+        setIsLoading(false)
       }
     } catch {
       setError('Unable to authenticate with Google. Please try again.')
-    } finally {
       setIsLoading(false)
     }
   }

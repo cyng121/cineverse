@@ -13,6 +13,7 @@ export interface AuthUser {
 }
 
 import { getMediaItem, saveMediaItem, deleteMediaItem } from '@/utils/mediaStorage'
+import { supabase } from '@/utils/supabase/client'
 
 const STORAGE_KEY = 'cineverse_auth_user'
 
@@ -20,6 +21,33 @@ let cachedUser: AuthUser | null = null
 
 type AuthListener = (user: AuthUser | null) => void
 const listeners: Set<AuthListener> = new Set()
+
+export function mapSupabaseUserToAuthUser(u: {
+  id: string
+  email?: string
+  user_metadata?: Record<string, unknown>
+}): AuthUser {
+  const meta = u.user_metadata || {}
+  const fullName =
+    (typeof meta.full_name === 'string' && meta.full_name.trim()) ||
+    (typeof meta.name === 'string' && meta.name.trim()) ||
+    (u.email ? u.email.split('@')[0] : 'Cineverse User')
+
+  const avatar =
+    (typeof meta.avatar_url === 'string' && meta.avatar_url) ||
+    (typeof meta.picture === 'string' && meta.picture) ||
+    ''
+
+  const username = u.email ? u.email.split('@')[0] : `user_${u.id.slice(0, 8)}`
+
+  return {
+    id: u.id,
+    email: u.email || '',
+    username,
+    name: fullName,
+    avatarUrl: avatar || undefined,
+  }
+}
 
 // Load high-quality media from IndexedDB on startup if available
 if (typeof window !== 'undefined') {
@@ -38,6 +66,37 @@ if (typeof window !== 'undefined') {
       notify(merged)
     }
   }).catch(() => {})
+
+  // Listen to remote Supabase auth sessions
+  if (supabase) {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) {
+        const authUser = mapSupabaseUserToAuthUser(session.user)
+        cachedUser = authUser
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(authUser))
+        } catch {}
+        notify(authUser)
+      }
+    })
+
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (session?.user) {
+        const authUser = mapSupabaseUserToAuthUser(session.user)
+        cachedUser = authUser
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(authUser))
+        } catch {}
+        notify(authUser)
+      } else if (event === 'SIGNED_OUT') {
+        cachedUser = null
+        try {
+          localStorage.removeItem(STORAGE_KEY)
+        } catch {}
+        notify(null)
+      }
+    })
+  }
 }
 
 export function getCurrentUser(): AuthUser | null {
@@ -105,33 +164,55 @@ export async function signInWithCredentials(
   return { success: true, user }
 }
 
-export async function signInWithGoogle(
-  customEmail?: string,
-  customName?: string,
-): Promise<{ success: boolean; user?: AuthUser; error?: string }> {
-  // Simulate standard Google OAuth popup / handshake
-  await new Promise((r) => setTimeout(r, 650))
-
-  const email = customEmail || 'cyngcreator1234@gmail.com'
-  const name = customName || 'Cyng Creator'
-  const username = email.split('@')[0]
-
-  const user: AuthUser = {
-    id: `google_${Date.now()}`,
-    username,
-    name,
-    email,
-    avatarUrl: 'https://lh3.googleusercontent.com/a/default-user',
+export async function signInWithGoogle(): Promise<{ success: boolean; user?: AuthUser; error?: string }> {
+  if (!supabase) {
+    return { success: false, error: 'Supabase client is not available.' }
   }
 
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user))
-  } catch {
-    // Ignore storage quota errors
-  }
+    const isIframe = typeof window !== 'undefined' && window.self !== window.top
+    const callbackUrl = typeof window !== 'undefined' ? `${window.location.origin}/profile` : undefined
 
-  notify(user)
-  return { success: true, user }
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: callbackUrl,
+        queryParams: {
+          prompt: 'select_account',
+          access_type: 'offline',
+        },
+        skipBrowserRedirect: isIframe,
+      },
+    })
+
+    if (error) {
+      return { success: false, error: error.message }
+    }
+
+    if (isIframe && data?.url) {
+      const width = 520
+      const height = 650
+      const left = Math.max(0, (window.screen.width - width) / 2)
+      const top = Math.max(0, (window.screen.height - height) / 2)
+      const popup = window.open(
+        data.url,
+        'supabase_google_auth',
+        `width=${width},height=${height},top=${top},left=${left},status=no,resizable=yes`,
+      )
+      if (!popup) {
+        return {
+          success: false,
+          error: 'Popup was blocked by your browser. Please allow popups for this site.',
+        }
+      }
+      return { success: true }
+    }
+
+    return { success: true }
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Google authentication could not be completed.'
+    return { success: false, error: message }
+  }
 }
 
 export async function signInWithTMDB(): Promise<{ success: boolean; user?: AuthUser }> {
@@ -197,6 +278,9 @@ export function updateUserProfile(updates: Partial<AuthUser>): AuthUser | null {
 }
 
 export function signOut(): void {
+  if (supabase) {
+    supabase.auth.signOut().catch(() => {})
+  }
   try {
     localStorage.removeItem(STORAGE_KEY)
     deleteMediaItem('cineverse_avatar_hq').catch(() => {})

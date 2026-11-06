@@ -13,7 +13,10 @@ import {
   LogOut,
   LogIn,
   Search,
+  ListPlus,
+  Trophy,
 } from 'lucide-react'
+import ProfileStatsAndBadges from '@/components/profile/ProfileStatsAndBadges'
 import {
   getCurrentUser,
   onAuthStateChange,
@@ -45,19 +48,26 @@ import {
   syncFavoritesFromSupabase,
   type FavoriteItem,
 } from '@/services/database/favoritesService'
+import {
+  getUserPlaylists,
+  deleteCustomPlaylist,
+  removeFromCustomPlaylist,
+  type CustomPlaylist,
+} from '@/services/database/playlistsService'
 import { tmdbImage, handleImageError } from '@/services/api/client'
 import { isVideoMedia } from '@/utils/mediaStorage'
 
-type ProfileTab = 'history' | 'watchlist' | 'favorites'
+type ProfileTab = 'overview' | 'history' | 'watchlist' | 'favorites' | 'playlists'
 
 export default function ProfilePage() {
   const navigate = useNavigate()
 
   const [user, setUser] = useState<AuthUser | null>(() => getCurrentUser())
-  const [activeTab, setActiveTab] = useState<ProfileTab>('history')
+  const [activeTab, setActiveTab] = useState<ProfileTab>('overview')
   const [historyItems, setHistoryItems] = useState<HistoryItem[]>(() => getWatchHistory())
   const [watchlistItems, setWatchlistItems] = useState<WatchlistItem[]>(() => getWatchlist())
   const [favoritesItems, setFavoritesItems] = useState<FavoriteItem[]>(() => getFavorites())
+  const [playlists, setPlaylists] = useState<CustomPlaylist[]>([])
   const [historySearch, setHistorySearch] = useState('')
 
   // Modal for editing custom avatar and banner
@@ -67,7 +77,7 @@ export default function ProfilePage() {
   const [nameInput, setNameInput] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  // Subscribe to auth, history, watchlist, and favorites changes + background sync from Supabase
+  // Subscribe to auth, history, watchlist, favorites & playlists + background sync from Supabase
   useEffect(() => {
     // Initial sync from remote Supabase tables if user is logged in
     syncHistoryFromSupabase().then((items) => {
@@ -78,6 +88,9 @@ export default function ProfilePage() {
     })
     syncFavoritesFromSupabase().then((items) => {
       if (items && items.length > 0) setFavoritesItems(items)
+    })
+    getUserPlaylists().then((lists) => {
+      if (lists) setPlaylists(lists)
     })
 
     const unsubAuth = onAuthStateChange((newUser) => {
@@ -358,11 +371,23 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        {/* ─── Clean Navigation Tabs (Watch History & Watchlist) ─── */}
-        <div className="flex items-center gap-4 border-b border-white/10 pb-1">
+        {/* ─── Clean Navigation Tabs ─── */}
+        <div className="flex items-center gap-2 sm:gap-4 border-b border-white/10 pb-1 overflow-x-auto custom-scrollbar">
+          <button
+            onClick={() => setActiveTab('overview')}
+            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === 'overview'
+                ? 'border-[#E50914] text-white font-semibold'
+                : 'border-transparent text-neutral-400 hover:text-white'
+            }`}
+          >
+            <Trophy className="w-4 h-4 text-amber-400" />
+            <span>Overview & Badges</span>
+          </button>
+
           <button
             onClick={() => setActiveTab('history')}
-            className={`px-4 py-3 text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'history'
                 ? 'border-[#E50914] text-white font-semibold'
                 : 'border-transparent text-neutral-400 hover:text-white'
@@ -374,7 +399,7 @@ export default function ProfilePage() {
 
           <button
             onClick={() => setActiveTab('watchlist')}
-            className={`px-4 py-3 text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'watchlist'
                 ? 'border-[#E50914] text-white font-semibold'
                 : 'border-transparent text-neutral-400 hover:text-white'
@@ -386,7 +411,7 @@ export default function ProfilePage() {
 
           <button
             onClick={() => setActiveTab('favorites')}
-            className={`px-4 py-3 text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'favorites'
                 ? 'border-[#E50914] text-white font-semibold'
                 : 'border-transparent text-neutral-400 hover:text-white'
@@ -395,7 +420,33 @@ export default function ProfilePage() {
             <Heart className="w-4 h-4" />
             <span>Favorites ({favoritesItems.length})</span>
           </button>
+
+          <button
+            onClick={() => {
+              setActiveTab('playlists')
+              getUserPlaylists().then((lists) => {
+                if (lists) setPlaylists(lists)
+              })
+            }}
+            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === 'playlists'
+                ? 'border-[#E50914] text-white font-semibold'
+                : 'border-transparent text-neutral-400 hover:text-white'
+            }`}
+          >
+            <ListPlus className="w-4 h-4" />
+            <span>Playlists ({playlists.length})</span>
+          </button>
         </div>
+
+        {/* ─── Overview Tab: Stats, Heatmap, Genre Rings & Badges ─── */}
+        {activeTab === 'overview' && (
+          <ProfileStatsAndBadges
+            historyItems={historyItems}
+            watchlistItems={watchlistItems}
+            favoritesItems={favoritesItems}
+          />
+        )}
 
         {/* ─── Watch History Tab (ZERO Mock Data) ─── */}
         {activeTab === 'history' && (
@@ -750,6 +801,132 @@ export default function ProfilePage() {
                     </div>
                   )
                 })}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* ─── Playlists Tab ─── */}
+        {activeTab === 'playlists' && (
+          <section className="space-y-6">
+            <div>
+              <h2 className="text-lg font-bold text-white">Your Custom Playlists</h2>
+              <p className="text-xs text-neutral-400">
+                Curated collections you've organized to watch or share.
+              </p>
+            </div>
+
+            {playlists.length === 0 ? (
+              <div className="text-center py-20 px-4 rounded-xl bg-white/[0.02] border border-white/5">
+                <ListPlus className="w-12 h-12 text-neutral-600 mx-auto mb-3" />
+                <h3 className="text-base font-semibold text-white mb-1">No Custom Playlists Yet</h3>
+                <p className="text-xs text-neutral-400 max-w-sm mx-auto mb-5">
+                  When streaming any movie or series, tap the "+ Playlist" button to create custom playlists like "Horror Marathon" or "Anime Classics".
+                </p>
+                <Link
+                  to="/trending"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E50914] text-white text-xs font-semibold hover:bg-[#d00812] transition-colors"
+                >
+                  <Play className="w-3.5 h-3.5 fill-white" />
+                  <span>Browse Trending</span>
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                {playlists.map((pl) => (
+                  <div
+                    key={pl.id}
+                    className="p-5 rounded-2xl bg-[#1a1a1a] border border-white/5 space-y-4 shadow-lg"
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <h3 className="text-base font-bold text-white flex items-center gap-2">
+                          <span>{pl.title}</span>
+                          <span className="text-xs text-neutral-400 font-normal px-2 py-0.5 rounded-full bg-white/10">
+                            {pl.items?.length || 0} title{pl.items?.length === 1 ? '' : 's'}
+                          </span>
+                        </h3>
+                        {pl.description && (
+                          <p className="text-xs text-neutral-400 mt-0.5">{pl.description}</p>
+                        )}
+                      </div>
+
+                      <button
+                        onClick={async () => {
+                          if (window.confirm(`Delete playlist "${pl.title}"?`)) {
+                            await deleteCustomPlaylist(pl.id)
+                            setPlaylists((prev) => prev.filter((p) => p.id !== pl.id))
+                          }
+                        }}
+                        className="p-1.5 rounded-lg text-neutral-500 hover:text-red-400 hover:bg-white/5 transition-colors cursor-pointer"
+                        title="Delete Playlist"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    {!pl.items || pl.items.length === 0 ? (
+                      <p className="text-xs text-neutral-500 italic py-3">
+                        This playlist is currently empty. Add titles while watching!
+                      </p>
+                    ) : (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        {pl.items.map((item) => (
+                          <div
+                            key={`${item.media_type}-${item.media_id}`}
+                            className="group relative rounded-lg overflow-hidden bg-[#242424] aspect-[2/3] border border-white/5 shadow-md"
+                          >
+                            <Link to={`/watch/${item.media_type}/${item.media_id}`}>
+                              {item.poster_path ? (
+                                <img
+                                  src={tmdbImage(item.poster_path, 'w185')}
+                                  alt={item.title}
+                                  referrerPolicy="no-referrer"
+                                  onError={handleImageError}
+                                  className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center p-2 text-center text-[10px] text-white/50">
+                                  {item.title}
+                                </div>
+                              )}
+                              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                                <Play className="w-6 h-6 text-white fill-white" />
+                              </div>
+                            </Link>
+
+                            <button
+                              onClick={async () => {
+                                await removeFromCustomPlaylist(pl.id, item.media_id, item.media_type)
+                                setPlaylists((prev) =>
+                                  prev.map((p) =>
+                                    p.id === pl.id
+                                      ? {
+                                          ...p,
+                                          items: (p.items || []).filter(
+                                            (i) =>
+                                              !(
+                                                i.media_id === item.media_id &&
+                                                i.media_type === item.media_type
+                                              ),
+                                          ),
+                                        }
+                                      : p,
+                                  ),
+                                )
+                              }}
+                              className="absolute top-1.5 right-1.5 p-1 rounded-md bg-black/70 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow"
+                              title="Remove from playlist"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
             )}
           </section>

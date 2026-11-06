@@ -17,6 +17,11 @@ import EmbedVideoPlayer from '@/components/player/EmbedVideoPlayer'
 import YouTubeEpisodeList from '@/components/player/YouTubeEpisodeList'
 import YouTubeUpNextList from '@/components/player/YouTubeUpNextList'
 import YouTubeVideoDetails from '@/components/player/YouTubeVideoDetails'
+import CommentsSection from '@/components/player/CommentsSection'
+import FriendShareModal from '@/components/player/FriendShareModal'
+import AddToPlaylistModal from '@/components/player/AddToPlaylistModal'
+import RatingModal from '@/components/player/RatingModal'
+import { getUserRating } from '@/services/database/ratingsService'
 import type { MovieDetails } from '@/types/movie'
 import type { TVShowDetails, SeasonDetails } from '@/types/tv'
 
@@ -62,6 +67,18 @@ export default function WatchPage() {
       setInList(isInWatchlist(mediaId, mediaType))
     })
     return unsubscribe
+  }, [mediaId, mediaType])
+
+  // ─── Share, Playlist & Rating Modals State ───
+  const [shareModalOpen, setShareModalOpen] = useState(false)
+  const [playlistModalOpen, setPlaylistModalOpen] = useState(false)
+  const [ratingModalOpen, setRatingModalOpen] = useState(false)
+  const [userRating, setUserRating] = useState<number | null>(null)
+
+  useEffect(() => {
+    if (!isNaN(mediaId)) {
+      getUserRating(mediaId, mediaType).then(setUserRating)
+    }
   }, [mediaId, mediaType])
 
   // ─── Fetch Media Details (Movie or TV Show) ───
@@ -274,15 +291,16 @@ export default function WatchPage() {
     showToast(isAdded ? 'Added to My List' : 'Removed from My List')
   }
 
-  const handleShareClick = async () => {
-    try {
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(window.location.href)
-        showToast('Link copied to clipboard!')
-      }
-    } catch {
-      showToast('Link copied!')
-    }
+  const handleShareClick = () => {
+    setShareModalOpen(true)
+  }
+
+  const handleAddToPlaylistClick = () => {
+    setPlaylistModalOpen(true)
+  }
+
+  const handleRateClick = () => {
+    setRatingModalOpen(true)
   }
 
   const handleBack = () => {
@@ -393,8 +411,18 @@ export default function WatchPage() {
               inWatchlist={inList}
               onToggleWatchlist={handleWatchlistClick}
               onShare={handleShareClick}
+              onAddToPlaylist={handleAddToPlaylistClick}
+              onRate={handleRateClick}
+              userRating={userRating}
               currentSeasonNumber={currentSeason}
               currentEpisodeNumber={currentEpisode}
+            />
+
+            {/* User Comments, Reviews, and Ratings Section directly below Video */}
+            <CommentsSection
+              mediaId={mediaId}
+              mediaType={mediaType}
+              title={title}
             />
           </div>
 
@@ -426,6 +454,47 @@ export default function WatchPage() {
           </div>
         </div>
       </div>
+
+      {/* ─── Friend Share Modal ─── */}
+      <FriendShareModal
+        isOpen={shareModalOpen}
+        onClose={() => setShareModalOpen(false)}
+        mediaId={mediaId}
+        mediaType={mediaType}
+        title={title}
+        currentSeason={currentSeason}
+        currentEpisode={currentEpisode}
+      />
+
+      {/* ─── Add to Custom Playlist Modal ─── */}
+      {activeItem && (
+        <AddToPlaylistModal
+          isOpen={playlistModalOpen}
+          onClose={() => setPlaylistModalOpen(false)}
+          media={{
+            id: activeItem.id,
+            media_type: mediaType,
+            title,
+            poster_path: activeItem.poster_path,
+            backdrop_path: activeItem.backdrop_path,
+            vote_average: activeItem.vote_average || 0,
+          }}
+        />
+      )}
+
+      {/* ─── 1-10 Star Rating Modal ─── */}
+      <RatingModal
+        isOpen={ratingModalOpen}
+        onClose={() => setRatingModalOpen(false)}
+        mediaId={mediaId}
+        mediaType={mediaType}
+        title={title}
+        currentRating={userRating}
+        onRatingSaved={(newR) => {
+          setUserRating(newR)
+          showToast(`Rated ${newR}/10!`)
+        }}
+      />
     </div>
   )
 }

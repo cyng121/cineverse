@@ -9,6 +9,7 @@ import {
   Share2,
   ChevronDown,
   Info,
+  ListPlus,
 } from 'lucide-react'
 import { getMediaLogo } from '@/services/api/logoService'
 import { tmdbImage } from '@/services/api/client'
@@ -23,6 +24,9 @@ interface YouTubeVideoDetailsProps {
   inWatchlist: boolean
   onToggleWatchlist: () => void
   onShare: () => void
+  onAddToPlaylist?: () => void
+  onRate?: () => void
+  userRating?: number | null
   currentSeasonNumber?: number
   currentEpisodeNumber?: number
 }
@@ -39,6 +43,9 @@ export default function YouTubeVideoDetails({
   inWatchlist,
   onToggleWatchlist,
   onShare,
+  onAddToPlaylist,
+  onRate,
+  userRating,
   currentSeasonNumber,
   currentEpisodeNumber,
 }: YouTubeVideoDetailsProps) {
@@ -135,19 +142,19 @@ export default function YouTubeVideoDetails({
       </div>
 
       {/* ─── 2. Metadata Row & Action Buttons ─── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-1">
         {/* Left Side: Rating, Year, Runtime, clean Genre text */}
-        <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
           {/* Light White Star Rating */}
-          <div className="flex items-center gap-1.5 font-bold text-white bg-white/[0.06] border border-white/10 px-3 py-1.5 rounded-full">
-            <Star className="w-4 h-4 fill-white/90 text-white/90" />
+          <div className="flex items-center gap-1.5 font-bold text-white bg-white/[0.06] border border-white/10 px-2.5 sm:px-3 py-1.5 rounded-full shrink-0">
+            <Star className="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-white/90 text-white/90" />
             <span className="font-extrabold text-white">{voteScore}</span>
             <span className="text-white/50 text-[11px] font-normal">/10</span>
           </div>
 
           {/* Year */}
           {releaseYear && (
-            <div className="flex items-center gap-1 text-white/80 font-medium">
+            <div className="flex items-center gap-1 text-white/80 font-medium shrink-0">
               <Calendar className="w-3.5 h-3.5 text-white/40" />
               <span>{releaseYear}</span>
             </div>
@@ -155,7 +162,7 @@ export default function YouTubeVideoDetails({
 
           {/* Runtime */}
           {runtimeStr && (
-            <div className="flex items-center gap-1 text-white/80 font-medium">
+            <div className="flex items-center gap-1 text-white/80 font-medium shrink-0">
               <Clock className="w-3.5 h-3.5 text-white/40" />
               <span>{runtimeStr}</span>
             </div>
@@ -163,55 +170,85 @@ export default function YouTubeVideoDetails({
 
           {/* Genres as clean inline text */}
           {genres.length > 0 && (
-            <span className="text-white/50 text-xs hidden md:inline">
+            <span className="text-white/50 text-xs hidden sm:inline truncate max-w-[200px]">
               • {genres.slice(0, 3).join(', ')}
             </span>
           )}
         </div>
 
-        {/* Right Side: Action Buttons */}
-        <div className="flex items-center gap-2">
+        {/* Right Side: Action Buttons (Fully mobile touch scrollable, never hidden or wrapping awkwardly) */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full lg:w-auto -mx-1 px-1 shrink-0">
           {/* Christmas Gift Icon */}
-          <ChristmasGiftIcon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+          <div className="shrink-0">
+            <ChristmasGiftIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+          </div>
 
-          {/* Watchlist Button */}
+          {/* Watchlist Button with GREY Theme when Added */}
           <button
             onClick={onToggleWatchlist}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer active:scale-95 ${
+            className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer active:scale-95 shrink-0 whitespace-nowrap shadow-sm ${
               inWatchlist
-                ? 'bg-[#E50914] hover:bg-[#dc2626] text-white shadow-md shadow-[#E50914]/30 border border-[#E50914]'
+                ? 'bg-[#27272a] hover:bg-[#323238] text-neutral-100 border border-neutral-500/70'
                 : 'bg-white/10 hover:bg-white/20 text-white border border-white/10'
             }`}
           >
             {inWatchlist ? (
               <>
-                <Check className="w-3.5 h-3.5 text-white" />
-                <span>In Watchlist</span>
+                <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>Added to Watchlist</span>
               </>
             ) : (
               <>
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5 shrink-0" />
                 <span>Watchlist</span>
               </>
             )}
           </button>
 
-          {/* Share Button */}
+          {/* Add to Custom Playlist Button */}
+          {onAddToPlaylist && (
+            <button
+              onClick={onAddToPlaylist}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
+              title="Save to Playlist"
+            >
+              <ListPlus className="w-3.5 h-3.5 text-neutral-300 shrink-0" />
+              <span>Playlist</span>
+            </button>
+          )}
+
+          {/* Rate Button */}
+          {onRate && (
+            <button
+              onClick={onRate}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap ${
+                userRating
+                  ? 'bg-yellow-500/20 border-yellow-500/40 text-yellow-300'
+                  : 'bg-white/10 hover:bg-white/20 border-white/10 text-white'
+              }`}
+              title="Rate this title"
+            >
+              <Star className={`w-3.5 h-3.5 shrink-0 ${userRating ? 'fill-yellow-400 text-yellow-400' : ''}`} />
+              <span>{userRating ? `${userRating}/10` : 'Rate'}</span>
+            </button>
+          )}
+
+          {/* Share with Friends Button */}
           <button
             onClick={onShare}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer active:scale-95"
-            title="Share"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
+            title="Share with Friends"
           >
-            <Share2 className="w-3.5 h-3.5" />
+            <Share2 className="w-3.5 h-3.5 shrink-0" />
             <span>Share</span>
           </button>
 
           {/* Details Link */}
           <Link
             to={detailsUrl}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer active:scale-95"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
           >
-            <Info className="w-3.5 h-3.5" />
+            <Info className="w-3.5 h-3.5 shrink-0" />
             <span>Details</span>
           </Link>
         </div>

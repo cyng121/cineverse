@@ -1,8 +1,9 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useRef, useState, useEffect } from 'react'
 import { Star, Heart } from 'lucide-react'
 import { tmdbImage, handleImageError } from '@/services/api/client'
+import { getCurrentUser } from '@/services/auth/authService'
 import type { MediaItem } from '@/components/carousel/ExpandedPreviewCard'
 import {
   isFavorite,
@@ -35,6 +36,7 @@ export default function MediaCard({
   onCardLeave,
   onCardTap,
 }: MediaCardProps) {
+  const navigate = useNavigate()
   const [isHovered, setIsHovered] = useState(false)
   const [isFav, setIsFav] = useState(() => isFavorite(id, mediaType))
   const cardRef = useRef<HTMLAnchorElement>(null)
@@ -52,6 +54,11 @@ export default function MediaCard({
   const handleFavoriteToggle = (e: React.MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
+    const user = getCurrentUser()
+    if (!user) {
+      navigate('/auth')
+      return
+    }
     const newState = toggleFavorite({
       id,
       title,

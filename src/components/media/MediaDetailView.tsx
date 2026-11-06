@@ -17,6 +17,7 @@ import {
   toggleWatchlist,
   subscribeWatchlist,
 } from '@/services/database/watchlistService'
+import { getCurrentUser } from '@/services/auth/authService'
 import TrailerModal from '@/components/media/TrailerModal'
 import SeasonEpisodeSelector from '@/components/media/SeasonEpisodeSelector'
 import CastRow from '@/components/media/CastRow'
@@ -71,6 +72,12 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
   }
 
   const handleWatchlistClick = () => {
+    const user = getCurrentUser()
+    if (!user) {
+      showToast('Please sign in to save titles to your Watchlist!')
+      setTimeout(() => navigate('/auth'), 700)
+      return
+    }
     const isAdded = toggleWatchlist({
       id: data.id,
       title,
@@ -441,14 +448,14 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
             <button
               onClick={handleWatchlistClick}
               className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border transition-all active:scale-95 cursor-pointer shadow-sm flex items-center justify-center backdrop-blur-sm ${inList
-                  ? 'bg-[#1c1e28] border-[#E50914]/60 text-[#E50914]'
+                  ? 'bg-[#27272a] hover:bg-[#323238] border-neutral-500/70 text-neutral-100'
                   : 'bg-[#1c1e28] hover:bg-[#252836] border-white/10 text-white/75 hover:text-white'
                 }`}
               title={inList ? 'In Watchlist' : 'Add to Watchlist'}
               aria-label="Watchlist"
             >
               <Bookmark
-                className={`w-3.5 h-3.5 ${inList ? 'fill-[#E50914] text-[#E50914]' : ''}`}
+                className={`w-3.5 h-3.5 ${inList ? 'fill-neutral-200 text-neutral-200' : ''}`}
               />
             </button>
           </div>

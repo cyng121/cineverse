@@ -271,11 +271,15 @@ export default function ExpandedPreviewCard({
 
                 <button
                   onClick={handleWatchlistToggle}
-                  className="w-10 h-10 rounded-full border border-white/30 bg-white/10 text-white flex items-center justify-center cursor-pointer"
+                  className={`w-10 h-10 rounded-full border transition-colors cursor-pointer flex items-center justify-center ${
+                    inWatchlist
+                      ? 'bg-[#27272a] hover:bg-[#323238] border-neutral-500/70 text-neutral-100'
+                      : 'border-white/30 bg-white/10 text-white hover:bg-white/20'
+                  }`}
                   aria-label="Watchlist"
                   title="Watchlist"
                 >
-                  {inWatchlist ? <Check className="w-4 h-4 text-[#46d369]" /> : <Plus className="w-4 h-4" />}
+                  {inWatchlist ? <Check className="w-4 h-4 text-emerald-400" /> : <Plus className="w-4 h-4" />}
                 </button>
 
                 <button
@@ -419,12 +423,16 @@ export default function ExpandedPreviewCard({
                 {/* Add to Watchlist */}
                 <button
                   onClick={handleWatchlistToggle}
-                  className="w-7 h-7 rounded-full border border-white/40 bg-neutral-800/80 hover:bg-neutral-700/80 hover:border-white text-white flex items-center justify-center active:scale-95 transition cursor-pointer"
+                  className={`w-7 h-7 rounded-full border active:scale-95 transition cursor-pointer flex items-center justify-center ${
+                    inWatchlist
+                      ? 'bg-[#27272a] hover:bg-[#323238] border-neutral-500/70 text-neutral-100'
+                      : 'border-white/40 bg-neutral-800/80 hover:bg-neutral-700/80 hover:border-white text-white'
+                  }`}
                   title="Add to My List"
                   aria-label="Add to watchlist"
                 >
                   {inWatchlist ? (
-                    <Check className="w-3.5 h-3.5 text-[#46d369]" />
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
                     <Plus className="w-3.5 h-3.5" />
                   )}

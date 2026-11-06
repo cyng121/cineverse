@@ -145,7 +145,8 @@ export default function Navbar() {
                   {user ? (
                     <div className="px-4 py-2 border-b border-white/10">
                       <p className="text-[11px] text-neutral-400">Signed in as</p>
-                      <p className="text-xs font-semibold text-white truncate">{user.username}</p>
+                      <p className="text-xs font-semibold text-white truncate">{user.name || user.username}</p>
+                      {user.email && <p className="text-[10px] text-neutral-400 truncate mt-0.5">{user.email}</p>}
                     </div>
                   ) : (
                     <div className="p-2 border-b border-white/10">
