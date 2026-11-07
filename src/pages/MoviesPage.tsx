@@ -1,4 +1,5 @@
 import MediaFilterCatalog, { type GenreOption, type FilterOption } from '@/components/catalog/MediaFilterCatalog'
+import { useSEO } from '@/hooks/useSEO'
 
 const MOVIE_GENRES: GenreOption[] = [
   { id: 28, name: 'Action' },
@@ -30,6 +31,21 @@ const MOVIE_TYPE_OPTIONS: FilterOption[] = [
 ]
 
 export default function MoviesPage() {
+  useSEO({
+    title: 'Watch HD Movies Online — Free Movies Catalog | Cineverse',
+    description:
+      'Explore thousands of movies on Cineverse. Filter by Action, Sci-Fi, Drama, Horror, Comedy, and discover top-rated & upcoming cinematic releases in HD.',
+    keywords:
+      'watch movies online, popular movies, top rated films, new movies 2026, cinema streaming, cineverse movies',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Movies Catalog – Cineverse',
+      description: 'Stream popular, trending, and top-rated movies in HD.',
+      url: 'https://cineverse.hiotaku.in/movies',
+    },
+  })
+
   return (
     <main className="min-h-screen bg-[#141414] pt-20 sm:pt-24 md:pt-28 pb-24">
       <MediaFilterCatalog

@@ -54,7 +54,7 @@ export default function Navbar() {
       <div className="h-16 md:h-[70px] px-8 sm:px-12 md:px-16 lg:px-20 xl:px-24 flex items-center justify-between">
         {/* Left Side: Brand Logo + Primary Nav Links */}
         <div className="flex items-center gap-10 lg:gap-14">
-          {/* Brand Logo - Crisp Solid Red with Santa Hat in Christmas mode */}
+          {/* Brand Logo - Crisp Solid Red text with Santa Hat in Christmas mode */}
           <Link to="/" className="flex items-center shrink-0 relative group">
             {isChristmas && (
               <span className="absolute -top-3.5 -left-2.5 z-10 transition-transform group-hover:rotate-6">
@@ -114,7 +114,8 @@ export default function Navbar() {
                       loop
                       muted
                       playsInline
-                      className="w-full h-full object-cover pointer-events-none"
+                      preload="auto"
+                      className="w-full h-full object-cover pointer-events-none transform-gpu"
                     />
                   ) : (
                     <img src={user.avatarUrl} alt={user.username} className="w-full h-full object-cover" />
@@ -164,12 +165,6 @@ export default function Navbar() {
                     className="block px-4 py-2 text-[#e5e5e5] hover:text-white hover:bg-white/10 transition-colors"
                   >
                     Account
-                  </Link>
-                  <Link
-                    to="/settings"
-                    className="block px-4 py-2 text-[#e5e5e5] hover:text-white hover:bg-white/10 transition-colors"
-                  >
-                    Settings
                   </Link>
 
                   {/* Holiday Mode Quick Toggle */}

@@ -3,16 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/images/cineverse-icon.png" />
     <meta name="theme-color" content="#141414" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Discover, stream, and track your favorite movies and TV shows." />
-    <meta property="og:title" content="Cineverse" />
-    <meta property="og:description" content="Discover, stream, and track your favorite movies and TV shows." />
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Cineverse – Watch Free Movies, TV Shows &amp; Anime in HD</title>
+    <meta name="title" content="Cineverse – Watch Free Movies, TV Shows &amp; Anime in HD" />
+    <meta name="description" content="Discover, stream, and track your favorite movies, TV shows, and anime in HD. Enjoy cinema anywhere with watchlists, trailers, and reviews on Cineverse." />
+    <meta name="keywords" content="watch movies online, free hd streaming, tv series, anime online, cineverse, movie trailers, streaming site" />
+    <meta name="author" content="Cineverse" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://cineverse.hiotaku.in/" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cineverse" />
+    <meta property="og:url" content="https://cineverse.hiotaku.in/" />
+    <meta property="og:title" content="Cineverse – Watch Free Movies, TV Shows &amp; Anime in HD" />
+    <meta property="og:description" content="Discover, stream, and track your favorite movies, TV shows, and anime in HD. Enjoy cinema anywhere with watchlists, trailers, and reviews." />
+    <meta property="og:image" content="https://cineverse.hiotaku.in/images/spiderman.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cineverse Streaming Platform" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://cineverse.hiotaku.in/" />
+    <meta name="twitter:title" content="Cineverse – Watch Free Movies, TV Shows &amp; Anime in HD" />
+    <meta name="twitter:description" content="Discover, stream, and track your favorite movies, TV shows, and anime in HD." />
+    <meta name="twitter:image" content="https://cineverse.hiotaku.in/images/spiderman.png" />
+
+    <!-- Google Fonts Preconnect & Styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" />
-    <title>Cineverse</title>
+
+    <!-- Schema.org WebSite with SearchAction for Google Sitelinks Searchbox -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://cineverse.hiotaku.in/#website",
+          "url": "https://cineverse.hiotaku.in/",
+          "name": "Cineverse",
+          "description": "Stream thousands of movies, TV shows, and anime online in high definition.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://cineverse.hiotaku.in/search?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://cineverse.hiotaku.in/#app",
+          "name": "Cineverse",
+          "applicationCategory": "EntertainmentApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript. Requires HTML5.",
+          "url": "https://cineverse.hiotaku.in/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "name": [
+            "Movies",
+            "TV Shows",
+            "Anime",
+            "Trending",
+            "Search"
+          ],
+          "url": [
+            "https://cineverse.hiotaku.in/movies",
+            "https://cineverse.hiotaku.in/tv",
+            "https://cineverse.hiotaku.in/anime",
+            "https://cineverse.hiotaku.in/trending",
+            "https://cineverse.hiotaku.in/search"
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

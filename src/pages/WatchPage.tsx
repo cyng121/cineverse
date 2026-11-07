@@ -24,6 +24,7 @@ import FriendShareModal from '@/components/player/FriendShareModal'
 import AddToPlaylistModal from '@/components/player/AddToPlaylistModal'
 import RatingModal from '@/components/player/RatingModal'
 import { getUserRating } from '@/services/database/ratingsService'
+import { useSEO } from '@/hooks/useSEO'
 import type { MovieDetails } from '@/types/movie'
 import type { TVShowDetails, SeasonDetails } from '@/types/tv'
 
@@ -31,6 +32,11 @@ export default function WatchPage() {
   const { type, id } = useParams<{ type: 'movie' | 'tv'; id: string }>()
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+
+  useSEO({
+    title: 'Watch Stream Player | Cineverse',
+    noindex: true,
+  })
 
   const mediaType = type === 'tv' ? 'tv' : 'movie'
   const mediaId = id ? parseInt(id, 10) : NaN

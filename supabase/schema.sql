@@ -143,10 +143,16 @@ VALUES (
     'profiles',
     'profiles',
     true,
-    10485760,
-    ARRAY['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif', 'video/mp4', 'video/webm']
+    52428800, -- 50MB limit
+    ARRAY[
+        'image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif',
+        'video/mp4', 'video/webm', 'video/ogg', 'video/quicktime'
+    ]
 )
-ON CONFLICT (id) DO UPDATE SET public = true;
+ON CONFLICT (id) DO UPDATE SET
+    public = true,
+    file_size_limit = 52428800,
+    allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 CREATE POLICY "Public read on profiles storage"
 ON storage.objects FOR SELECT

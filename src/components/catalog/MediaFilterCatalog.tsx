@@ -365,8 +365,15 @@ export default function MediaFilterCatalog({
       setIsLoadingMore(true)
       const nextPage = page + 1
       const res = await fetchCatalogItems(nextPage)
-      setItems((prev) => [...prev, ...res.results])
+      setItems((prev) => {
+        const existingIds = new Set(prev.map((item) => item.id))
+        const uniqueIncoming = res.results.filter((item) => !existingIds.has(item.id))
+        return [...prev, ...uniqueIncoming]
+      })
       setPage(nextPage)
+      if (res.total_pages) {
+        setTotalPages(res.total_pages)
+      }
     } catch (err) {
       console.error('Failed to load more:', err)
     } finally {

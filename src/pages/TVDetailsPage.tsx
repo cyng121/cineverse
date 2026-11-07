@@ -4,6 +4,7 @@ import { ArrowLeft, Tv } from 'lucide-react'
 import { getTVShowDetails } from '@/services/tv/tvService'
 import { DetailSkeleton } from '@/components/feedback/Skeletons'
 import MediaDetailView from '@/components/media/MediaDetailView'
+import { useSEO } from '@/hooks/useSEO'
 import type { TVShowDetails } from '@/types/tv'
 
 export default function TVDetailsPage() {
@@ -13,6 +14,99 @@ export default function TVDetailsPage() {
   const [tvShow, setTvShow] = useState<TVShowDetails | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  const creatorName = tvShow?.created_by?.[0]?.name
+  const castList = tvShow?.credits?.cast?.slice(0, 5).map((c) => c.name) || []
+  const showYear = tvShow?.first_air_date ? ` (${tvShow.first_air_date.slice(0, 4)})` : ''
+  const showImage = tvShow?.backdrop_path
+    ? `https://image.tmdb.org/t/p/w1280${tvShow.backdrop_path}`
+    : tvShow?.poster_path
+      ? `https://image.tmdb.org/t/p/w780${tvShow.poster_path}`
+      : undefined
+
+  const schemaJsonLd = tvShow
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TVSeries',
+          name: tvShow.name,
+          description: tvShow.overview,
+          image: showImage,
+          startDate: tvShow.first_air_date,
+          numberOfSeasons: tvShow.number_of_seasons,
+          numberOfEpisodes: tvShow.number_of_episodes,
+          genre: tvShow.genres?.map((g) => g.name) || [],
+          ...(tvShow.vote_average
+            ? {
+                aggregateRating: {
+                  '@type': 'AggregateRating',
+                  ratingValue: tvShow.vote_average.toFixed(1),
+                  bestRating: '10',
+                  worstRating: '1',
+                  ratingCount: tvShow.vote_count || 100,
+                },
+              }
+            : {}),
+          ...(creatorName
+            ? {
+                creator: {
+                  '@type': 'Person',
+                  name: creatorName,
+                },
+              }
+            : {}),
+          ...(castList.length > 0
+            ? {
+                actor: castList.map((name) => ({
+                  '@type': 'Person',
+                  name,
+                })),
+              }
+            : {}),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: 'https://cineverse.hiotaku.in/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'TV Shows',
+              item: 'https://cineverse.hiotaku.in/tv',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: tvShow.name,
+              item: typeof window !== 'undefined' ? window.location.href : '',
+            },
+          ],
+        },
+      ]
+    : undefined
+
+  useSEO({
+    title: tvShow
+      ? `${tvShow.name}${showYear} — Watch All Seasons Online | Cineverse`
+      : 'Watch TV Series Online in HD | Cineverse',
+    description:
+      tvShow?.overview ||
+      (tvShow?.name
+        ? `Stream all seasons and episodes of ${tvShow.name} in HD on Cineverse. High-fidelity video streaming with episode guides and trailers.`
+        : 'Watch full TV shows and series online in high definition on Cineverse.'),
+    image: showImage,
+    type: 'video.tv_show',
+    keywords: tvShow
+      ? `${tvShow.name}, watch ${tvShow.name} online, stream ${tvShow.name} free, all episodes, ${tvShow.genres?.map((g) => g.name).join(', ')}, cineverse series`
+      : undefined,
+    jsonLd: schemaJsonLd,
+  })
 
   useEffect(() => {
     // Scroll to top on id change
@@ -32,9 +126,6 @@ export default function TVDetailsPage() {
       .then((data) => {
         if (!cancelled) {
           setTvShow(data)
-          if (data.name) {
-            document.title = `${data.name} — Cineverse`
-          }
         }
       })
       .catch((err) => {

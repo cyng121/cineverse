@@ -19,27 +19,65 @@ export interface RemoteProfile {
 const BROADCAST_CHANNEL_NAME = 'cineverse_profile_sync_channel'
 
 /**
- * Upload a local avatar or banner image to Supabase Storage in the 'profiles' bucket.
+ * Upload a local avatar or banner media (static images, GIFs, animated WebP, or MP4/WebM videos)
+ * to Supabase Storage in the 'profiles' bucket.
  * Generates an account-scoped storage path: `${userId}/${type}-${timestamp}.${ext}`
- * Falls back safely to an optimized data URL if the remote storage bucket is temporarily unreachable.
+ * Sets appropriate MIME headers for smooth video streaming and animated playback.
  */
 export async function uploadProfileMedia(
   userId: string,
   file: File,
   type: 'avatar' | 'banner',
 ): Promise<string> {
-  const ext = file.name.split('.').pop()?.toLowerCase() || (type === 'avatar' ? 'png' : 'jpg')
-  const cleanExt = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'mp4', 'webm'].includes(ext) ? ext : 'png'
+  const mimeMap: Record<string, string> = {
+    'video/mp4': 'mp4',
+    'video/webm': 'webm',
+    'video/quicktime': 'mov',
+    'video/ogg': 'ogg',
+    'image/gif': 'gif',
+    'image/webp': 'webp',
+    'image/png': 'png',
+    'image/jpeg': 'jpg',
+  }
+
+  let ext = file.name.split('.').pop()?.toLowerCase() || ''
+  if (!ext || ext.length > 5) {
+    if (file.type && mimeMap[file.type]) {
+      ext = mimeMap[file.type]
+    } else if (file.type.includes('gif')) ext = 'gif'
+    else if (file.type.includes('webp')) ext = 'webp'
+    else if (file.type.includes('mp4')) ext = 'mp4'
+    else if (file.type.includes('webm')) ext = 'webm'
+    else if (file.type.includes('quicktime')) ext = 'mov'
+    else if (file.type.includes('ogg')) ext = 'ogg'
+    else if (file.type.includes('jpeg') || file.type.includes('jpg')) ext = 'jpg'
+    else ext = 'png'
+  }
+
+  const allowedExts = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'avif', 'svg', 'mp4', 'webm', 'mov', 'ogg', 'm4v']
+  const cleanExt = allowedExts.includes(ext)
+    ? ext
+    : (file.type.startsWith('video/') ? 'mp4' : 'png')
+
   const filePath = `${userId}/${type}-${Date.now()}.${cleanExt}`
+
+  const contentType = file.type || (
+    cleanExt === 'mp4' ? 'video/mp4' :
+    cleanExt === 'webm' ? 'video/webm' :
+    cleanExt === 'gif' ? 'image/gif' :
+    cleanExt === 'webp' ? 'image/webp' :
+    cleanExt === 'avif' ? 'image/avif' :
+    `image/${cleanExt}`
+  )
 
   if (supabase) {
     try {
       const { error: uploadError } = await supabase.storage
         .from('profiles')
         .upload(filePath, file, {
-          cacheControl: '3600',
+          cacheControl: '31536000', // 1 year cache for immutable media URLs
           upsert: true,
-          contentType: file.type || `image/${cleanExt}`,
+          contentType,
         })
 
       if (!uploadError) {
@@ -51,7 +89,7 @@ export async function uploadProfileMedia(
           return publicUrlData.publicUrl
         }
       } else {
-        console.warn('Supabase storage upload returned notice, applying fallback:', uploadError.message)
+        console.warn('Supabase storage upload notice, utilizing fallback:', uploadError.message)
       }
     } catch (err) {
       console.warn('Storage upload error, utilizing fallback:', err)
@@ -62,7 +100,7 @@ export async function uploadProfileMedia(
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(reader.result as string)
-    reader.onerror = () => reject(new Error('Failed to read image file'))
+    reader.onerror = () => reject(new Error('Failed to read media file'))
     reader.readAsDataURL(file)
   })
 }

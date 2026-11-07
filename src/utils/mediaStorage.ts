@@ -80,12 +80,31 @@ export async function deleteMediaItem(key: string): Promise<void> {
 /** Helper to check whether a media URL or data string represents a video format */
 export function isVideoMedia(url?: string | null): boolean {
   if (!url) return false
-  const lower = url.toLowerCase()
+  const lower = url.trim().toLowerCase()
   return (
     lower.startsWith('data:video/') ||
-    lower.endsWith('.mp4') ||
-    lower.endsWith('.webm') ||
-    lower.includes('.mp4?') ||
-    lower.includes('.webm?')
+    (lower.startsWith('blob:') && (lower.includes('video') || lower.includes('.mp4') || lower.includes('.webm'))) ||
+    /\.(mp4|webm|mov|ogg|m4v)(\?.*)?$/i.test(lower) ||
+    lower.includes('.mp4') ||
+    lower.includes('.webm') ||
+    lower.includes('.mov') ||
+    lower.includes('.ogg') ||
+    lower.includes('.m4v') ||
+    lower.includes('video/mp4') ||
+    lower.includes('video/webm')
+  )
+}
+
+/** Helper to check whether a media URL or data string represents an animated image (GIF, animated WebP) or video */
+export function isAnimatedMedia(url?: string | null): boolean {
+  if (!url) return false
+  const lower = url.trim().toLowerCase()
+  return (
+    lower.startsWith('data:image/gif') ||
+    lower.startsWith('data:image/webp') ||
+    /\.(gif|webp)(\?.*)?$/i.test(lower) ||
+    lower.includes('.gif') ||
+    lower.includes('.webp') ||
+    isVideoMedia(url)
   )
 }

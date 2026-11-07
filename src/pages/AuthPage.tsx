@@ -2,6 +2,7 @@ import { useState, useEffect, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowLeft, CheckCircle2, UserPlus, LogIn } from 'lucide-react'
 import SpiderWebBackground from '@/components/auth/SpiderWebBackground'
+import { useSEO } from '@/hooks/useSEO'
 import {
   signInWithEmailPassword,
   signUpWithEmailPassword,
@@ -13,6 +14,11 @@ import { supabase } from '@/utils/supabase/client'
 
 export default function AuthPage() {
   const navigate = useNavigate()
+
+  useSEO({
+    title: 'Account Authentication | Cineverse',
+    noindex: true,
+  })
 
   // Strict Security: Form inputs always initialize completely empty
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signin')

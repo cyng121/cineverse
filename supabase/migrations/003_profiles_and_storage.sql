@@ -91,10 +91,16 @@ VALUES (
     'profiles',
     'profiles',
     true,
-    10485760, -- 10MB limit
-    ARRAY['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif', 'video/mp4', 'video/webm']
+    52428800, -- 50MB limit for ultra-high-quality images, animated WebP/GIFs, and looping videos
+    ARRAY[
+        'image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif',
+        'video/mp4', 'video/webm', 'video/ogg', 'video/quicktime'
+    ]
 )
-ON CONFLICT (id) DO UPDATE SET public = true;
+ON CONFLICT (id) DO UPDATE SET
+    public = true,
+    file_size_limit = 52428800,
+    allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 -- Storage Policies for 'profiles' bucket
 DROP POLICY IF EXISTS "Public read on profiles storage" ON storage.objects;

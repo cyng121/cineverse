@@ -1,4 +1,5 @@
 import MediaFilterCatalog, { type GenreOption, type FilterOption } from '@/components/catalog/MediaFilterCatalog'
+import { useSEO } from '@/hooks/useSEO'
 
 const TV_GENRES: GenreOption[] = [
   { id: 10759, name: 'Action & Adventure' },
@@ -25,6 +26,21 @@ const TV_TYPE_OPTIONS: FilterOption[] = [
 ]
 
 export default function TVShowsPage() {
+  useSEO({
+    title: 'Watch TV Shows & Series Online Free in HD | Cineverse',
+    description:
+      'Stream full TV shows, drama series, comedies, and sci-fi sagas in high definition on Cineverse. Track seasons, binge episodes, and discover hit television.',
+    keywords:
+      'watch tv shows online, stream tv series free, popular television series, binge series hd, cineverse tv shows',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'TV Shows & Series – Cineverse',
+      description: 'Stream popular, trending, and top-rated television shows in HD.',
+      url: 'https://cineverse.hiotaku.in/tv',
+    },
+  })
+
   return (
     <main className="min-h-screen bg-[#141414] pt-20 sm:pt-24 md:pt-28 pb-24">
       <MediaFilterCatalog

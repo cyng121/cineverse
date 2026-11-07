@@ -11,6 +11,7 @@ import {
 } from '@/services/movies/movieService'
 import { getTrendingTVShows, getPopularTVShows } from '@/services/tv/tvService'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
+import { useSEO } from '@/hooks/useSEO'
 import type { Movie } from '@/types/movie'
 import type { TVShow } from '@/types/tv'
 
@@ -25,6 +26,12 @@ interface HomeData {
 }
 
 export default function HomePage() {
+  useSEO({
+    title: 'Cineverse – Watch Free Movies, TV Shows & Anime in HD',
+    description: 'Stream trending movies, top-rated TV shows, and animated classics on Cineverse. Unlimited HD entertainment with trailers, cast details, and personalized watchlists.',
+    keywords: 'movies online, free streaming, hd movies, binge tv shows, cineverse watch, movie streaming',
+  })
+
   const { isChristmas } = useChristmasTheme()
   const [data, setData] = useState<HomeData | null>(null)
   const [isLoading, setIsLoading] = useState(true)

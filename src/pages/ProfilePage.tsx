@@ -17,6 +17,7 @@ import {
   Trophy,
   RotateCw,
 } from 'lucide-react'
+import { useSEO } from '@/hooks/useSEO'
 import ProfileStatsAndBadges from '@/components/profile/ProfileStatsAndBadges'
 import {
   getCurrentUser,
@@ -79,6 +80,11 @@ function formatTimeAgo(timestamp: number): string {
 
 export default function ProfilePage() {
   const navigate = useNavigate()
+
+  useSEO({
+    title: 'My Profile & Watchlist | Cineverse',
+    noindex: true,
+  })
 
   const [user, setUser] = useState<AuthUser | null>(() => getCurrentUser())
   const [activeTab, setActiveTab] = useState<ProfileTab>('overview')
@@ -201,26 +207,32 @@ export default function ProfilePage() {
     setEditModalOpen(true)
   }
 
-  // Handle local file upload for custom avatar or banner
+  // Handle local file upload for custom avatar or banner (up to 50MB, static images, GIFs, WebP, MP4, WebM)
   const handleFileUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
 
-    if (file.size > 10 * 1024 * 1024) {
-      alert('Media file is too large. Please select a file under 10MB.')
+    if (file.size > 50 * 1024 * 1024) {
+      alert('Media file is too large. Please select a file under 50MB.')
       return
     }
 
     setSelectedFile(file)
 
-    const reader = new FileReader()
-    reader.onload = (event) => {
-      const dataUrl = event.target?.result as string
-      if (dataUrl) {
-        setImageUrlInput(dataUrl)
+    if (file.type.startsWith('video/') || file.size > 5 * 1024 * 1024) {
+      // Instant memory-efficient preview for video or large media
+      const objectUrl = URL.createObjectURL(file)
+      setImageUrlInput(objectUrl)
+    } else {
+      const reader = new FileReader()
+      reader.onload = (event) => {
+        const dataUrl = event.target?.result as string
+        if (dataUrl) {
+          setImageUrlInput(dataUrl)
+        }
       }
+      reader.readAsDataURL(file)
     }
-    reader.readAsDataURL(file)
   }
 
   const handleSaveProfileChanges = async () => {
@@ -289,11 +301,12 @@ export default function ProfilePage() {
               isVideoMedia(user.bannerUrl) ? (
                 <video
                   src={user.bannerUrl}
-                  className="w-full h-full object-cover select-none"
+                  className="w-full h-full object-cover select-none transform-gpu pointer-events-none"
                   autoPlay
                   loop
                   muted
                   playsInline
+                  preload="auto"
                 />
               ) : (
                 <img
@@ -335,11 +348,12 @@ export default function ProfilePage() {
                       isVideoMedia(user.avatarUrl) ? (
                         <video
                           src={user.avatarUrl}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover transform-gpu pointer-events-none"
                           autoPlay
                           loop
                           muted
                           playsInline
+                          preload="auto"
                         />
                       ) : (
                         <img
@@ -1088,13 +1102,18 @@ export default function ProfilePage() {
 
             {/* Upload File Option */}
             <div>
-              <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                Upload from Device
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-medium text-neutral-300">
+                  Upload from Device
+                </label>
+                <span className="text-[10px] text-red-400 font-semibold">
+                  Max 50MB • HD Static / Animated / Video
+                </span>
+              </div>
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime"
                 onChange={handleFileUpload}
                 className="hidden"
               />
@@ -1104,20 +1123,23 @@ export default function ProfilePage() {
                 className="w-full h-10 px-4 rounded-lg bg-[#252730] hover:bg-[#2e313d] border border-white/10 text-xs font-medium text-white flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Camera className="w-4 h-4 text-neutral-400" />
-                <span>Choose Image File (JPG, PNG, WebP)</span>
+                <span>Choose File (JPG, PNG, GIF, WebP, MP4, WebM)</span>
               </button>
+              <p className="text-[10px] text-neutral-400 mt-1">
+                Supports ultra-high-definition avatars & banners, animated GIFs, animated WebP, and looping videos up to 50MB.
+              </p>
             </div>
 
             {/* Image URL Input Option */}
             <div>
               <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                Or Paste Image Link (URL)
+                Or Paste Media Link (URL or Video)
               </label>
               <input
                 type="url"
                 value={imageUrlInput}
                 onChange={(e) => setImageUrlInput(e.target.value)}
-                placeholder="https://example.com/image.png"
+                placeholder="https://example.com/media.mp4 or .gif or .png"
                 className="w-full h-10 px-3.5 rounded-lg bg-[#252730] border border-white/10 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-red-500"
               />
             </div>
@@ -1125,22 +1147,41 @@ export default function ProfilePage() {
             {/* Live Preview */}
             {imageUrlInput && (
               <div>
-                <span className="block text-xs font-medium text-neutral-400 mb-1.5">Preview:</span>
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-xs font-medium text-neutral-400">Live Preview:</span>
+                  {(isVideoMedia(imageUrlInput) || selectedFile?.type.startsWith('video/')) && (
+                    <span className="text-[10px] bg-red-600/30 text-red-300 border border-red-500/30 px-2 py-0.5 rounded-full font-semibold animate-pulse">
+                      HD Looping Video
+                    </span>
+                  )}
+                </div>
                 <div
                   className={`overflow-hidden border border-white/20 bg-black/40 flex items-center justify-center ${
                     modalMode === 'avatar'
-                      ? 'w-20 h-20 rounded-full mx-auto'
-                      : 'w-full h-28 rounded-lg'
+                      ? 'w-24 h-24 rounded-full mx-auto shadow-xl ring-2 ring-red-500/40'
+                      : 'w-full h-32 rounded-lg shadow-xl'
                   }`}
                 >
-                  <img
-                    src={imageUrlInput}
-                    alt="Preview"
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      ;(e.target as HTMLImageElement).src = '/images/cineverse-icon.png'
-                    }}
-                  />
+                  {isVideoMedia(imageUrlInput) || selectedFile?.type.startsWith('video/') ? (
+                    <video
+                      src={imageUrlInput}
+                      className="w-full h-full object-cover transform-gpu pointer-events-none"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                    />
+                  ) : (
+                    <img
+                      src={imageUrlInput}
+                      alt="Preview"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        ;(e.target as HTMLImageElement).src = '/images/cineverse-icon.png'
+                      }}
+                    />
+                  )}
                 </div>
               </div>
             )}

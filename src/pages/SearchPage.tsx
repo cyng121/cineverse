@@ -10,6 +10,7 @@ import { parseSearchQuery } from '@/services/search/searchParser'
 import { getTrendingMovies, getMoviesByGenre } from '@/services/movies/movieService'
 import { getTrendingTVShows } from '@/services/tv/tvService'
 import { getTrendingAnime } from '@/services/anime/animeService'
+import { useSEO } from '@/hooks/useSEO'
 import type { Movie } from '@/types/movie'
 import type { TVShow } from '@/types/tv'
 import type { SearchFilterType, SearchMediaItem, SearchSortOption } from '@/types/search'
@@ -23,6 +24,22 @@ export default function SearchPage() {
   const [mediaType, setMediaType] = useState<SearchFilterType>('all')
   const [selectedGenre, setSelectedGenre] = useState<number | null>(null)
   const [sortOption, setSortOption] = useState<SearchSortOption>('relevance')
+
+  useSEO({
+    title: debouncedQuery.trim()
+      ? `Search results for "${debouncedQuery.trim()}" | Cineverse`
+      : 'Search Movies, TV Shows & Anime | Cineverse',
+    description: debouncedQuery.trim()
+      ? `Find and stream movies, TV shows, and anime matching "${debouncedQuery.trim()}" in HD on Cineverse.`
+      : 'Search thousands of movies, television shows, and anime titles on Cineverse with genre and release filters.',
+    keywords: 'search movies, find tv shows, anime search, movie streaming engine, cineverse search',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'SearchResultsPage',
+      name: 'Search Cineverse Catalog',
+      url: typeof window !== 'undefined' ? window.location.href : 'https://cineverse.hiotaku.in/search',
+    },
+  })
 
   const [rawResults, setRawResults] = useState<SearchMediaItem[]>([])
   const [page, setPage] = useState(1)
@@ -323,11 +340,11 @@ export default function SearchPage() {
     setSelectedGenre(null)
   }
 
-  const handleLoadMore = () => {
-    if (page < totalPages && !isLoadingMore) {
+  const handleLoadMore = useCallback(() => {
+    if (page < totalPages && !isLoadingMore && !isLoading) {
       executeSearch(page + 1, true)
     }
-  }
+  }, [page, totalPages, isLoadingMore, isLoading, executeSearch])
 
   return (
     <main className="min-h-screen bg-[#141414] pt-24 sm:pt-28 pb-24 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24">

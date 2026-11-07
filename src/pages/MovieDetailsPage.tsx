@@ -4,6 +4,7 @@ import { ArrowLeft, Film } from 'lucide-react'
 import { getMovieDetails } from '@/services/movies/movieService'
 import { DetailSkeleton } from '@/components/feedback/Skeletons'
 import MediaDetailView from '@/components/media/MediaDetailView'
+import { useSEO } from '@/hooks/useSEO'
 import type { MovieDetails } from '@/types/movie'
 
 export default function MovieDetailsPage() {
@@ -13,6 +14,98 @@ export default function MovieDetailsPage() {
   const [movie, setMovie] = useState<MovieDetails | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  // Construct dynamic SEO metadata and Schema.org rich snippets
+  const director = movie?.credits?.crew?.find((c) => c.job === 'Director')
+  const castList = movie?.credits?.cast?.slice(0, 5).map((c) => c.name) || []
+  const movieYear = movie?.release_date ? ` (${movie.release_date.slice(0, 4)})` : ''
+  const movieImage = movie?.backdrop_path
+    ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
+    : movie?.poster_path
+      ? `https://image.tmdb.org/t/p/w780${movie.poster_path}`
+      : undefined
+
+  const schemaJsonLd = movie
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Movie',
+          name: movie.title,
+          description: movie.overview,
+          image: movieImage,
+          dateCreated: movie.release_date,
+          genre: movie.genres?.map((g) => g.name) || [],
+          ...(movie.vote_average
+            ? {
+                aggregateRating: {
+                  '@type': 'AggregateRating',
+                  ratingValue: movie.vote_average.toFixed(1),
+                  bestRating: '10',
+                  worstRating: '1',
+                  ratingCount: movie.vote_count || 100,
+                },
+              }
+            : {}),
+          ...(director
+            ? {
+                director: {
+                  '@type': 'Person',
+                  name: director.name,
+                },
+              }
+            : {}),
+          ...(castList.length > 0
+            ? {
+                actor: castList.map((name) => ({
+                  '@type': 'Person',
+                  name,
+                })),
+              }
+            : {}),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: 'https://cineverse.hiotaku.in/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Movies',
+              item: 'https://cineverse.hiotaku.in/movies',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: movie.title,
+              item: typeof window !== 'undefined' ? window.location.href : '',
+            },
+          ],
+        },
+      ]
+    : undefined
+
+  useSEO({
+    title: movie
+      ? `${movie.title}${movieYear} — Watch Free Online | Cineverse`
+      : 'Watch Movie Online in HD | Cineverse',
+    description:
+      movie?.overview ||
+      (movie?.title
+        ? `Stream ${movie.title} in HD on Cineverse. Watch trailers, check cast, and track in your watchlist.`
+        : 'Watch full movies online in high definition on Cineverse.'),
+    image: movieImage,
+    type: 'video.movie',
+    keywords: movie
+      ? `${movie.title}, watch ${movie.title} online, stream ${movie.title} hd, ${movie.genres?.map((g) => g.name).join(', ')}, cineverse movies`
+      : undefined,
+    jsonLd: schemaJsonLd,
+  })
 
   useEffect(() => {
     // Scroll to top on id change
@@ -32,9 +125,6 @@ export default function MovieDetailsPage() {
       .then((data) => {
         if (!cancelled) {
           setMovie(data)
-          if (data.title) {
-            document.title = `${data.title} — Cineverse`
-          }
         }
       })
       .catch((err) => {

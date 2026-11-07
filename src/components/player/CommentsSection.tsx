@@ -17,11 +17,27 @@ import {
   type MediaComment,
 } from '@/services/database/reviewsService'
 import { getCurrentUser, type AuthUser, onAuthStateChange } from '@/services/auth/authService'
+import { isVideoMedia } from '@/utils/mediaStorage'
 
 interface CommentsSectionProps {
   mediaId: number
   mediaType: 'movie' | 'tv'
   title: string
+}
+
+function formatTimeAgo(dateStr: string): string {
+  try {
+    const diff = Math.max(0, Date.now() - new Date(dateStr).getTime())
+    const mins = Math.floor(diff / 60000)
+    const hours = Math.floor(diff / 3600000)
+    const days = Math.floor(diff / 86400000)
+    if (mins < 1) return 'Just now'
+    if (mins < 60) return `${mins}m ago`
+    if (hours < 24) return `${hours}h ago`
+    return `${days}d ago`
+  } catch {
+    return 'Recently'
+  }
 }
 
 export default function CommentsSection({
@@ -108,21 +124,6 @@ export default function CommentsSection({
     return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   })
 
-  const formatTimeAgo = (dateStr: string) => {
-    try {
-      const diff = Date.now() - new Date(dateStr).getTime()
-      const mins = Math.floor(diff / 60000)
-      const hours = Math.floor(diff / 3600000)
-      const days = Math.floor(diff / 86400000)
-      if (mins < 1) return 'Just now'
-      if (mins < 60) return `${mins}m ago`
-      if (hours < 24) return `${hours}h ago`
-      return `${days}d ago`
-    } catch {
-      return 'Recently'
-    }
-  }
-
   return (
     <section className="w-full pt-8 pb-12 text-white font-sans select-none border-t border-white/10 mt-6">
       {/* ─── Header: Count + Sort Filter ─── */}
@@ -177,7 +178,19 @@ export default function CommentsSection({
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full overflow-hidden bg-gradient-to-br from-[#E50914] via-[#7F1D1D] to-[#1E3A8A] flex items-center justify-center text-xs font-bold shrink-0">
                 {user.avatarUrl ? (
-                  <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                  isVideoMedia(user.avatarUrl) ? (
+                    <video
+                      src={user.avatarUrl}
+                      className="w-full h-full object-cover pointer-events-none transform-gpu"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                    />
+                  ) : (
+                    <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                  )
                 ) : (
                   (user.name || user.username || 'U')[0].toUpperCase()
                 )}
@@ -314,7 +327,19 @@ export default function CommentsSection({
                   <div className="flex items-start gap-3 min-w-0 flex-1">
                     <div className="w-8 h-8 rounded-full overflow-hidden bg-gradient-to-br from-[#E50914] via-[#7F1D1D] to-[#1E3A8A] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                       {comment.user_avatar ? (
-                        <img src={comment.user_avatar} alt={comment.user_name} className="w-full h-full object-cover" />
+                        isVideoMedia(comment.user_avatar) ? (
+                          <video
+                            src={comment.user_avatar}
+                            className="w-full h-full object-cover pointer-events-none transform-gpu"
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="auto"
+                          />
+                        ) : (
+                          <img src={comment.user_avatar} alt={comment.user_name} className="w-full h-full object-cover" />
+                        )
                       ) : (
                         comment.user_name[0].toUpperCase()
                       )}

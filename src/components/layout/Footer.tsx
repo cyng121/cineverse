@@ -1,4 +1,5 @@
 import { Snowflake } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -9,6 +10,16 @@ export default function Footer() {
   return (
     <footer className="w-full bg-[#141414] text-[#808080] text-xs pt-14 pb-28 sm:pb-28 md:pb-12 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-6">
+        {/* Navigational Links */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-gray-400">
+          <Link to="/" className="hover:text-white transition-colors">Home</Link>
+          <Link to="/movies" className="hover:text-white transition-colors">Movies</Link>
+          <Link to="/tv" className="hover:text-white transition-colors">TV Shows</Link>
+          <Link to="/anime" className="hover:text-white transition-colors">Anime</Link>
+          <Link to="/trending" className="hover:text-white transition-colors">Trending</Link>
+          <Link to="/search" className="hover:text-white transition-colors">Search</Link>
+        </div>
+
         {/* About the Site */}
         <div>
           <h3 className="text-white/90 text-sm font-semibold mb-2.5 tracking-wide">
@@ -34,7 +45,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright & Holiday Mode Toggle */}
         <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/[0.05]">
           <p className="text-[11px] text-[#606060]">
-            © {CURRENT_YEAR} Cineverse. Powered by TMDB API. All rights reserved.
+            © {CURRENT_YEAR} Cineverse. All rights reserved. Sitemaps verified for Google Search Console.
           </p>
 
           <button

@@ -10,6 +10,7 @@ import {
   getTrendingTVShows,
   getAiringTodayTVShows,
 } from '@/services/tv/tvService'
+import { useSEO } from '@/hooks/useSEO'
 import type { Movie } from '@/types/movie'
 import type { TVShow } from '@/types/tv'
 
@@ -29,6 +30,21 @@ interface TrendingData {
 }
 
 export default function TrendingPage() {
+  useSEO({
+    title: 'Trending Movies & Shows Today — New & Popular Releases | Cineverse',
+    description:
+      'Check what is trending today in cinema and television. Discover upcoming theatrical movies, new episodes airing today, and the hottest global hits on Cineverse.',
+    keywords:
+      'trending movies, trending tv shows, new movies today, box office hits, coming soon movies, cineverse trending',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Trending Releases – Cineverse',
+      description: 'Discover trending movies, upcoming films, and popular TV series today.',
+      url: 'https://cineverse.hiotaku.in/trending',
+    },
+  })
+
   const [data, setData] = useState<TrendingData | null>(null)
   const [activeTab, setActiveTab] = useState<string>('all')
   const [isLoading, setIsLoading] = useState(true)
