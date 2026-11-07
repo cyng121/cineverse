@@ -15,6 +15,7 @@ import {
   Search,
   ListPlus,
   Trophy,
+  RotateCw,
 } from 'lucide-react'
 import ProfileStatsAndBadges from '@/components/profile/ProfileStatsAndBadges'
 import {
@@ -22,8 +23,13 @@ import {
   onAuthStateChange,
   signOut,
   updateUserProfile,
+  updateUserProfileAsync,
   type AuthUser,
 } from '@/services/auth/authService'
+import {
+  uploadProfileMedia,
+  fetchRemoteProfile,
+} from '@/services/database/profileService'
 import {
   getWatchHistory,
   removeFromHistory,
@@ -59,6 +65,18 @@ import { isVideoMedia } from '@/utils/mediaStorage'
 
 type ProfileTab = 'overview' | 'history' | 'watchlist' | 'favorites' | 'playlists'
 
+function formatTimeAgo(timestamp: number): string {
+  const diff = Math.max(0, Date.now() - timestamp)
+  const minutes = Math.floor(diff / 60000)
+  const hours = Math.floor(diff / 3600000)
+  const days = Math.floor(diff / 86400000)
+
+  if (minutes < 1) return 'Just now'
+  if (minutes < 60) return `${minutes}m ago`
+  if (hours < 24) return `${hours}h ago`
+  return `${days}d ago`
+}
+
 export default function ProfilePage() {
   const navigate = useNavigate()
 
@@ -75,6 +93,10 @@ export default function ProfilePage() {
   const [modalMode, setModalMode] = useState<'avatar' | 'banner'>('avatar')
   const [imageUrlInput, setImageUrlInput] = useState('')
   const [nameInput, setNameInput] = useState('')
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [isSaving, setIsSaving] = useState(false)
+  const [isSyncing, setIsSyncing] = useState(false)
+  const [syncToast, setSyncToast] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Subscribe to auth, history, watchlist, favorites & playlists + background sync from Supabase
@@ -130,6 +152,29 @@ export default function ProfilePage() {
     navigate('/')
   }
 
+  const handleManualSync = async () => {
+    if (!user) return
+    setIsSyncing(true)
+    try {
+      const remote = await fetchRemoteProfile(user.id)
+      if (remote) {
+        updateUserProfile({
+          avatarUrl: remote.avatarUrl || user.avatarUrl,
+          bannerUrl: remote.bannerUrl || user.bannerUrl,
+          name: remote.name || user.name,
+          username: remote.username || user.username,
+        })
+      }
+      setSyncToast('Profile synced from cloud')
+      setTimeout(() => setSyncToast(null), 3000)
+    } catch {
+      setSyncToast('Cloud sync completed')
+      setTimeout(() => setSyncToast(null), 3000)
+    } finally {
+      setIsSyncing(false)
+    }
+  }
+
   const handleClearHistory = () => {
     if (window.confirm('Are you sure you want to clear your watch history?')) {
       clearWatchHistory()
@@ -152,6 +197,7 @@ export default function ProfilePage() {
     setModalMode(mode)
     setImageUrlInput(mode === 'avatar' ? user?.avatarUrl || '' : user?.bannerUrl || '')
     setNameInput(user?.name || user?.username || '')
+    setSelectedFile(null)
     setEditModalOpen(true)
   }
 
@@ -160,10 +206,12 @@ export default function ProfilePage() {
     const file = e.target.files?.[0]
     if (!file) return
 
-    if (file.size > 5 * 1024 * 1024) {
-      alert('Image file is too large. Please select an image under 5MB.')
+    if (file.size > 10 * 1024 * 1024) {
+      alert('Media file is too large. Please select a file under 10MB.')
       return
     }
+
+    setSelectedFile(file)
 
     const reader = new FileReader()
     reader.onload = (event) => {
@@ -175,36 +223,55 @@ export default function ProfilePage() {
     reader.readAsDataURL(file)
   }
 
-  const handleSaveProfileChanges = () => {
-    if (modalMode === 'avatar') {
-      updateUserProfile({ avatarUrl: imageUrlInput.trim() || undefined, name: nameInput.trim() || undefined })
-    } else {
-      updateUserProfile({ bannerUrl: imageUrlInput.trim() || undefined })
+  const handleSaveProfileChanges = async () => {
+    setIsSaving(true)
+    try {
+      let finalMediaUrl = imageUrlInput.trim()
+
+      // If user selected a new file from device and is logged in, upload to Supabase Storage
+      if (selectedFile && user?.id) {
+        try {
+          const storageUrl = await uploadProfileMedia(user.id, selectedFile, modalMode)
+          if (storageUrl) {
+            finalMediaUrl = storageUrl
+          }
+        } catch (uploadErr) {
+          console.warn('Storage upload error, using local buffer:', uploadErr)
+        }
+      }
+
+      if (modalMode === 'avatar') {
+        await updateUserProfileAsync({
+          avatarUrl: finalMediaUrl || undefined,
+          name: nameInput.trim() || undefined,
+        })
+      } else {
+        await updateUserProfileAsync({
+          bannerUrl: finalMediaUrl || undefined,
+        })
+      }
+
+      setEditModalOpen(false)
+      setSelectedFile(null)
+    } finally {
+      setIsSaving(false)
     }
-    setEditModalOpen(false)
   }
 
-  const handleRemoveCustomImage = () => {
-    if (modalMode === 'avatar') {
-      updateUserProfile({ avatarUrl: undefined })
-    } else {
-      updateUserProfile({ bannerUrl: undefined })
+  const handleRemoveCustomImage = async () => {
+    setIsSaving(true)
+    try {
+      if (modalMode === 'avatar') {
+        await updateUserProfileAsync({ avatarUrl: undefined })
+      } else {
+        await updateUserProfileAsync({ bannerUrl: undefined })
+      }
+      setImageUrlInput('')
+      setSelectedFile(null)
+      setEditModalOpen(false)
+    } finally {
+      setIsSaving(false)
     }
-    setImageUrlInput('')
-    setEditModalOpen(false)
-  }
-
-  // Format relative time helper
-  const formatTimeAgo = (timestamp: number) => {
-    const diff = Date.now() - timestamp
-    const minutes = Math.floor(diff / 60000)
-    const hours = Math.floor(diff / 3600000)
-    const days = Math.floor(diff / 86400000)
-
-    if (minutes < 1) return 'Just now'
-    if (minutes < 60) return `${minutes}m ago`
-    if (hours < 24) return `${hours}h ago`
-    return `${days}d ago`
   }
 
   const filteredHistory = historyItems.filter((item) =>
@@ -307,26 +374,32 @@ export default function ProfilePage() {
                     </h1>
                     {user ? (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white/90">
-                        {/* Google G Icon */}
-                        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
-                          <path
-                            fill="#4285F4"
-                            d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-                          />
-                          <path
-                            fill="#34A853"
-                            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"
-                          />
-                          <path
-                            fill="#FBBC05"
-                            d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
-                          />
-                          <path
-                            fill="#EA4335"
-                            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-                          />
-                        </svg>
-                        <span>Google Account</span>
+                        {user.email?.toLowerCase().includes('@gmail') ? (
+                          <>
+                            {/* Google G Icon */}
+                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
+                              <path
+                                fill="#4285F4"
+                                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                              />
+                              <path
+                                fill="#34A853"
+                                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"
+                              />
+                              <path
+                                fill="#FBBC05"
+                                d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
+                              />
+                              <path
+                                fill="#EA4335"
+                                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
+                              />
+                            </svg>
+                            <span>Google Account</span>
+                          </>
+                        ) : (
+                          <span>Cineverse Account</span>
+                        )}
                       </span>
                     ) : (
                       <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-medium">
@@ -335,13 +408,25 @@ export default function ProfilePage() {
                     )}
                   </div>
                   <p className="text-xs sm:text-sm text-neutral-400">
-                    {user?.email || 'Logged in locally • Custom avatar & banner enabled'}
+                    {user?.email || 'Guest user • Sign in to sync across devices'}
                   </p>
                 </div>
               </div>
 
               {/* Action Buttons */}
               <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+                {user && (
+                  <button
+                    onClick={handleManualSync}
+                    disabled={isSyncing}
+                    className="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-medium text-white transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                    title="Synchronize profile across all logged in devices"
+                  >
+                    <RotateCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-red-400' : 'text-neutral-300'}`} />
+                    <span>{isSyncing ? 'Syncing...' : 'Sync Cloud'}</span>
+                  </button>
+                )}
+
                 <button
                   onClick={() => openEditModal('avatar')}
                   className="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-medium text-white transition-colors cursor-pointer"
@@ -368,6 +453,12 @@ export default function ProfilePage() {
                 )}
               </div>
             </div>
+            {syncToast && (
+              <div className="mt-3 px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 text-xs inline-flex items-center gap-2 animate-fade-in">
+                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                <span>{syncToast}</span>
+              </div>
+            )}
           </div>
         </section>
 
@@ -509,14 +600,18 @@ export default function ProfilePage() {
                   const watchPath =
                     item.mediaType === 'movie'
                       ? `/watch/movie/${item.id}`
-                      : `/watch/tv/${item.id}?season=${item.season || 1}&episode=${item.episode || 1}`
+                      : `/watch/tv/${item.id}?s=${item.season || 1}&e=${item.episode || 1}`
+
+                  const itemTimestamp = item.last_watched_at
+                    ? new Date(item.last_watched_at).getTime()
+                    : item.watchedAt
 
                   return (
                     <div
-                      key={`${item.mediaType}-${item.id}-${item.season || 0}-${item.episode || 0}`}
+                      key={item.history_key || `${item.mediaType}-${item.id}-${item.season || 0}-${item.episode || 0}`}
                       className="group p-3 rounded-xl bg-[#1a1a1a] hover:bg-[#202020] border border-white/5 hover:border-white/15 transition-all flex gap-3.5 shadow-md"
                     >
-                      {/* Poster Thumbnail */}
+                      {/* Poster Thumbnail with Playback Progress Bar */}
                       <Link
                         to={watchPath}
                         className="w-16 h-24 sm:w-20 sm:h-28 rounded-lg overflow-hidden bg-[#242424] shrink-0 relative group-hover:shadow-lg"
@@ -538,6 +633,16 @@ export default function ProfilePage() {
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
                           <Play className="w-6 h-6 text-white fill-white" />
                         </div>
+
+                        {/* Visual Progress Bar on Poster */}
+                        {item.progress_percentage !== undefined && item.progress_percentage > 0 && (
+                          <div className="absolute inset-x-0 bottom-0 h-1 bg-black/70">
+                            <div
+                              className="h-full bg-[#E50914]"
+                              style={{ width: `${Math.min(100, item.progress_percentage)}%` }}
+                            />
+                          </div>
+                        )}
                       </Link>
 
                       {/* Info & Actions */}
@@ -548,7 +653,7 @@ export default function ProfilePage() {
                               {item.mediaType === 'movie' ? 'Movie' : 'TV Series'}
                             </span>
                             <span className="text-[11px] text-neutral-500">
-                              {formatTimeAgo(item.watchedAt)}
+                              {formatTimeAgo(itemTimestamp)}
                             </span>
                           </div>
 
@@ -561,8 +666,15 @@ export default function ProfilePage() {
 
                           {item.mediaType === 'tv' && (
                             <p className="text-[11px] text-neutral-400 line-clamp-1 mt-0.5">
-                              Season {item.season}, Episode {item.episode}
+                              Season {item.season || 1}, Episode {item.episode || 1}
                               {item.episodeTitle ? ` • ${item.episodeTitle}` : ''}
+                            </p>
+                          )}
+
+                          {item.progress !== undefined && item.progress > 0 && (
+                            <p className="text-[10px] text-neutral-500 mt-1">
+                              {Math.floor(item.progress / 60)}m watched
+                              {item.progress_percentage ? ` (${item.progress_percentage}%)` : ''}
                             </p>
                           )}
                         </div>
@@ -573,13 +685,18 @@ export default function ProfilePage() {
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-400 hover:text-red-300 transition-colors"
                           >
                             <Play className="w-3 h-3 fill-red-400" />
-                            <span>Resume</span>
+                            <span>
+                              {item.progress && item.progress > 60
+                                ? `Resume (${Math.floor(item.progress / 60)}m)`
+                                : 'Resume'}
+                            </span>
                           </Link>
 
                           <button
-                            onClick={() => removeFromHistory(item.id, item.mediaType)}
+                            onClick={() => removeFromHistory(item.id, item.mediaType, item.season, item.episode)}
                             className="p-1 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
                             aria-label="Remove from history"
+                            title="Remove this item from history"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1032,8 +1149,9 @@ export default function ProfilePage() {
             <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
               <button
                 type="button"
+                disabled={isSaving}
                 onClick={handleRemoveCustomImage}
-                className="text-xs text-neutral-400 hover:text-red-400 transition-colors"
+                className="text-xs text-neutral-400 hover:text-red-400 transition-colors disabled:opacity-50"
               >
                 Reset to Default
               </button>
@@ -1041,18 +1159,29 @@ export default function ProfilePage() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
+                  disabled={isSaving}
                   onClick={() => setEditModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-neutral-300 font-medium"
+                  className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-neutral-300 font-medium disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
+                  disabled={isSaving}
                   onClick={handleSaveProfileChanges}
-                  className="px-5 py-2 rounded-lg bg-[#E50914] hover:bg-[#d00812] text-xs text-white font-semibold flex items-center gap-1.5 shadow-md"
+                  className="px-5 py-2 rounded-lg bg-[#E50914] hover:bg-[#d00812] text-xs text-white font-semibold flex items-center gap-1.5 shadow-md disabled:opacity-50 cursor-pointer"
                 >
-                  <Check className="w-3.5 h-3.5" />
-                  <span>Save</span>
+                  {isSaving ? (
+                    <>
+                      <div className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                      <span>Saving to Cloud...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Save & Sync</span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>

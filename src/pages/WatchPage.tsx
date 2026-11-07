@@ -7,6 +7,8 @@ import { getTVShowDetails, getTVSeasonDetails } from '@/services/tv/tvService'
 import {
   recordWatch,
   getLastWatchedEpisode,
+  updateWatchProgress,
+  getResumePosition,
 } from '@/services/database/historyService'
 import {
   isInWatchlist,
@@ -33,9 +35,11 @@ export default function WatchPage() {
   const mediaType = type === 'tv' ? 'tv' : 'movie'
   const mediaId = id ? parseInt(id, 10) : NaN
 
-  // Query params for TV
-  const querySeason = searchParams.get('s') ? parseInt(searchParams.get('s')!, 10) : null
-  const queryEpisode = searchParams.get('e') ? parseInt(searchParams.get('e')!, 10) : null
+  // Query params for TV (supports both s/season and e/episode)
+  const rawS = searchParams.get('s') || searchParams.get('season')
+  const rawE = searchParams.get('e') || searchParams.get('episode')
+  const querySeason = rawS ? parseInt(rawS, 10) : null
+  const queryEpisode = rawE ? parseInt(rawE, 10) : null
 
   // ─── Data State ───
   const [movie, setMovie] = useState<MovieDetails | null>(null)
@@ -109,6 +113,7 @@ export default function WatchPage() {
               poster_path: data.poster_path,
               backdrop_path: data.backdrop_path,
               vote_average: data.vote_average,
+              duration: data.runtime ? data.runtime * 60 : 7200,
             })
           }
         })
@@ -192,6 +197,7 @@ export default function WatchPage() {
               season: currentSeason,
               episode: currentEpisode,
               episodeTitle: currentEp?.name,
+              duration: 2700,
             })
           }
         }
@@ -222,6 +228,58 @@ export default function WatchPage() {
       }
     }
   }, [querySeason, queryEpisode, mediaType, tvShow])
+
+  // ─── Continuous Playback Progress & Session Tracking ───
+  useEffect(() => {
+    if (isNaN(mediaId)) return
+
+    const resumeInfo = getResumePosition(
+      mediaId,
+      mediaType,
+      mediaType === 'tv' ? currentSeason : undefined,
+      mediaType === 'tv' ? currentEpisode : undefined,
+    )
+
+    let elapsed = resumeInfo?.progress || 0
+    const totalDuration =
+      resumeInfo?.duration ||
+      (mediaType === 'movie' ? (movie?.runtime ? movie.runtime * 60 : 7200) : 2700)
+
+    const interval = setInterval(() => {
+      elapsed += 15
+      updateWatchProgress(mediaId, mediaType, {
+        season: mediaType === 'tv' ? currentSeason : undefined,
+        episode: mediaType === 'tv' ? currentEpisode : undefined,
+        progress: elapsed,
+        duration: totalDuration,
+        title: movie?.title || tvShow?.name,
+        poster_path: movie?.poster_path || tvShow?.poster_path,
+        backdrop_path: movie?.backdrop_path || tvShow?.backdrop_path,
+        vote_average: movie?.vote_average || tvShow?.vote_average,
+      })
+    }, 15000)
+
+    const flushProgress = () => {
+      updateWatchProgress(mediaId, mediaType, {
+        season: mediaType === 'tv' ? currentSeason : undefined,
+        episode: mediaType === 'tv' ? currentEpisode : undefined,
+        progress: elapsed,
+        duration: totalDuration,
+        title: movie?.title || tvShow?.name,
+        poster_path: movie?.poster_path || tvShow?.poster_path,
+        backdrop_path: movie?.backdrop_path || tvShow?.backdrop_path,
+        vote_average: movie?.vote_average || tvShow?.vote_average,
+      })
+    }
+
+    window.addEventListener('beforeunload', flushProgress)
+
+    return () => {
+      clearInterval(interval)
+      window.removeEventListener('beforeunload', flushProgress)
+      flushProgress()
+    }
+  }, [mediaId, mediaType, currentSeason, currentEpisode, movie, tvShow])
 
   // ─── Single Embed URL (VidRift: https://vidrift.net/) ───
   const embedUrl = useMemo(() => {

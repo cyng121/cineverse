@@ -1,9 +1,10 @@
 import { useState, useEffect, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { User, Eye, EyeOff, AlertCircle, ArrowLeft, CheckCircle2 } from 'lucide-react'
+import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowLeft, CheckCircle2, UserPlus, LogIn } from 'lucide-react'
 import SpiderWebBackground from '@/components/auth/SpiderWebBackground'
 import {
-  signInWithCredentials,
+  signInWithEmailPassword,
+  signUpWithEmailPassword,
   signInWithGoogle,
   getCurrentUser,
   onAuthStateChange,
@@ -13,13 +14,14 @@ import { supabase } from '@/utils/supabase/client'
 export default function AuthPage() {
   const navigate = useNavigate()
 
-  // Pre-filled with user email for smooth experience
-  const [username, setUsername] = useState('Cyngcreator1234@gmail.com')
-  const [password, setPassword] = useState('••••••••••••')
+  // Strict Security: Form inputs always initialize completely empty
+  const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signin')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState(false)
+  const [success, setSuccess] = useState<string | null>(null)
 
   // Handle OAuth callback (both redirect return and popup communication)
   useEffect(() => {
@@ -45,35 +47,35 @@ export default function AuthPage() {
       setIsLoading(true)
       supabase.auth.getSession().then(({ data: { session } }) => {
         if (session?.user) {
-          setSuccess(true)
+          setSuccess('Signed in successfully! Redirecting...')
           setIsLoading(false)
           navigate('/profile', { replace: true })
         }
       })
     }
 
-    // 3. If already signed in, immediately redirect to profile
+    // 3. If already signed in, redirect to profile
     const existing = getCurrentUser()
     if (existing) {
-      setSuccess(true)
-      const timer = setTimeout(() => navigate('/profile', { replace: true }), 150)
+      setSuccess('Welcome back! Redirecting...')
+      const timer = setTimeout(() => navigate('/profile', { replace: true }), 200)
       return () => clearTimeout(timer)
     }
 
     // 4. Listen for popup postMessage
     const handleMessage = (e: MessageEvent) => {
       if (e.data?.type === 'CINEVERSE_GOOGLE_AUTH_SUCCESS') {
-        setSuccess(true)
+        setSuccess('Signed in successfully! Redirecting...')
         setIsLoading(false)
         navigate('/profile', { replace: true })
       }
     }
     window.addEventListener('message', handleMessage)
 
-    // 5. Listen for top-level redirect state change
+    // 5. Listen for auth state changes
     const unsub = onAuthStateChange((user) => {
       if (user) {
-        setSuccess(true)
+        setSuccess('Signed in successfully! Redirecting...')
         setIsLoading(false)
         navigate('/profile', { replace: true })
       }
@@ -88,20 +90,38 @@ export default function AuthPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setError(null)
+    setSuccess(null)
     setIsLoading(true)
 
     try {
-      const res = await signInWithCredentials(username, password)
-      if (res.success) {
-        setSuccess(true)
-        setTimeout(() => {
-          navigate('/profile')
-        }, 700)
+      if (authMode === 'signin') {
+        const res = await signInWithEmailPassword(email, password)
+        if (res.success) {
+          setSuccess('Signed in successfully! Redirecting to profile...')
+          setTimeout(() => {
+            navigate('/profile')
+          }, 600)
+        } else {
+          setError(res.error || 'Invalid email or password. Please try again.')
+        }
       } else {
-        setError(res.error || 'The resource you requested could not be found.')
+        const res = await signUpWithEmailPassword(email, password)
+        if (res.success) {
+          if (res.confirmationRequired) {
+            setSuccess('Account created! Please check your email inbox to confirm registration.')
+          } else {
+            setSuccess('Account created successfully! Redirecting...')
+            setTimeout(() => {
+              navigate('/profile')
+            }, 600)
+          }
+        } else {
+          setError(res.error || 'Could not create account. Please check your details.')
+        }
       }
-    } catch {
-      setError('The resource you requested could not be found.')
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'An unexpected error occurred.'
+      setError(message)
     } finally {
       setIsLoading(false)
     }
@@ -109,11 +129,12 @@ export default function AuthPage() {
 
   const handleContinueWithGoogle = async () => {
     setError(null)
+    setSuccess(null)
     setIsLoading(true)
     try {
       const res = await signInWithGoogle()
       if (!res.success) {
-        setError(res.error || 'Google sign in could not be completed.')
+        setError(res.error || 'Google sign-in could not be completed.')
         setIsLoading(false)
       }
     } catch {
@@ -124,7 +145,7 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen w-full bg-[#111215] text-white relative overflow-x-hidden selection:bg-[#E50914] selection:text-white flex flex-col justify-center">
-      {/* ─── Back to Browse Link (Accessible on Mobile, Tablet & Desktop) ─── */}
+      {/* ─── Back to Browse Link ─── */}
       <div className="absolute top-4 left-4 sm:top-5 sm:left-6 md:top-6 md:left-8 lg:top-7 lg:left-12 z-40">
         <Link
           to="/"
@@ -136,7 +157,7 @@ export default function AuthPage() {
         </Link>
       </div>
 
-      {/* ─── Main Shell: Centered with Generous Tablet & Desktop Left/Right Spacing ─── */}
+      {/* ─── Main Shell: Centered with Generous Spacing ─── */}
       <main className="w-full max-w-7xl mx-auto min-h-screen flex flex-col md:flex-row items-center justify-between px-6 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-16 md:py-8 gap-8 md:gap-10 lg:gap-16">
         {/* ─── Left Column: Vivid White Spider Web + Spider-Man Hero ─── */}
         <div className="relative flex-1 w-full md:w-1/2 flex items-center justify-center min-h-[260px] xs:min-h-[300px] sm:min-h-[360px] md:min-h-[460px] lg:min-h-[560px]">
@@ -165,24 +186,62 @@ export default function AuthPage() {
           </div>
         </div>
 
-        {/* ─── Right Column: Welcome Back & Google Login Form ─── */}
+        {/* ─── Right Column: Welcome & Independent Authentication Form ─── */}
         <div className="w-full md:w-[360px] lg:w-[420px] xl:w-[460px] shrink-0 relative z-20">
           <div className="w-full">
             {/* Header */}
-            <div className="mb-5 sm:mb-7 text-left">
+            <div className="mb-5 sm:mb-6 text-left">
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-1.5 sm:mb-2">
-                Welcome back
+                {authMode === 'signin' ? 'Welcome back' : 'Create an account'}
               </h1>
               <p className="text-xs sm:text-sm text-neutral-400">
-                Sign in with your Google account or email to continue
+                {authMode === 'signin'
+                  ? 'Sign in to access your synchronized profile, watchlist, and ratings'
+                  : 'Register your independent account for cross-device profile synchronization'}
               </p>
+            </div>
+
+            {/* Auth Mode Toggle Tabs (Sign In vs Sign Up) */}
+            <div className="grid grid-cols-2 p-1 mb-5 rounded-lg bg-white/5 border border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMode('signin')
+                  setError(null)
+                  setSuccess(null)
+                }}
+                className={`py-2 text-xs sm:text-sm font-semibold rounded-md transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  authMode === 'signin'
+                    ? 'bg-[#E50914] text-white shadow-md'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMode('signup')
+                  setError(null)
+                  setSuccess(null)
+                }}
+                className={`py-2 text-xs sm:text-sm font-semibold rounded-md transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  authMode === 'signup'
+                    ? 'bg-[#E50914] text-white shadow-md'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                <span>Register</span>
+              </button>
             </div>
 
             {/* Success Banner */}
             {success && (
               <div className="mb-5 p-3 sm:p-3.5 rounded-lg bg-emerald-950/40 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm flex items-center gap-2.5 animate-fade-in">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Signed in successfully! Redirecting...</span>
+                <span>{success}</span>
               </div>
             )}
 
@@ -194,14 +253,13 @@ export default function AuthPage() {
               </div>
             )}
 
-            {/* Google Sign In Button (Prominent) */}
+            {/* Google Sign In Button (Independent Individual OAuth) */}
             <button
               type="button"
               onClick={handleContinueWithGoogle}
               disabled={isLoading}
               className="w-full h-11 sm:h-12 min-h-[44px] rounded-lg bg-white hover:bg-neutral-100 active:bg-neutral-200 text-neutral-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-3 transition-all cursor-pointer shadow-md mb-4 sm:mb-5 active:scale-[0.99] disabled:opacity-60"
             >
-              {/* Official Multi-Color Google G SVG Icon */}
               <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
@@ -220,7 +278,7 @@ export default function AuthPage() {
                   d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
                 />
               </svg>
-              <span>Continue with Google</span>
+              <span>{authMode === 'signin' ? 'Continue with Google' : 'Sign up with Google'}</span>
             </button>
 
             {/* OR Divider */}
@@ -229,80 +287,84 @@ export default function AuthPage() {
                 <div className="w-full border-t border-white/10" />
               </div>
               <span className="relative px-3 bg-[#111215] text-[11px] font-semibold text-neutral-500 tracking-wider">
-                OR
+                OR WITH EMAIL
               </span>
             </div>
 
-            {/* Standard Email / Username Form */}
+            {/* Standard Email & Password Form */}
             <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
-              {/* Email or Username */}
+              {/* Email Address - Starts completely empty */}
               <div>
                 <label
-                  htmlFor="username"
+                  htmlFor="email-input"
                   className="block text-xs sm:text-sm font-medium text-neutral-300 mb-1 sm:mb-1.5"
                 >
-                  Email or Username
+                  Email Address
                 </label>
                 <div className="relative">
                   <input
-                    id="username"
-                    name="username"
-                    type="text"
-                    autoComplete="username"
+                    id="email-input"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
                     required
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Username or email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email"
                     className="w-full h-11 sm:h-12 min-h-[44px] px-3.5 sm:px-4 pr-11 rounded-lg bg-[#1a1a1a] focus:bg-[#202020] text-white placeholder-neutral-500 border border-white/10 focus:border-red-500 focus:ring-1 focus:ring-red-500 focus:outline-none transition-colors text-base sm:text-sm"
                   />
-                  <User className="w-4 h-4 text-neutral-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Mail className="w-4 h-4 text-neutral-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
-              {/* Password */}
+              {/* Password - Starts completely empty */}
               <div>
                 <label
-                  htmlFor="password"
+                  htmlFor="password-input"
                   className="block text-xs sm:text-sm font-medium text-neutral-300 mb-1 sm:mb-1.5"
                 >
                   Password
                 </label>
                 <div className="relative">
                   <input
-                    id="password"
+                    id="password-input"
                     name="password"
                     type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
+                    autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••••••"
+                    placeholder={authMode === 'signin' ? 'Enter your password' : 'Create a secure password (min. 6 chars)'}
                     className="w-full h-11 sm:h-12 min-h-[44px] px-3.5 sm:px-4 pr-11 rounded-lg bg-[#1a1a1a] focus:bg-[#202020] text-white placeholder-neutral-500 border border-white/10 focus:border-red-500 focus:ring-1 focus:ring-red-500 focus:outline-none transition-colors text-base sm:text-sm"
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-neutral-500 hover:text-neutral-300 transition-colors cursor-pointer"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
+                  <div className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center">
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="w-9 h-9 flex items-center justify-center text-neutral-500 hover:text-neutral-300 transition-colors cursor-pointer"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                    <Lock className="w-4 h-4 text-neutral-500 mr-2 pointer-events-none" />
+                  </div>
                 </div>
 
-                {/* Forgot Password Link */}
-                <div className="flex justify-end mt-1.5 sm:mt-2">
-                  <a
-                    href="https://accounts.google.com/signin/recovery"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-neutral-400 hover:text-white transition-colors py-0.5"
-                  >
-                    Forgot password?
-                  </a>
-                </div>
+                {authMode === 'signin' && (
+                  <div className="flex justify-end mt-1.5 sm:mt-2">
+                    <a
+                      href="https://accounts.google.com/signin/recovery"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-neutral-400 hover:text-white transition-colors py-0.5"
+                    >
+                      Forgot password?
+                    </a>
+                  </div>
+                )}
               </div>
 
-              {/* Red Sign In Button */}
+              {/* Action Button */}
               <button
                 type="submit"
                 disabled={isLoading}
@@ -311,21 +373,44 @@ export default function AuthPage() {
                 {isLoading ? (
                   <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
                 ) : (
-                  <span>Sign In</span>
+                  <span>{authMode === 'signin' ? 'Sign In to Cineverse' : 'Create Your Account'}</span>
                 )}
               </button>
             </form>
 
-            {/* Sign Up Footer Link */}
+            {/* Switch Mode Footer */}
             <div className="mt-6 sm:mt-8 text-center text-xs sm:text-sm text-neutral-400">
-              <span>Don't have an account?</span>{' '}
-              <button
-                type="button"
-                onClick={handleContinueWithGoogle}
-                className="text-[#E50914] hover:underline font-semibold transition-colors cursor-pointer"
-              >
-                Sign up with Google
-              </button>
+              {authMode === 'signin' ? (
+                <span>
+                  Don't have an account?{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthMode('signup')
+                      setError(null)
+                      setSuccess(null)
+                    }}
+                    className="text-[#E50914] hover:underline font-semibold transition-colors cursor-pointer"
+                  >
+                    Register now
+                  </button>
+                </span>
+              ) : (
+                <span>
+                  Already have an account?{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthMode('signin')
+                      setError(null)
+                      setSuccess(null)
+                    }}
+                    className="text-[#E50914] hover:underline font-semibold transition-colors cursor-pointer"
+                  >
+                    Sign in here
+                  </button>
+                </span>
+              )}
             </div>
           </div>
         </div>

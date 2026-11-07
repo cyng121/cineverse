@@ -1,5 +1,5 @@
 // ──────────────────────────────────────────────────────────────
-// Auth Service (TMDB / Cineverse Authentication)
+// Auth Service (Supabase Authentication & Identity Provider)
 // ──────────────────────────────────────────────────────────────
 
 export interface AuthUser {
@@ -12,16 +12,25 @@ export interface AuthUser {
   sessionId?: string
 }
 
-import { getMediaItem, saveMediaItem, deleteMediaItem } from '@/utils/mediaStorage'
 import { supabase } from '@/utils/supabase/client'
+import {
+  fetchRemoteProfile,
+  saveRemoteProfile,
+  subscribeRemoteProfile,
+} from '@/services/database/profileService'
 
 const STORAGE_KEY = 'cineverse_auth_user'
 
 let cachedUser: AuthUser | null = null
+let profileSubscriptionCleanup: (() => void) | null = null
 
 type AuthListener = (user: AuthUser | null) => void
 const listeners: Set<AuthListener> = new Set()
 
+/**
+ * Map Supabase Auth User to Cineverse AuthUser
+ * auth.uid() is the single source of unique identity across all devices.
+ */
 export function mapSupabaseUserToAuthUser(u: {
   id: string
   email?: string
@@ -36,9 +45,17 @@ export function mapSupabaseUserToAuthUser(u: {
   const avatar =
     (typeof meta.avatar_url === 'string' && meta.avatar_url) ||
     (typeof meta.picture === 'string' && meta.picture) ||
+    (typeof meta.avatarUrl === 'string' && meta.avatarUrl) ||
     ''
 
-  const username = u.email ? u.email.split('@')[0] : `user_${u.id.slice(0, 8)}`
+  const banner =
+    (typeof meta.banner_url === 'string' && meta.banner_url) ||
+    (typeof meta.bannerUrl === 'string' && meta.bannerUrl) ||
+    ''
+
+  const username =
+    (typeof meta.username === 'string' && meta.username) ||
+    (u.email ? u.email.split('@')[0] : `user_${u.id.slice(0, 8)}`)
 
   return {
     id: u.id,
@@ -46,53 +63,118 @@ export function mapSupabaseUserToAuthUser(u: {
     username,
     name: fullName,
     avatarUrl: avatar || undefined,
+    bannerUrl: banner || undefined,
   }
 }
 
-// Load high-quality media from IndexedDB on startup if available
-if (typeof window !== 'undefined') {
-  Promise.all([
-    getMediaItem('cineverse_avatar_hq'),
-    getMediaItem('cineverse_banner_hq'),
-  ]).then(([avatarHq, bannerHq]) => {
-    const current = getCurrentUser()
-    if (current && (avatarHq || bannerHq)) {
+/**
+ * Sync remote profile from Supabase profiles table and attach realtime updates
+ */
+async function syncAndAttachProfile(authUser: AuthUser): Promise<void> {
+  // Clean up any existing subscription
+  if (profileSubscriptionCleanup) {
+    profileSubscriptionCleanup()
+    profileSubscriptionCleanup = null
+  }
+
+  // 1. Fetch remote persistent profile from Supabase
+  try {
+    const remote = await fetchRemoteProfile(authUser.id)
+    if (remote) {
+      // Merge: NEVER replace existing customized images with default/undefined
       const merged: AuthUser = {
-        ...current,
-        avatarUrl: avatarHq || current.avatarUrl,
-        bannerUrl: bannerHq || current.bannerUrl,
+        ...authUser,
+        avatarUrl: remote.avatarUrl || authUser.avatarUrl,
+        bannerUrl: remote.bannerUrl || authUser.bannerUrl,
+        name: remote.name || authUser.name,
+        username: remote.username || authUser.username,
       }
       cachedUser = merged
+      saveLocalSession(merged)
       notify(merged)
     }
-  }).catch(() => {})
+  } catch (err) {
+    console.warn('Notice syncing profile from Supabase:', err)
+  }
 
-  // Listen to remote Supabase auth sessions
+  // 2. Attach realtime profile synchronization for cross-device updates
+  profileSubscriptionCleanup = subscribeRemoteProfile(authUser.id, (updates) => {
+    const current = getCurrentUser()
+    if (!current || current.id !== authUser.id) return
+
+    const updated: AuthUser = {
+      ...current,
+      avatarUrl: updates.avatarUrl !== undefined ? updates.avatarUrl : current.avatarUrl,
+      bannerUrl: updates.bannerUrl !== undefined ? updates.bannerUrl : current.bannerUrl,
+      name: updates.name !== undefined ? updates.name : current.name,
+      username: updates.username !== undefined ? updates.username : current.username,
+    }
+    cachedUser = updated
+    saveLocalSession(updated)
+    notify(updated)
+  })
+}
+
+function saveLocalSession(user: AuthUser | null) {
+  if (typeof window === 'undefined') return
+  try {
+    if (user) {
+      // Guard against storing massive raw base64 in local storage
+      const sanitized = {
+        ...user,
+        avatarUrl:
+          user.avatarUrl?.startsWith('data:') && user.avatarUrl.length > 500000
+            ? user.avatarUrl.slice(0, 50) + '...'
+            : user.avatarUrl,
+        bannerUrl:
+          user.bannerUrl?.startsWith('data:') && user.bannerUrl.length > 500000
+            ? user.bannerUrl.slice(0, 50) + '...'
+            : user.bannerUrl,
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized))
+    } else {
+      localStorage.removeItem(STORAGE_KEY)
+    }
+  } catch {}
+}
+
+// Initialize session & auth listener
+if (typeof window !== 'undefined') {
   if (supabase) {
+    // 1. Check existing Supabase session
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
         const authUser = mapSupabaseUserToAuthUser(session.user)
         cachedUser = authUser
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(authUser))
-        } catch {}
+        saveLocalSession(authUser)
         notify(authUser)
+        syncAndAttachProfile(authUser)
+      } else {
+        // Clear cached user if no Supabase session exists to prevent stale auth leakage
+        const stored = getCurrentUser()
+        if (stored) {
+          cachedUser = null
+          saveLocalSession(null)
+          notify(null)
+        }
       }
     })
 
-    supabase.auth.onAuthStateChange((event, session) => {
+    // 2. React to auth state changes (login, logout, token refresh, cross-tab events)
+    supabase.auth.onAuthStateChange(async (event, session) => {
       if (session?.user) {
         const authUser = mapSupabaseUserToAuthUser(session.user)
         cachedUser = authUser
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(authUser))
-        } catch {}
+        saveLocalSession(authUser)
         notify(authUser)
+        await syncAndAttachProfile(authUser)
       } else if (event === 'SIGNED_OUT') {
+        if (profileSubscriptionCleanup) {
+          profileSubscriptionCleanup()
+          profileSubscriptionCleanup = null
+        }
         cachedUser = null
-        try {
-          localStorage.removeItem(STORAGE_KEY)
-        } catch {}
+        saveLocalSession(null)
         notify(null)
       }
     })
@@ -124,49 +206,127 @@ function notify(user: AuthUser | null) {
   listeners.forEach((fn) => fn(user))
 }
 
-export async function signInWithCredentials(
-  username: string,
+/**
+ * Sign in using Supabase email & password authentication.
+ * Every user authenticates into their own independent session using auth.uid().
+ * Zero shared accounts. Zero hardcoded credentials.
+ */
+export async function signInWithEmailPassword(
+  email: string,
   password: string,
 ): Promise<{ success: boolean; user?: AuthUser; error?: string }> {
-  // Simulate network round-trip for genuine feedback
-  await new Promise((r) => setTimeout(r, 600))
+  if (!supabase) {
+    return { success: false, error: 'Database service is currently unreachable.' }
+  }
 
-  const cleanUser = username.trim()
-  if (!cleanUser) {
-    return { success: false, error: 'Please enter your TMDB username or email.' }
+  const cleanEmail = email.trim()
+  if (!cleanEmail) {
+    return { success: false, error: 'Please enter your email address.' }
   }
   if (!password) {
     return { success: false, error: 'Please enter your password.' }
   }
 
-  // If user enters invalid credentials or tests error flow
-  if (cleanUser.toLowerCase() === 'error' || password === 'error') {
-    return {
-      success: false,
-      error: 'The resource you requested could not be found.',
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: cleanEmail,
+      password,
+    })
+
+    if (error) {
+      return { success: false, error: error.message }
     }
+
+    if (!data.user) {
+      return { success: false, error: 'No user account found with those credentials.' }
+    }
+
+    const authUser = mapSupabaseUserToAuthUser(data.user)
+    cachedUser = authUser
+    saveLocalSession(authUser)
+    notify(authUser)
+    await syncAndAttachProfile(authUser)
+
+    return { success: true, user: authUser }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Authentication could not be completed.'
+    return { success: false, error: message }
+  }
+}
+
+/**
+ * Sign up using Supabase email & password authentication.
+ */
+export async function signUpWithEmailPassword(
+  email: string,
+  password: string,
+): Promise<{ success: boolean; user?: AuthUser; error?: string; confirmationRequired?: boolean }> {
+  if (!supabase) {
+    return { success: false, error: 'Database service is currently unreachable.' }
   }
 
-  const user: AuthUser = {
-    id: `user_${cleanUser.replace(/[^a-zA-Z0-9]/g, '_')}`,
-    username: cleanUser,
-    email: cleanUser.includes('@') ? cleanUser : `${cleanUser}@tmdb.org`,
-    name: cleanUser.split('@')[0],
+  const cleanEmail = email.trim()
+  if (!cleanEmail) {
+    return { success: false, error: 'Please enter a valid email address.' }
+  }
+  if (password.length < 6) {
+    return { success: false, error: 'Password must be at least 6 characters long.' }
   }
 
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user))
-  } catch {
-    // Ignore storage quota errors
-  }
+    const username = cleanEmail.split('@')[0]
+    const { data, error } = await supabase.auth.signUp({
+      email: cleanEmail,
+      password,
+      options: {
+        data: {
+          username,
+          name: username,
+        },
+      },
+    })
 
-  notify(user)
-  return { success: true, user }
+    if (error) {
+      return { success: false, error: error.message }
+    }
+
+    if (data.session && data.user) {
+      const authUser = mapSupabaseUserToAuthUser(data.user)
+      cachedUser = authUser
+      saveLocalSession(authUser)
+      notify(authUser)
+      await syncAndAttachProfile(authUser)
+      return { success: true, user: authUser }
+    }
+
+    return {
+      success: true,
+      confirmationRequired: true,
+      error: 'Account created! Please check your email to confirm registration or sign in.',
+    }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Sign up could not be completed.'
+    return { success: false, error: message }
+  }
 }
 
+/**
+ * Compatible wrapper for credential login
+ */
+export async function signInWithCredentials(
+  emailOrUsername: string,
+  password: string,
+): Promise<{ success: boolean; user?: AuthUser; error?: string }> {
+  return signInWithEmailPassword(emailOrUsername, password)
+}
+
+/**
+ * Sign in using Google OAuth via Supabase Auth
+ * Generates an independent, isolated session for each user.
+ */
 export async function signInWithGoogle(): Promise<{ success: boolean; user?: AuthUser; error?: string }> {
   if (!supabase) {
-    return { success: false, error: 'Supabase client is not available.' }
+    return { success: false, error: 'Database service is currently unreachable.' }
   }
 
   try {
@@ -215,26 +375,9 @@ export async function signInWithGoogle(): Promise<{ success: boolean; user?: Aut
   }
 }
 
-export async function signInWithTMDB(): Promise<{ success: boolean; user?: AuthUser }> {
-  await new Promise((r) => setTimeout(r, 500))
-
-  const user: AuthUser = {
-    id: 'user_tmdb_verified',
-    username: 'Cyngcreator1234',
-    name: 'Cyngcreator',
-    email: 'cyngcreator1234@gmail.com',
-  }
-
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user))
-  } catch {
-    // Ignore storage quota errors
-  }
-
-  notify(user)
-  return { success: true, user }
-}
-
+/**
+ * Synchronous profile update helper with async remote persistence
+ */
 export function updateUserProfile(updates: Partial<AuthUser>): AuthUser | null {
   const current = getCurrentUser()
   if (!current) return null
@@ -244,49 +387,56 @@ export function updateUserProfile(updates: Partial<AuthUser>): AuthUser | null {
     ...updates,
   }
 
-  // Handle high quality media in IndexedDB
-  if (updates.avatarUrl !== undefined) {
-    if (updates.avatarUrl) {
-      saveMediaItem('cineverse_avatar_hq', updates.avatarUrl).catch(() => {})
-    } else {
-      deleteMediaItem('cineverse_avatar_hq').catch(() => {})
-    }
-  }
-
-  if (updates.bannerUrl !== undefined) {
-    if (updates.bannerUrl) {
-      saveMediaItem('cineverse_banner_hq', updates.bannerUrl).catch(() => {})
-    } else {
-      deleteMediaItem('cineverse_banner_hq').catch(() => {})
-    }
-  }
-
-  // Save lightweight version to localStorage to avoid QuotaExceededError
-  try {
-    const forStorage = {
-      ...updated,
-      avatarUrl: updated.avatarUrl?.startsWith('data:') && updated.avatarUrl.length > 200000 ? 'idb:avatar' : updated.avatarUrl,
-      bannerUrl: updated.bannerUrl?.startsWith('data:') && updated.bannerUrl.length > 200000 ? 'idb:banner' : updated.bannerUrl,
-    }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(forStorage))
-  } catch {
-    // Ignore storage quota errors
-  }
-
+  cachedUser = updated
+  saveLocalSession(updated)
   notify(updated)
+
+  // Persist permanently to Supabase cloud (database table & auth metadata)
+  saveRemoteProfile(current.id, updates).catch((err) => {
+    console.warn('Background profile persistence notice:', err)
+  })
+
   return updated
 }
 
+/**
+ * Asynchronous profile update helper that awaits cloud synchronization
+ */
+export async function updateUserProfileAsync(updates: Partial<AuthUser>): Promise<AuthUser | null> {
+  const current = getCurrentUser()
+  if (!current) return null
+
+  const updated: AuthUser = {
+    ...current,
+    ...updates,
+  }
+
+  cachedUser = updated
+  saveLocalSession(updated)
+  notify(updated)
+
+  await saveRemoteProfile(current.id, updates)
+  return updated
+}
+
+/**
+ * Sign out of Cineverse
+ * IMPORTANT SECURITY & RETENTION RULE:
+ * 1. Clears ONLY the local user session.
+ * 2. NEVER deletes uploaded images or database records during logout.
+ * 3. Never deletes remote Supabase Storage files or profile rows.
+ */
 export function signOut(): void {
+  if (profileSubscriptionCleanup) {
+    profileSubscriptionCleanup()
+    profileSubscriptionCleanup = null
+  }
+
   if (supabase) {
     supabase.auth.signOut().catch(() => {})
   }
-  try {
-    localStorage.removeItem(STORAGE_KEY)
-    deleteMediaItem('cineverse_avatar_hq').catch(() => {})
-    deleteMediaItem('cineverse_banner_hq').catch(() => {})
-  } catch {
-    // Ignore storage errors
-  }
+
+  cachedUser = null
+  saveLocalSession(null)
   notify(null)
 }

@@ -29,6 +29,66 @@ interface MinimalBadge {
   progressText: string
 }
 
+function computeStreakAndHeatmap(historyItems: HistoryItem[]) {
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+
+  // Map real unique watch dates (YYYY-MM-DD) with actual count
+  const watchDayCounts = new Map<string, number>()
+  historyItems.forEach((item) => {
+    if (item.watchedAt) {
+      const dateKey = new Date(item.watchedAt).toISOString().split('T')[0]
+      watchDayCounts.set(dateKey, (watchDayCounts.get(dateKey) || 0) + 1)
+    }
+  })
+
+  // Build exactly the last 70 days (10 weeks)
+  const days: { date: string; count: number }[] = []
+  for (let i = 69; i >= 0; i--) {
+    const d = new Date(today)
+    d.setDate(d.getDate() - i)
+    const dateKey = d.toISOString().split('T')[0]
+    days.push({
+      date: dateKey,
+      count: watchDayCounts.get(dateKey) || 0,
+    })
+  }
+
+  // Calculate real consecutive streak
+  let streak = 0
+  const cursor = new Date(today)
+  const todayKey = cursor.toISOString().split('T')[0]
+
+  // If watched today, count starts from today; otherwise check yesterday
+  if (watchDayCounts.has(todayKey)) {
+    streak++
+    cursor.setDate(cursor.getDate() - 1)
+  } else {
+    cursor.setDate(cursor.getDate() - 1)
+    const yesterdayKey = cursor.toISOString().split('T')[0]
+    if (watchDayCounts.has(yesterdayKey)) {
+      streak++
+      cursor.setDate(cursor.getDate() - 1)
+    }
+  }
+
+  while (streak > 0) {
+    const key = cursor.toISOString().split('T')[0]
+    if (watchDayCounts.has(key)) {
+      streak++
+      cursor.setDate(cursor.getDate() - 1)
+    } else {
+      break
+    }
+  }
+
+  return {
+    currentStreak: streak,
+    activeDaysCount: watchDayCounts.size,
+    heatmapDays: days,
+  }
+}
+
 export default function ProfileStatsAndBadges({
   historyItems = [],
   watchlistItems = [],
@@ -36,63 +96,7 @@ export default function ProfileStatsAndBadges({
 }: ProfileStatsAndBadgesProps) {
   // ─── 1. REAL STREAK & HEATMAP (Derived strictly from real watch_history) ───
   const { currentStreak, activeDaysCount, heatmapDays } = useMemo(() => {
-    const today = new Date()
-    today.setHours(0, 0, 0, 0)
-
-    // Map real unique watch dates (YYYY-MM-DD) with actual count
-    const watchDayCounts = new Map<string, number>()
-    historyItems.forEach((item) => {
-      if (item.watchedAt) {
-        const dateKey = new Date(item.watchedAt).toISOString().split('T')[0]
-        watchDayCounts.set(dateKey, (watchDayCounts.get(dateKey) || 0) + 1)
-      }
-    })
-
-    // Build exactly the last 70 days (10 weeks)
-    const days: { date: string; count: number }[] = []
-    for (let i = 69; i >= 0; i--) {
-      const d = new Date(today)
-      d.setDate(d.getDate() - i)
-      const dateKey = d.toISOString().split('T')[0]
-      days.push({
-        date: dateKey,
-        count: watchDayCounts.get(dateKey) || 0,
-      })
-    }
-
-    // Calculate real consecutive streak
-    let streak = 0
-    const cursor = new Date(today)
-    const todayKey = cursor.toISOString().split('T')[0]
-
-    // If watched today, count starts from today; otherwise check yesterday
-    if (watchDayCounts.has(todayKey)) {
-      streak++
-      cursor.setDate(cursor.getDate() - 1)
-    } else {
-      cursor.setDate(cursor.getDate() - 1)
-      const yesterdayKey = cursor.toISOString().split('T')[0]
-      if (watchDayCounts.has(yesterdayKey)) {
-        streak++
-        cursor.setDate(cursor.getDate() - 1)
-      }
-    }
-
-    while (streak > 0) {
-      const key = cursor.toISOString().split('T')[0]
-      if (watchDayCounts.has(key)) {
-        streak++
-        cursor.setDate(cursor.getDate() - 1)
-      } else {
-        break
-      }
-    }
-
-    return {
-      currentStreak: streak,
-      activeDaysCount: watchDayCounts.size,
-      heatmapDays: days,
-    }
+    return computeStreakAndHeatmap(historyItems)
   }, [historyItems])
 
   // ─── 2. REAL GENRE BREAKDOWN (100% REAL — ZERO FALLBACKS / ZERO FAKE PERCENTAGES) ───
