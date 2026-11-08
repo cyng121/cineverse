@@ -350,25 +350,46 @@ ALTER TABLE public.community_user_presence ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.community_welcome_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.community_moderator_roles ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Public read on community_rooms" ON public.community_rooms;
+
 CREATE POLICY "Public read on community_rooms" ON public.community_rooms FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Public read on community_messages" ON public.community_messages;
 CREATE POLICY "Public read on community_messages" ON public.community_messages FOR SELECT USING (is_deleted = false OR is_community_moderator(auth.uid()) OR user_id = auth.uid());
+DROP POLICY IF EXISTS "Authenticated insert community_messages" ON public.community_messages;
 CREATE POLICY "Authenticated insert community_messages" ON public.community_messages FOR INSERT TO authenticated WITH CHECK (auth.uid() = user_id);
+DROP POLICY IF EXISTS "Author/mod update community_messages" ON public.community_messages;
 CREATE POLICY "Author/mod update community_messages" ON public.community_messages FOR UPDATE TO authenticated USING (auth.uid() = user_id OR is_community_moderator(auth.uid()));
+DROP POLICY IF EXISTS "Author/mod delete community_messages" ON public.community_messages;
 CREATE POLICY "Author/mod delete community_messages" ON public.community_messages FOR DELETE TO authenticated USING (auth.uid() = user_id OR is_community_moderator(auth.uid()));
+DROP POLICY IF EXISTS "Public read on community_attachments" ON public.community_attachments;
 CREATE POLICY "Public read on community_attachments" ON public.community_attachments FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Author insert attachments" ON public.community_attachments;
 CREATE POLICY "Author insert attachments" ON public.community_attachments FOR INSERT TO authenticated WITH CHECK (EXISTS (SELECT 1 FROM public.community_messages WHERE id = community_attachments.message_id AND user_id = auth.uid()));
+DROP POLICY IF EXISTS "Public read reactions" ON public.community_reactions;
 CREATE POLICY "Public read reactions" ON public.community_reactions FOR SELECT USING (true);
+DROP POLICY IF EXISTS "User insert reactions" ON public.community_reactions;
 CREATE POLICY "User insert reactions" ON public.community_reactions FOR INSERT TO authenticated WITH CHECK (auth.uid() = user_id);
+DROP POLICY IF EXISTS "User delete reactions" ON public.community_reactions;
 CREATE POLICY "User delete reactions" ON public.community_reactions FOR DELETE TO authenticated USING (auth.uid() = user_id);
+DROP POLICY IF EXISTS "User report message" ON public.community_message_reports;
 CREATE POLICY "User report message" ON public.community_message_reports FOR INSERT TO authenticated WITH CHECK (auth.uid() = reporter_id);
+DROP POLICY IF EXISTS "Mod view reports" ON public.community_message_reports;
 CREATE POLICY "Mod view reports" ON public.community_message_reports FOR SELECT TO authenticated USING (auth.uid() = reporter_id OR is_community_moderator(auth.uid()));
+DROP POLICY IF EXISTS "User view warnings" ON public.community_user_warnings;
 CREATE POLICY "User view warnings" ON public.community_user_warnings FOR SELECT TO authenticated USING (auth.uid() = user_id OR is_community_moderator(auth.uid()));
+DROP POLICY IF EXISTS "Mod view logs" ON public.community_moderation_logs;
 CREATE POLICY "Mod view logs" ON public.community_moderation_logs FOR SELECT TO authenticated USING (is_community_moderator(auth.uid()));
+DROP POLICY IF EXISTS "User view mutes" ON public.community_user_mutes;
 CREATE POLICY "User view mutes" ON public.community_user_mutes FOR SELECT TO authenticated USING (auth.uid() = user_id OR is_community_moderator(auth.uid()));
+DROP POLICY IF EXISTS "User manage blocks" ON public.community_user_blocks;
 CREATE POLICY "User manage blocks" ON public.community_user_blocks FOR ALL TO authenticated USING (auth.uid() = blocker_id) WITH CHECK (auth.uid() = blocker_id);
+DROP POLICY IF EXISTS "Public read presence" ON public.community_user_presence;
 CREATE POLICY "Public read presence" ON public.community_user_presence FOR SELECT USING (true);
+DROP POLICY IF EXISTS "User update presence" ON public.community_user_presence;
 CREATE POLICY "User update presence" ON public.community_user_presence FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+DROP POLICY IF EXISTS "User welcome logs" ON public.community_welcome_logs;
 CREATE POLICY "User welcome logs" ON public.community_welcome_logs FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+DROP POLICY IF EXISTS "Public read mod roles" ON public.community_moderator_roles;
 CREATE POLICY "Public read mod roles" ON public.community_moderator_roles FOR SELECT USING (true);
 
 

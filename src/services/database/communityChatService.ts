@@ -7,6 +7,25 @@ import { supabase } from '@/utils/supabase/client'
 import { getCurrentUser } from '@/services/auth/authService'
 import { checkMessageSafety, isSafeUrl } from '@/utils/chatSafety'
 
+/** Fixed id of the "Cineverse Bot" account (created by the bot SQL). */
+export const BOT_USER_ID = '00000000-0000-4000-8000-0000000c1be0'
+
+/** Public Supabase Storage bucket for chat images (created by migration 006). */
+export const COMMUNITY_MEDIA_BUCKET = 'community-media'
+
+/** True when an RPC error just means "this function is not installed". */
+function isMissingFunction(err: { code?: string; message?: string } | null | undefined): boolean {
+  if (!err) return false
+  return err.code === 'PGRST202' || err.code === '42883' || /could not find the function/i.test(err.message || '')
+}
+
+function cleanDbMessage(raw: string, fallback: string): string {
+  if (!raw) return fallback
+  if (raw.includes('413') || /entity too large/i.test(raw)) return 'Attachment is too large. Please use a smaller image.'
+  if (raw.includes('<!DOCTYPE') || raw.includes('<html')) return 'Connection error. Please try again.'
+  return raw
+}
+
 export interface CommunityRoom {
   id: string
   name: string
@@ -434,11 +453,17 @@ export async function sendCommunityMessage({
       return { success: true, message: newMessage }
     }
 
+    // Any real rejection (muted, rate limit, not signed in...) must be shown to the user.
+    // Falling back to a direct insert here would silently bypass the server-side
+    // mute and rate-limit checks, so only fall back if the function is not installed.
+    if (txError && !isMissingFunction(txError)) {
+      return { success: false, error: cleanDbMessage(txError.message, 'Failed to send message.') }
+    }
     if (txError) {
-      console.warn('post_community_message_tx notice, using RLS insert:', txError.message)
+      console.warn('post_community_message_tx is not installed, using RLS insert:', txError.message)
     }
 
-    // 2. Fallback: Direct table operations under Row-Level Security
+    // 2. Fallback (only when the function is missing): direct insert under Row-Level Security
     const { data: msgData, error: msgError } = await supabase
       .from('community_messages')
       .insert({
@@ -507,6 +532,42 @@ export async function sendCommunityMessage({
       success: false,
       error: cleanMsg,
     }
+  }
+}
+
+/**
+ * Upload a chat image to Supabase Storage and return its public URL.
+ * (Images used to be sent as base64 data: URLs, which isSafeUrl() silently dropped.)
+ */
+export async function uploadCommunityImage(
+  blob: Blob,
+): Promise<{ url?: string; error?: string }> {
+  if (!supabase) return { error: 'Database service unavailable.' }
+
+  const { data: sessionData } = await supabase.auth.getSession()
+  const uid = sessionData?.session?.user?.id
+  if (!uid) return { error: 'Please sign in to upload images.' }
+
+  const ext =
+    blob.type === 'image/gif' ? 'gif' : blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg'
+  const path = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
+
+  try {
+    const { error } = await supabase.storage.from(COMMUNITY_MEDIA_BUCKET).upload(path, blob, {
+      contentType: blob.type || 'image/jpeg',
+      cacheControl: '31536000',
+      upsert: false,
+    })
+    if (error) {
+      if (/bucket not found/i.test(error.message)) {
+        return { error: 'Image uploads are not set up yet (run migration 006_community_media_bucket.sql).' }
+      }
+      return { error: cleanDbMessage(error.message, 'Image upload failed.') }
+    }
+    const { data } = supabase.storage.from(COMMUNITY_MEDIA_BUCKET).getPublicUrl(path)
+    return { url: data.publicUrl }
+  } catch (err) {
+    return { error: cleanDbMessage(err instanceof Error ? err.message : '', 'Image upload failed.') }
   }
 }
 
@@ -640,6 +701,7 @@ export function subscribeToCommunityRoom(
   roomId: string,
   onNewMessage: (msg: any) => void,
   onReactionChange: () => void,
+  onMessageRemoved?: () => void,
 ): () => void {
   if (!supabase) return () => {}
 
@@ -658,6 +720,23 @@ export function subscribeToCommunityRoom(
           onNewMessage(payload.new)
         }
       },
+    )
+    // Messages removed by the moderation bot or a moderator must disappear live.
+    // (DELETE events carry only the primary key, so they cannot be filtered by room.)
+    .on(
+      'postgres_changes',
+      { event: 'DELETE', schema: 'public', table: 'community_messages' },
+      () => onMessageRemoved?.(),
+    )
+    .on(
+      'postgres_changes',
+      {
+        event: 'UPDATE',
+        schema: 'public',
+        table: 'community_messages',
+        filter: `room_id=eq.${roomId}`,
+      },
+      () => onMessageRemoved?.(),
     )
     .on(
       'postgres_changes',

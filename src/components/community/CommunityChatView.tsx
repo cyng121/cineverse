@@ -8,12 +8,16 @@ import {
   X,
   Upload,
   MessageSquare,
+  Flag,
 } from 'lucide-react'
 import {
   type CommunityMessage,
+  BOT_USER_ID,
   getCommunityMessages,
   sendCommunityMessage,
   toggleCommunityReaction,
+  reportCommunityMessage,
+  uploadCommunityImage,
   subscribeToCommunityRoom,
 } from '@/services/database/communityChatService'
 import { CURATED_COMMUNITY_GIFS } from '@/data/communityGifs'
@@ -23,6 +27,56 @@ import { isVideoMedia } from '@/utils/mediaStorage'
 
 const ROOM_ID = 'general'
 const REACTION_EMOJIS = ['🍿', '❤️', '🔥', '👍']
+const REPORT_REASONS = ['Spam', 'Abusive language', 'Harassment', 'Other']
+const MAX_UPLOAD_BYTES = 20 * 1024 * 1024
+const MAX_GIF_BYTES = 5 * 1024 * 1024 // matches the community-media bucket limit
+
+/** Resize/compress an image to a Blob that is uploaded to Supabase Storage. */
+function compressImage(file: File, maxDimension = 1280, quality = 0.8): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    // Animated GIFs are uploaded untouched (re-encoding would drop the animation)
+    if (file.type === 'image/gif') {
+      if (file.size > MAX_GIF_BYTES) reject(new Error('GIFs must be under 5MB.'))
+      else resolve(file)
+      return
+    }
+
+    const url = URL.createObjectURL(file)
+    const img = new Image()
+    img.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error('Could not read that image.'))
+    }
+    img.onload = () => {
+      URL.revokeObjectURL(url)
+      let { width, height } = img
+      if (width > maxDimension || height > maxDimension) {
+        if (width > height) {
+          height = Math.round((height * maxDimension) / width)
+          width = maxDimension
+        } else {
+          width = Math.round((width * maxDimension) / height)
+          height = maxDimension
+        }
+      }
+      const canvas = document.createElement('canvas')
+      canvas.width = width
+      canvas.height = height
+      const ctx = canvas.getContext('2d')
+      if (!ctx) {
+        reject(new Error('Could not process that image.'))
+        return
+      }
+      ctx.drawImage(img, 0, 0, width, height)
+      canvas.toBlob(
+        (blob) => (blob ? resolve(blob) : reject(new Error('Could not process that image.'))),
+        'image/jpeg',
+        quality,
+      )
+    }
+    img.src = url
+  })
+}
 
 function formatTimestamp(dateStr: string): string {
   try {
@@ -60,6 +114,9 @@ export default function CommunityChatView() {
 
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isUploading, setIsUploading] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [reportingId, setReportingId] = useState<string | null>(null)
 
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -106,6 +163,7 @@ export default function CommunityChatView() {
         setTimeout(() => scrollToBottom(true), 60)
       },
       () => reload(),
+      () => reload(), // a message was removed by the bot or a moderator
     )
 
     return () => {
@@ -196,72 +254,50 @@ export default function CommunityChatView() {
     await toggleCommunityReaction(messageId, emoji)
   }
 
-function compressImage(file: File, maxDimension = 1000, quality = 0.75): Promise<string> {
-  return new Promise((resolve, reject) => {
-    // GIFs under 1MB can be loaded directly
-    if (file.type === 'image/gif' && file.size < 1024 * 1024) {
-      const reader = new FileReader()
-      reader.onload = () => resolve(reader.result as string)
-      reader.onerror = reject
-      reader.readAsDataURL(file)
-      return
-    }
-
-    const reader = new FileReader()
-    reader.onerror = reject
-    reader.onload = () => {
-      const img = new Image()
-      img.onerror = reject
-      img.onload = () => {
-        let { width, height } = img
-        if (width > maxDimension || height > maxDimension) {
-          if (width > height) {
-            height = Math.round((height * maxDimension) / width)
-            width = maxDimension
-          } else {
-            width = Math.round((width * maxDimension) / height)
-            height = maxDimension
-          }
-        }
-
-        const canvas = document.createElement('canvas')
-        canvas.width = width
-        canvas.height = height
-        const ctx = canvas.getContext('2d')
-        if (!ctx) {
-          resolve(reader.result as string)
-          return
-        }
-        ctx.drawImage(img, 0, 0, width, height)
-        // Compress to JPEG with good balance of quality and size (< 150KB)
-        const dataUrl = canvas.toDataURL('image/jpeg', quality)
-        resolve(dataUrl)
-      }
-      img.src = reader.result as string
-    }
-    reader.readAsDataURL(file)
-  })
-}
-
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
 
-    if (file.size > 20 * 1024 * 1024) {
+    setSendError(null)
+    if (!file.type.startsWith('image/')) {
+      setSendError('Please choose an image file.')
+      return
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
       setSendError('Image must be under 20MB.')
       return
     }
 
+    setIsUploading(true)
     try {
-      const compressedUrl = await compressImage(file)
-      setAttachedImageUrl(compressedUrl)
+      const blob = await compressImage(file)
+      const { url, error } = await uploadCommunityImage(blob)
+      if (!url) {
+        setSendError(error || 'Image upload failed.')
+        return
+      }
+      setSelectedGifUrl(null)
+      setAttachedImageUrl(url)
       setShowImageModal(false)
-    } catch {
-      setSendError('Failed to process image. Please try another image.')
+    } catch (err) {
+      setSendError(err instanceof Error ? err.message : 'Failed to process image. Please try another image.')
     } finally {
+      setIsUploading(false)
       if (fileInputRef.current) {
         fileInputRef.current.value = ''
       }
+    }
+  }
+
+  const handleReport = async (messageId: string, reason: string) => {
+    setReportingId(null)
+    setSendError(null)
+    const res = await reportCommunityMessage(messageId, reason)
+    if (res.success) {
+      setNotice('Thanks, a moderator will review this message.')
+      setTimeout(() => setNotice(null), 4000)
+    } else {
+      setSendError(res.error || 'Could not send your report.')
     }
   }
 
@@ -298,6 +334,8 @@ function compressImage(file: File, maxDimension = 1000, quality = 0.75): Promise
         ) : (
           messages.map((msg) => {
             const isOwner = user && user.id === msg.user_id
+            const isBot = msg.user_id === BOT_USER_ID
+            const canReport = !!user && !user.id.startsWith('guest_') && !isOwner && !isBot
 
             return (
               <div
@@ -330,13 +368,46 @@ function compressImage(file: File, maxDimension = 1000, quality = 0.75): Promise
                     <span className="text-xs font-bold text-white truncate">
                       {msg.user_name}
                     </span>
+                    {isBot && (
+                      <span className="text-[9px] font-semibold tracking-wide px-1.5 py-px rounded border border-white/20 text-neutral-300">
+                        BOT
+                      </span>
+                    )}
                     {isOwner && (
                       <span className="text-[10px] text-neutral-400">You</span>
                     )}
                     <span className="text-[10px] text-neutral-400">
                       {formatTimestamp(msg.created_at)}
                     </span>
+                    {canReport && (
+                      <button
+                        type="button"
+                        onClick={() => setReportingId(reportingId === msg.id ? null : msg.id)}
+                        className="ml-auto text-neutral-500 hover:text-white p-0.5 cursor-pointer"
+                        aria-label="Report message"
+                        title="Report"
+                      >
+                        <Flag className="w-3 h-3" />
+                      </button>
+                    )}
                   </div>
+
+                  {/* Report reasons */}
+                  {reportingId === msg.id && (
+                    <div className="flex items-center gap-1.5 flex-wrap text-[11px]">
+                      <span className="text-neutral-400">Report as:</span>
+                      {REPORT_REASONS.map((reason) => (
+                        <button
+                          key={reason}
+                          type="button"
+                          onClick={() => handleReport(msg.id, reason)}
+                          className="px-2 py-0.5 rounded-full border border-white/15 text-neutral-200 hover:bg-white/10 cursor-pointer"
+                        >
+                          {reason}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Text */}
                   {msg.content && (
@@ -475,6 +546,20 @@ function compressImage(file: File, maxDimension = 1000, quality = 0.75): Promise
             </div>
           )}
 
+          {/* Info notice (e.g. report sent) */}
+          {notice && (
+            <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-neutral-200">
+              {notice}
+            </div>
+          )}
+
+          {/* Upload in progress */}
+          {isUploading && (
+            <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-xs text-neutral-300">
+              Uploading image...
+            </div>
+          )}
+
           {/* Safety alert */}
           {!safetyCheck.isClean && (
             <div className="p-2 rounded-lg bg-white/5 border border-white/20 text-xs text-white">
@@ -524,7 +609,8 @@ function compressImage(file: File, maxDimension = 1000, quality = 0.75): Promise
                 disabled={
                   (!inputText.trim() && !selectedGifUrl && !attachedImageUrl) ||
                   !safetyCheck.isClean ||
-                  isSubmitting
+                  isSubmitting ||
+                  isUploading
                 }
                 className="w-10 h-10 rounded-full bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 aria-label="Send message"

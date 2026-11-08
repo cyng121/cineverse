@@ -239,13 +239,17 @@ ALTER TABLE public.community_welcome_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.community_moderator_roles ENABLE ROW LEVEL SECURITY;
 
 -- 1. community_rooms
+DROP POLICY IF EXISTS "Public read on community_rooms" ON public.community_rooms;
 CREATE POLICY "Public read on community_rooms"
 ON public.community_rooms FOR SELECT USING (true);
 
 -- 2. community_messages
+DROP POLICY IF EXISTS "Public read on active community_messages" ON public.community_messages;
 CREATE POLICY "Public read on active community_messages"
 ON public.community_messages FOR SELECT
 USING (is_deleted = false OR is_community_moderator(auth.uid()) OR user_id = auth.uid());
+
+DROP POLICY IF EXISTS "Authenticated users can insert community_messages" ON public.community_messages;
 
 CREATE POLICY "Authenticated users can insert community_messages"
 ON public.community_messages FOR INSERT
@@ -260,11 +264,15 @@ WITH CHECK (
     )
 );
 
+DROP POLICY IF EXISTS "Authors or moderators can update own messages" ON public.community_messages;
+
 CREATE POLICY "Authors or moderators can update own messages"
 ON public.community_messages FOR UPDATE
 TO authenticated
 USING (auth.uid() = user_id OR is_community_moderator(auth.uid()))
 WITH CHECK (auth.uid() = user_id OR is_community_moderator(auth.uid()));
+
+DROP POLICY IF EXISTS "Authors or moderators can delete messages" ON public.community_messages;
 
 CREATE POLICY "Authors or moderators can delete messages"
 ON public.community_messages FOR DELETE
@@ -272,8 +280,11 @@ TO authenticated
 USING (auth.uid() = user_id OR is_community_moderator(auth.uid()));
 
 -- 3. community_attachments
+DROP POLICY IF EXISTS "Public read on community_attachments" ON public.community_attachments;
 CREATE POLICY "Public read on community_attachments"
 ON public.community_attachments FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Message author can insert attachments" ON public.community_attachments;
 
 CREATE POLICY "Message author can insert attachments"
 ON public.community_attachments FOR INSERT
@@ -287,13 +298,18 @@ WITH CHECK (
 );
 
 -- 4. community_reactions
+DROP POLICY IF EXISTS "Public read on community_reactions" ON public.community_reactions;
 CREATE POLICY "Public read on community_reactions"
 ON public.community_reactions FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Authenticated users can insert reactions" ON public.community_reactions;
 
 CREATE POLICY "Authenticated users can insert reactions"
 ON public.community_reactions FOR INSERT
 TO authenticated
 WITH CHECK (auth.uid() = user_id);
+
+DROP POLICY IF EXISTS "Users can remove their own reactions" ON public.community_reactions;
 
 CREATE POLICY "Users can remove their own reactions"
 ON public.community_reactions FOR DELETE
@@ -301,15 +317,20 @@ TO authenticated
 USING (auth.uid() = user_id);
 
 -- 5. community_message_reports
+DROP POLICY IF EXISTS "Users can insert reports" ON public.community_message_reports;
 CREATE POLICY "Users can insert reports"
 ON public.community_message_reports FOR INSERT
 TO authenticated
 WITH CHECK (auth.uid() = reporter_id);
 
+DROP POLICY IF EXISTS "Moderators and reporter can view reports" ON public.community_message_reports;
+
 CREATE POLICY "Moderators and reporter can view reports"
 ON public.community_message_reports FOR SELECT
 TO authenticated
 USING (auth.uid() = reporter_id OR is_community_moderator(auth.uid()));
+
+DROP POLICY IF EXISTS "Moderators can update reports" ON public.community_message_reports;
 
 CREATE POLICY "Moderators can update reports"
 ON public.community_message_reports FOR UPDATE
@@ -318,10 +339,13 @@ USING (is_community_moderator(auth.uid()))
 WITH CHECK (is_community_moderator(auth.uid()));
 
 -- 6. community_user_warnings
+DROP POLICY IF EXISTS "Users can view own warnings, moderators can view all" ON public.community_user_warnings;
 CREATE POLICY "Users can view own warnings, moderators can view all"
 ON public.community_user_warnings FOR SELECT
 TO authenticated
 USING (auth.uid() = user_id OR is_community_moderator(auth.uid()));
+
+DROP POLICY IF EXISTS "Moderators can insert warnings" ON public.community_user_warnings;
 
 CREATE POLICY "Moderators can insert warnings"
 ON public.community_user_warnings FOR INSERT
@@ -329,10 +353,13 @@ TO authenticated
 WITH CHECK (is_community_moderator(auth.uid()));
 
 -- 7. community_moderation_logs
+DROP POLICY IF EXISTS "Moderators can view moderation logs" ON public.community_moderation_logs;
 CREATE POLICY "Moderators can view moderation logs"
 ON public.community_moderation_logs FOR SELECT
 TO authenticated
 USING (is_community_moderator(auth.uid()));
+
+DROP POLICY IF EXISTS "Moderators can insert moderation logs" ON public.community_moderation_logs;
 
 CREATE POLICY "Moderators can insert moderation logs"
 ON public.community_moderation_logs FOR INSERT
@@ -340,10 +367,13 @@ TO authenticated
 WITH CHECK (is_community_moderator(auth.uid()));
 
 -- 8. community_user_mutes
+DROP POLICY IF EXISTS "Users can view own mute status, moderators can view all" ON public.community_user_mutes;
 CREATE POLICY "Users can view own mute status, moderators can view all"
 ON public.community_user_mutes FOR SELECT
 TO authenticated
 USING (auth.uid() = user_id OR is_community_moderator(auth.uid()));
+
+DROP POLICY IF EXISTS "Moderators can manage mutes" ON public.community_user_mutes;
 
 CREATE POLICY "Moderators can manage mutes"
 ON public.community_user_mutes FOR ALL
@@ -352,6 +382,7 @@ USING (is_community_moderator(auth.uid()))
 WITH CHECK (is_community_moderator(auth.uid()));
 
 -- 9. community_user_blocks
+DROP POLICY IF EXISTS "Users can view and manage their own blocks" ON public.community_user_blocks;
 CREATE POLICY "Users can view and manage their own blocks"
 ON public.community_user_blocks FOR ALL
 TO authenticated
@@ -359,8 +390,11 @@ USING (auth.uid() = blocker_id)
 WITH CHECK (auth.uid() = blocker_id);
 
 -- 10. community_user_presence
+DROP POLICY IF EXISTS "Public read on presence" ON public.community_user_presence;
 CREATE POLICY "Public read on presence"
 ON public.community_user_presence FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Users update own presence" ON public.community_user_presence;
 
 CREATE POLICY "Users update own presence"
 ON public.community_user_presence FOR ALL
@@ -369,10 +403,13 @@ USING (auth.uid() = user_id)
 WITH CHECK (auth.uid() = user_id);
 
 -- 11. community_welcome_logs
+DROP POLICY IF EXISTS "Users and moderators can view welcome logs" ON public.community_welcome_logs;
 CREATE POLICY "Users and moderators can view welcome logs"
 ON public.community_welcome_logs FOR SELECT
 TO authenticated
 USING (auth.uid() = user_id OR is_community_moderator(auth.uid()));
+
+DROP POLICY IF EXISTS "Users can insert own welcome log" ON public.community_welcome_logs;
 
 CREATE POLICY "Users can insert own welcome log"
 ON public.community_welcome_logs FOR INSERT
@@ -380,6 +417,7 @@ TO authenticated
 WITH CHECK (auth.uid() = user_id);
 
 -- 12. community_moderator_roles
+DROP POLICY IF EXISTS "Public read on moderator roles" ON public.community_moderator_roles;
 CREATE POLICY "Public read on moderator roles"
 ON public.community_moderator_roles FOR SELECT USING (true);
 

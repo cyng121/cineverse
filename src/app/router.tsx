@@ -15,6 +15,7 @@ const SearchPage = lazy(() => import('@/pages/SearchPage'))
 const WatchPage = lazy(() => import('@/pages/WatchPage'))
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 const CommunityPage = lazy(() => import('@/pages/CommunityPage'))
+const ModerationPage = lazy(() => import('@/pages/ModerationPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const AuthPage = lazy(() => import('@/pages/AuthPage'))
 
@@ -54,6 +55,7 @@ export const router = createBrowserRouter([
       { path: 'watch/:type/:id', element: <SuspenseWrapper><WatchPage /></SuspenseWrapper> },
       { path: 'profile', element: <SuspenseWrapper><ProfilePage /></SuspenseWrapper> },
       { path: 'community', element: <SuspenseWrapper><CommunityPage /></SuspenseWrapper> },
+      { path: 'moderation', element: <SuspenseWrapper><ModerationPage /></SuspenseWrapper> },
       { path: '*', element: <SuspenseWrapper><NotFoundPage /></SuspenseWrapper> },
     ],
   },
