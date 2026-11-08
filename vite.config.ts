@@ -28,6 +28,11 @@ export default defineConfig({
           Origin: 'https://www.themoviedb.org',
         },
       },
+      '/api/supabase': {
+        target: 'https://hreiomdmiqqazuxlvyep.supabase.co',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api\/supabase/, ''),
+      },
     },
   },
   resolve: {

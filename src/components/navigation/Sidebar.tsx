@@ -10,6 +10,7 @@ import {
   ChevronDown,
   Menu,
   X,
+  MessageSquare,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { AnimeIcon } from '@/components/navigation/Dock'
@@ -20,6 +21,7 @@ const NAV_LINKS = [
   { label: 'Movies', path: '/movies', icon: Film },
   { label: 'Anime', path: '/anime', icon: AnimeIcon },
   { label: 'Upcoming & New', path: '/trending', icon: Flame },
+  { label: 'Community', path: '/community', icon: MessageSquare },
 ]
 
 export default function Sidebar() {

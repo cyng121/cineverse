@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Home, Tv, Film, Flame, Search } from 'lucide-react'
+import { Home, Tv, Film, Flame, Search, MessageSquare } from 'lucide-react'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
 
 // Anime-inspired icon component using '仝' glyph
@@ -21,6 +21,7 @@ const DOCK_ITEMS = [
   { label: 'Movies', path: '/movies', icon: Film },
   { label: 'Anime', path: '/anime', icon: AnimeIcon },
   { label: 'Trending', path: '/trending', icon: Flame },
+  { label: 'Community', path: '/community', icon: MessageSquare },
   { label: 'Search', path: '/search', icon: Search },
 ]
 

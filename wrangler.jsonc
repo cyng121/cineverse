@@ -1,0 +1,58 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cineverse-worker",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-02-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cineverse-production-d1",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "d1/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "cineverse-media-r2",
+      "preview_bucket_name": "cineverse-media-r2-preview"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV_CACHE",
+      "id": "cineverse_cache_kv_id",
+      "preview_id": "cineverse_cache_kv_preview_id"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COMMENTS_DO",
+        "class_name": "CommentsRoom"
+      },
+      {
+        "name": "PRESENCE_DO",
+        "class_name": "PresenceTracker"
+      }
+    ]
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "NOTIFICATION_QUEUE",
+        "queue": "cineverse-notifications"
+      }
+    ]
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "APP_BASE_URL": "https://cineverse.hiotaku.in",
+    "R2_PUBLIC_BASE_URL": "https://media.cineverse.hiotaku.in",
+    "GOOGLE_CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+  }
+}
