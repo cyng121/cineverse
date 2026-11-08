@@ -13,7 +13,14 @@ const supabaseKey: string =
   (env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY as string) ||
   'sb_publishable_vSrK8NCXT8tt2JSvcOTfyQ_Yqkb_RD2'
 
-export const supabase: SupabaseClient = createClient(supabaseUrl, supabaseKey)
+export const supabase: SupabaseClient = createClient(supabaseUrl, supabaseKey, {
+  auth: {
+    flowType: 'pkce',
+    detectSessionInUrl: true,
+    persistSession: true,
+    autoRefreshToken: true,
+  },
+})
 
 export const getSupabaseClient = (): SupabaseClient => supabase
 

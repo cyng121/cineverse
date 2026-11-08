@@ -25,10 +25,9 @@ import {
   signOut,
   updateUserProfile,
   updateUserProfileAsync,
-  mapSupabaseUserToAuthUser,
   type AuthUser,
 } from '@/services/auth/authService'
-import { supabase } from '@/utils/supabase/client'
+
 import {
   uploadProfileMedia,
   fetchRemoteProfile,
@@ -109,21 +108,6 @@ export default function ProfilePage() {
 
   // Subscribe to auth, history, watchlist, favorites & playlists + background sync from Supabase
   useEffect(() => {
-    // Check if returning from OAuth with access_token or code directly on /profile
-    if (
-      typeof window !== 'undefined' &&
-      (window.location.hash.includes('access_token') ||
-        window.location.search.includes('code=')) &&
-      supabase
-    ) {
-      supabase.auth.getSession().then(({ data: { session } }) => {
-        if (session?.user) {
-          const authUser = mapSupabaseUserToAuthUser(session.user)
-          setUser(authUser)
-        }
-      })
-    }
-
     // Initial sync from remote Supabase tables if user is logged in
     syncHistoryFromSupabase().then((items) => {
       if (items && items.length > 0) setHistoryItems(items)

@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react'
+import { useState, useEffect, useRef, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowLeft, CheckCircle2, UserPlus, LogIn, Compass, HelpCircle } from 'lucide-react'
 import SpiderWebBackground from '@/components/auth/SpiderWebBackground'
@@ -10,6 +10,7 @@ import {
   signInAsGuest,
   getCurrentUser,
   onAuthStateChange,
+  exchangeAuthCode,
 } from '@/services/auth/authService'
 import { supabase } from '@/utils/supabase/client'
 
@@ -29,9 +30,12 @@ export default function AuthPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
+  const activePopupRef = useRef<Window | null>(null)
 
   // Handle OAuth callback, URL error parameters, and popup communication
   useEffect(() => {
+    let isCancelled = false
+
     // 0. Parse error parameters from URL (e.g., redirect_uri_not_allowed or rejected OAuth from Supabase)
     if (typeof window !== 'undefined') {
       const searchParams = new URLSearchParams(window.location.search)
@@ -43,61 +47,131 @@ export default function AuthPage() {
         hashParams.get('error')
 
       if (errorParam) {
-        const decoded = decodeURIComponent(errorParam.replace(/\+/g, ' '))
+        let decoded = decodeURIComponent(errorParam.replace(/\+/g, ' '))
+        const errorCode = searchParams.get('error_code') || hashParams.get('error_code')
+        if (errorCode === 'bad_oauth_state' || decoded.toLowerCase().includes('state not found')) {
+          decoded = 'Your login attempt timed out or was interrupted. Tap "Continue with Google" below to sign in freshly.'
+        }
         setError(decoded)
+
+        // If this window is a popup that received an OAuth error, notify opener and close
+        if (window.opener) {
+          try {
+            window.opener.postMessage({ type: 'CINEVERSE_GOOGLE_AUTH_ERROR', error: decoded }, '*')
+          } catch {}
+          window.close()
+          return
+        }
       }
     }
 
-    // 1. If this window was opened as a popup callback
-    if (typeof window !== 'undefined' && window.opener && supabase) {
-      supabase.auth.getSession().then(({ data: { session } }) => {
-        if (session?.user) {
+    // 1. Check if URL contains authorization code (?code=...) from Google/Supabase redirect
+    if (typeof window !== 'undefined') {
+      const searchParams = new URLSearchParams(window.location.search)
+      const authCode = searchParams.get('code')
+
+      if (authCode) {
+        setIsLoading(true)
+
+        // If running inside a popup callback window:
+        if (window.opener) {
+          // Immediately post the authorization code to opener in case opener holds PKCE verifier
           try {
-            window.opener.postMessage({ type: 'CINEVERSE_GOOGLE_AUTH_SUCCESS' }, '*')
+            window.opener.postMessage({ type: 'CINEVERSE_GOOGLE_AUTH_CODE', code: authCode }, '*')
           } catch {}
-          window.close()
+
+          // Also attempt to exchange code directly in this window
+          exchangeAuthCode(authCode).then((res) => {
+            if (res.success) {
+              try {
+                window.opener?.postMessage({ type: 'CINEVERSE_GOOGLE_AUTH_SUCCESS' }, '*')
+              } catch {}
+              window.close()
+            } else if (supabase) {
+              // Check if session is already active via detectSessionInUrl
+              supabase.auth.getSession().then(({ data: { session } }) => {
+                if (session?.user) {
+                  try {
+                    window.opener?.postMessage({ type: 'CINEVERSE_GOOGLE_AUTH_SUCCESS' }, '*')
+                  } catch {}
+                  window.close()
+                }
+              })
+            }
+          })
+        } else {
+          // Top-level / full-page redirect flow
+          exchangeAuthCode(authCode).then((res) => {
+            if (isCancelled) return
+            if (res.success) {
+              setSuccess('Signed in successfully! Redirecting...')
+              setIsLoading(false)
+              navigate('/profile', { replace: true })
+            } else {
+              // Check fallback session
+              if (supabase) {
+                supabase.auth.getSession().then(({ data: { session } }) => {
+                  if (session?.user) {
+                    setSuccess('Signed in successfully! Redirecting...')
+                    setIsLoading(false)
+                    navigate('/profile', { replace: true })
+                  } else {
+                    setError(res.error || 'Unable to complete sign-in. Please try again.')
+                    setIsLoading(false)
+                  }
+                })
+              } else {
+                setError(res.error || 'Unable to complete sign-in.')
+                setIsLoading(false)
+              }
+            }
+          })
         }
-      })
+      } else if (window.opener && supabase) {
+        // In popup with session but no code in URL
+        supabase.auth.getSession().then(({ data: { session } }) => {
+          if (session?.user) {
+            try {
+              window.opener.postMessage({ type: 'CINEVERSE_GOOGLE_AUTH_SUCCESS' }, '*')
+            } catch {}
+            window.close()
+          }
+        })
+      }
     }
 
-    // 2. Check if URL has hash (#access_token=) or code (?code=) from OAuth redirect
-    if (
-      typeof window !== 'undefined' &&
-      (window.location.hash.includes('access_token') ||
-        window.location.search.includes('code=')) &&
-      supabase
-    ) {
-      setIsLoading(true)
-      supabase.auth.getSession().then(({ data: { session } }) => {
-        if (session?.user) {
-          setSuccess('Signed in successfully! Redirecting...')
-          setIsLoading(false)
-          navigate('/profile', { replace: true })
-        }
-      })
-    }
-
-    // 3. If already signed in, redirect to profile
+    // 2. If already signed in, redirect to profile
     const existing = getCurrentUser()
-    if (existing) {
+    if (existing && !window.opener) {
       setSuccess('Welcome back! Redirecting...')
       const timer = setTimeout(() => navigate('/profile', { replace: true }), 200)
       return () => clearTimeout(timer)
     }
 
-    // 4. Listen for popup postMessage
-    const handleMessage = (e: MessageEvent) => {
-      if (e.data?.type === 'CINEVERSE_GOOGLE_AUTH_SUCCESS') {
+    // 3. Listen for popup postMessage events in opener window
+    const handleMessage = async (e: MessageEvent) => {
+      if (e.data?.type === 'CINEVERSE_GOOGLE_AUTH_CODE' && typeof e.data.code === 'string') {
+        setIsLoading(true)
+        const res = await exchangeAuthCode(e.data.code)
+        if (res.success) {
+          setSuccess('Signed in successfully! Redirecting...')
+          setIsLoading(false)
+          navigate('/profile', { replace: true })
+        }
+      } else if (e.data?.type === 'CINEVERSE_GOOGLE_AUTH_SUCCESS') {
         setSuccess('Signed in successfully! Redirecting...')
         setIsLoading(false)
         navigate('/profile', { replace: true })
+      } else if (e.data?.type === 'CINEVERSE_GOOGLE_AUTH_ERROR') {
+        setError(e.data.error || 'Google sign-in was not completed.')
+        setIsLoading(false)
       }
     }
     window.addEventListener('message', handleMessage)
 
-    // 5. Listen for auth state changes
+    // 4. Listen for auth state changes
     const unsub = onAuthStateChange((user) => {
-      if (user) {
+      if (user && !window.opener) {
         setSuccess('Signed in successfully! Redirecting...')
         setIsLoading(false)
         navigate('/profile', { replace: true })
@@ -105,6 +179,7 @@ export default function AuthPage() {
     })
 
     return () => {
+      isCancelled = true
       window.removeEventListener('message', handleMessage)
       unsub()
     }
@@ -166,11 +241,43 @@ export default function AuthPage() {
     setError(null)
     setSuccess(null)
     setIsLoading(true)
+
     try {
       const res = await signInWithGoogle()
       if (!res.success) {
         setError(res.error || 'Google sign-in could not be completed.')
         setIsLoading(false)
+        return
+      }
+
+      if (res.popup) {
+        activePopupRef.current = res.popup
+        // Poll popup closure: if closed by user or after redirect, check if session was established
+        const pollTimer = setInterval(() => {
+          if (res.popup?.closed) {
+            clearInterval(pollTimer)
+            setTimeout(() => {
+              const current = getCurrentUser()
+              if (current) {
+                setSuccess('Signed in successfully! Redirecting...')
+                navigate('/profile', { replace: true })
+              } else if (supabase) {
+                supabase.auth.getSession().then(({ data: { session } }) => {
+                  if (session?.user) {
+                    setSuccess('Signed in successfully! Redirecting...')
+                    navigate('/profile', { replace: true })
+                  } else {
+                    setIsLoading(false)
+                  }
+                })
+              } else {
+                setIsLoading(false)
+              }
+            }, 300)
+          }
+        }, 600)
+      } else {
+        setTimeout(() => setIsLoading(false), 5000)
       }
     } catch {
       setError('Unable to authenticate with Google. Please try again.')

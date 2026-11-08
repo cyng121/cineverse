@@ -340,56 +340,140 @@ export async function signInWithCredentials(
 }
 
 /**
+ * Resolves the callback destination URL for Supabase authentication.
+ * Production canonical destination: https://cineverse.hiotaku.in/auth
+ * Development / Preview / Localhost: dynamically resolves to ${origin}/auth
+ */
+export function getAuthCallbackUrl(): string {
+  if (typeof window === 'undefined') {
+    return 'https://cineverse.hiotaku.in/auth'
+  }
+  const hostname = window.location.hostname
+  if (hostname === 'cineverse.hiotaku.in' || hostname.endsWith('.hiotaku.in')) {
+    return 'https://cineverse.hiotaku.in/auth'
+  }
+  return `${window.location.origin}/auth`
+}
+
+/**
  * Sign in using Google OAuth via Supabase Auth
  * Generates an independent, isolated session for each user.
+ * Preserves the PKCE code verifier in storage and maintains popup authentication.
  */
-export async function signInWithGoogle(): Promise<{ success: boolean; user?: AuthUser; error?: string }> {
+export async function signInWithGoogle(): Promise<{
+  success: boolean
+  user?: AuthUser
+  error?: string
+  popup?: Window | null
+}> {
   if (!supabase) {
     return { success: false, error: 'Database service is currently unreachable.' }
   }
 
-  try {
-    const isIframe = typeof window !== 'undefined' && window.self !== window.top
-    const callbackUrl = typeof window !== 'undefined' ? `${window.location.origin}/auth` : undefined
+  const callbackUrl = getAuthCallbackUrl()
 
+  // Open the popup window synchronously within the user click gesture to avoid browser popup blockers
+  let popup: Window | null = null
+  if (typeof window !== 'undefined') {
+    const width = 500
+    const height = 640
+    const left = Math.max(0, (window.screen.width - width) / 2)
+    const top = Math.max(0, (window.screen.height - height) / 2)
+    popup = window.open(
+      'about:blank',
+      'supabase_google_auth',
+      `width=${width},height=${height},top=${top},left=${left},status=no,resizable=yes`,
+    )
+  }
+
+  try {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
         redirectTo: callbackUrl,
         queryParams: {
           prompt: 'select_account',
-          access_type: 'offline',
         },
-        skipBrowserRedirect: isIframe,
+        skipBrowserRedirect: true,
       },
     })
 
     if (error) {
+      if (popup && !popup.closed) {
+        popup.close()
+      }
       return { success: false, error: error.message }
     }
 
-    if (isIframe && data?.url) {
-      const width = 520
-      const height = 650
-      const left = Math.max(0, (window.screen.width - width) / 2)
-      const top = Math.max(0, (window.screen.height - height) / 2)
-      const popup = window.open(
-        data.url,
-        'supabase_google_auth',
-        `width=${width},height=${height},top=${top},left=${left},status=no,resizable=yes`,
-      )
-      if (!popup) {
-        return {
-          success: false,
-          error: 'Popup was blocked by your browser. Please allow popups for this site.',
-        }
+    if (data?.url && typeof window !== 'undefined') {
+      if (popup && !popup.closed) {
+        popup.location.href = data.url
+        return { success: true, popup }
       }
+
+      // Fallback: If popup was blocked by browser or is on mobile, redirect top-level window
+      window.location.href = data.url
       return { success: true }
     }
 
+    if (popup && !popup.closed) {
+      popup.close()
+    }
     return { success: true }
   } catch (err: unknown) {
+    if (popup && !popup.closed) {
+      popup.close()
+    }
     const message = err instanceof Error ? err.message : 'Google authentication could not be completed.'
+    return { success: false, error: message }
+  }
+}
+
+/**
+ * Exchanges a Supabase PKCE authorization code for an active session.
+ */
+export async function exchangeAuthCode(code: string): Promise<{ success: boolean; user?: AuthUser; error?: string }> {
+  if (!supabase) {
+    return { success: false, error: 'Database client not available.' }
+  }
+
+  try {
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code)
+    if (error) {
+      // Check if session was already established (e.g. by automatic detectSessionInUrl)
+      const { data: currentSession } = await supabase.auth.getSession()
+      if (currentSession?.session?.user) {
+        const authUser = mapSupabaseUserToAuthUser(currentSession.session.user)
+        cachedUser = authUser
+        saveLocalSession(authUser)
+        notify(authUser)
+        await syncAndAttachProfile(authUser)
+        return { success: true, user: authUser }
+      }
+      return { success: false, error: error.message }
+    }
+
+    if (data?.session?.user) {
+      const authUser = mapSupabaseUserToAuthUser(data.session.user)
+      cachedUser = authUser
+      saveLocalSession(authUser)
+      notify(authUser)
+      await syncAndAttachProfile(authUser)
+      return { success: true, user: authUser }
+    }
+
+    return { success: false, error: 'No session returned from code exchange.' }
+  } catch (err) {
+    const { data: currentSession } = await supabase.auth.getSession()
+    if (currentSession?.session?.user) {
+      const authUser = mapSupabaseUserToAuthUser(currentSession.session.user)
+      cachedUser = authUser
+      saveLocalSession(authUser)
+      notify(authUser)
+      await syncAndAttachProfile(authUser)
+      return { success: true, user: authUser }
+    }
+    const message = err instanceof Error ? err.message : 'Failed to exchange authorization code.'
     return { success: false, error: message }
   }
 }

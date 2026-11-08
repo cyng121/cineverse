@@ -1,8 +1,10 @@
 import { Snowflake } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
+import DiscordIcon from '@/components/common/DiscordIcon'
 
 const CURRENT_YEAR = new Date().getFullYear()
+const DISCORD_INVITE_URL = 'https://discord.gg/NpPEmdKpaB'
 
 export default function Footer() {
   const { isChristmas, toggleChristmas } = useChristmasTheme()
@@ -18,6 +20,16 @@ export default function Footer() {
           <Link to="/anime" className="hover:text-white transition-colors">Anime</Link>
           <Link to="/trending" className="hover:text-white transition-colors">Trending</Link>
           <Link to="/search" className="hover:text-white transition-colors">Search</Link>
+          <a
+            href={DISCORD_INVITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white text-gray-400 transition-colors inline-flex items-center gap-1.5 font-medium"
+            aria-label="Join our Discord community"
+          >
+            <DiscordIcon className="w-3.5 h-3.5 text-[#5865F2]" />
+            <span>Discord</span>
+          </a>
         </div>
 
         {/* About the Site */}
@@ -42,11 +54,20 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Bottom Bar: Copyright & Holiday Mode Toggle */}
+        {/* Bottom Bar: Copyright, Community & Holiday Mode Toggle */}
         <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/[0.05]">
-          <p className="text-[11px] text-[#606060]">
-            © {CURRENT_YEAR} Cineverse. All rights reserved. Sitemaps verified for Google Search Console.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#606060]">
+            <p>© {CURRENT_YEAR} Cineverse. All rights reserved.</p>
+            <span className="hidden sm:inline text-white/10">•</span>
+            <a
+              href={DISCORD_INVITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#5865F2] hover:text-[#7983f5] transition-colors"
+            >
+              Discord Server
+            </a>
+          </div>
 
           <button
             onClick={toggleChristmas}
