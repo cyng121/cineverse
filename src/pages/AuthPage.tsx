@@ -1,12 +1,13 @@
 import { useState, useEffect, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowLeft, CheckCircle2, UserPlus, LogIn } from 'lucide-react'
+import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowLeft, CheckCircle2, UserPlus, LogIn, Compass, HelpCircle } from 'lucide-react'
 import SpiderWebBackground from '@/components/auth/SpiderWebBackground'
 import { useSEO } from '@/hooks/useSEO'
 import {
   signInWithEmailPassword,
   signUpWithEmailPassword,
   signInWithGoogle,
+  signInAsGuest,
   getCurrentUser,
   onAuthStateChange,
 } from '@/services/auth/authService'
@@ -29,8 +30,24 @@ export default function AuthPage() {
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
 
-  // Handle OAuth callback (both redirect return and popup communication)
+  // Handle OAuth callback, URL error parameters, and popup communication
   useEffect(() => {
+    // 0. Parse error parameters from URL (e.g., redirect_uri_not_allowed or rejected OAuth from Supabase)
+    if (typeof window !== 'undefined') {
+      const searchParams = new URLSearchParams(window.location.search)
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+      const errorParam =
+        searchParams.get('error_description') ||
+        searchParams.get('error') ||
+        hashParams.get('error_description') ||
+        hashParams.get('error')
+
+      if (errorParam) {
+        const decoded = decodeURIComponent(errorParam.replace(/\+/g, ' '))
+        setError(decoded)
+      }
+    }
+
     // 1. If this window was opened as a popup callback
     if (typeof window !== 'undefined' && window.opener && supabase) {
       supabase.auth.getSession().then(({ data: { session } }) => {
@@ -131,6 +148,18 @@ export default function AuthPage() {
     } finally {
       setIsLoading(false)
     }
+  }
+
+  const [showConfigHelp, setShowConfigHelp] = useState(false)
+
+  const handleGuestAccess = () => {
+    setIsLoading(true)
+    setError(null)
+    const guest = signInAsGuest()
+    setSuccess(`Welcome, ${guest.name}! Entering Cineverse...`)
+    setTimeout(() => {
+      navigate('/profile')
+    }, 400)
   }
 
   const handleContinueWithGoogle = async () => {
@@ -253,9 +282,18 @@ export default function AuthPage() {
 
             {/* Error Banner */}
             {error && (
-              <div className="mb-5 p-3 sm:p-3.5 rounded-lg bg-[#2a1215] border border-red-500/40 text-red-200 text-xs sm:text-sm flex items-center gap-2.5 animate-shake">
-                <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
-                <span>{error}</span>
+              <div className="mb-5 p-3 sm:p-3.5 rounded-lg bg-[#2a1215] border border-red-500/40 text-red-200 text-xs sm:text-sm space-y-1.5 animate-shake">
+                <div className="flex items-center gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
+                  <span className="font-medium">{error}</span>
+                </div>
+                {(error.toLowerCase().includes('redirect') ||
+                  error.toLowerCase().includes('uri') ||
+                  error.toLowerCase().includes('url')) && (
+                  <p className="text-[11px] text-red-300/80 pl-6.5">
+                    Tip: In your Supabase Dashboard under <strong>Authentication &gt; URL Configuration</strong>, ensure your current app domain is added to <strong>Redirect URLs</strong>.
+                  </p>
+                )}
               </div>
             )}
 
@@ -416,6 +454,64 @@ export default function AuthPage() {
                     Sign in here
                   </button>
                 </span>
+              )}
+            </div>
+
+            {/* Quick Guest Explorer Option */}
+            <div className="mt-5 pt-4 border-t border-white/10 text-center">
+              <button
+                type="button"
+                onClick={handleGuestAccess}
+                disabled={isLoading}
+                className="w-full h-11 min-h-[44px] rounded-lg bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/15 text-neutral-200 hover:text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
+              >
+                <Compass className="w-4 h-4 text-red-500" />
+                <span>Explore as Guest (Instant Access)</span>
+              </button>
+              <p className="text-[11px] text-neutral-400 mt-2">
+                Browse movies, TV shows, anime, watch trailers, and rate titles without signing in.
+              </p>
+            </div>
+
+            {/* Supabase URL Configuration Help for Mobile/Custom Domains */}
+            <div className="mt-4 text-center">
+              <button
+                type="button"
+                onClick={() => setShowConfigHelp(!showConfigHelp)}
+                className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400 hover:text-neutral-200 transition-colors cursor-pointer py-1"
+              >
+                <HelpCircle className="w-3.5 h-3.5 text-neutral-500" />
+                <span>Redirecting to localhost:3000 on mobile? Quick fix</span>
+              </button>
+
+              {showConfigHelp && (
+                <div className="mt-2.5 p-3.5 rounded-lg bg-neutral-900/95 border border-white/15 text-left text-xs text-neutral-300 space-y-2 animate-fade-in shadow-2xl">
+                  <p className="font-semibold text-white text-[12px] flex items-center gap-1.5">
+                    <span>Why did localhost:3000 refuse to connect?</span>
+                  </p>
+                  <p className="text-[11px] text-neutral-400 leading-relaxed">
+                    By default, new Supabase projects set their redirect callback to <code className="text-red-400 bg-black/60 px-1 py-0.5 rounded">http://localhost:3000</code>. On a mobile phone or live deployment, <code className="text-red-400 bg-black/60 px-1 py-0.5 rounded">localhost</code> does not exist, causing <strong className="text-white">ERR_CONNECTION_REFUSED</strong>.
+                  </p>
+                  <div className="pt-1 border-t border-white/10 text-[11px] space-y-1.5">
+                    <p className="font-medium text-white">How to fix in your Supabase Dashboard:</p>
+                    <ol className="list-decimal list-inside space-y-1 text-neutral-300 pl-1">
+                      <li>Open <span className="text-white font-medium">Supabase Dashboard &gt; Authentication &gt; URL Configuration</span>.</li>
+                      <li>
+                        Set <span className="text-white font-medium">Site URL</span> to your live app URL:
+                        <div className="mt-1 p-1.5 bg-black/60 rounded text-[10px] font-mono text-emerald-400 break-all select-all">
+                          {typeof window !== 'undefined' ? window.location.origin : 'https://...'}
+                        </div>
+                      </li>
+                      <li>
+                        Under <span className="text-white font-medium">Redirect URLs</span>, add wildcard:
+                        <div className="mt-1 p-1.5 bg-black/60 rounded text-[10px] font-mono text-emerald-400 break-all select-all">
+                          {typeof window !== 'undefined' ? `${window.location.origin}/**` : 'https://.../**'}
+                        </div>
+                      </li>
+                      <li>Click <span className="text-white font-medium">Save</span>. Google OAuth & Email verification will now redirect back to your live app!</li>
+                    </ol>
+                  </div>
+                </div>
               )}
             </div>
           </div>

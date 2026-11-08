@@ -275,6 +275,7 @@ export async function signUpWithEmailPassword(
 
   try {
     const username = cleanEmail.split('@')[0]
+    const callbackUrl = typeof window !== 'undefined' ? `${window.location.origin}/auth` : undefined
     const { data, error } = await supabase.auth.signUp({
       email: cleanEmail,
       password,
@@ -283,6 +284,7 @@ export async function signUpWithEmailPassword(
           username,
           name: username,
         },
+        emailRedirectTo: callbackUrl,
       },
     })
 
@@ -311,6 +313,23 @@ export async function signUpWithEmailPassword(
 }
 
 /**
+ * Sign in as a temporary guest user with instant access
+ * Saves to local session and allows full browsing, watchlist, and ratings immediately.
+ */
+export function signInAsGuest(): AuthUser {
+  const guestUser: AuthUser = {
+    id: `guest_${Math.random().toString(36).slice(2, 10)}`,
+    username: 'cinephile_guest',
+    name: 'Cineverse Explorer',
+    avatarUrl: '/images/cineverse-icon.png',
+  }
+  cachedUser = guestUser
+  saveLocalSession(guestUser)
+  notify(guestUser)
+  return guestUser
+}
+
+/**
  * Compatible wrapper for credential login
  */
 export async function signInWithCredentials(
@@ -331,7 +350,7 @@ export async function signInWithGoogle(): Promise<{ success: boolean; user?: Aut
 
   try {
     const isIframe = typeof window !== 'undefined' && window.self !== window.top
-    const callbackUrl = typeof window !== 'undefined' ? `${window.location.origin}/profile` : undefined
+    const callbackUrl = typeof window !== 'undefined' ? `${window.location.origin}/auth` : undefined
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
