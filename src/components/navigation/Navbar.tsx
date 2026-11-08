@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import { Search, ChevronDown, Menu, X, Snowflake } from 'lucide-react'
 import SantaHat from '@/components/common/SantaHat'
+import NotificationBell from '@/components/navigation/NotificationBell'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
 import { getCurrentUser, onAuthStateChange, signOut, type AuthUser } from '@/services/auth/authService'
 import { isVideoMedia } from '@/utils/mediaStorage'
@@ -97,6 +98,8 @@ export default function Navbar() {
           >
             <Search className="w-5 h-5" />
           </Link>
+
+          <NotificationBell />
 
           {/* Crimson + Navy Circular Profile Avatar with dropdown arrow */}
           <div className="relative">
