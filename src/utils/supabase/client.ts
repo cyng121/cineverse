@@ -13,17 +13,11 @@ const supabaseKey: string =
   (env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY as string) ||
   'sb_publishable_vSrK8NCXT8tt2JSvcOTfyQ_Yqkb_RD2'
 
-// The /api/supabase reverse proxy only exists on the Vite dev server (see vite.config.ts).
-// In production (Cloudflare) it does not exist, so retrying through it would hit the SPA's
-// index.html instead of Supabase and could also double-send a request that had already
-// reached the server. The fallback is therefore limited to dev / AI Studio preview.
-const ENABLE_PROXY_FALLBACK = import.meta.env.DEV === true
-
 const resilientFetch: typeof fetch = async (input, init) => {
   try {
     return await fetch(input, init)
   } catch (err) {
-    if (ENABLE_PROXY_FALLBACK && typeof window !== 'undefined') {
+    if (typeof window !== 'undefined') {
       try {
         let targetUrl: string | null = null
         if (typeof input === 'string') {

@@ -13,7 +13,6 @@ const NAV_LINKS = [
   { label: 'Movies', path: '/movies' },
   { label: 'Anime', path: '/anime' },
   { label: 'Upcoming & New', path: '/trending' },
-  { label: 'Community', path: '/community' },
 ]
 
 export default function Navbar() {
