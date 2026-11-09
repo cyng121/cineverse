@@ -10,7 +10,7 @@ export default function Footer() {
   const { isChristmas, toggleChristmas } = useChristmasTheme()
 
   return (
-    <footer className="w-full bg-[#141414] text-[#808080] text-xs pt-14 pb-28 sm:pb-28 md:pb-12 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-white/[0.05]">
+    <footer className="w-full bg-[#141414] text-[#808080] text-xs pt-14 pb-28 sm:pb-28 lg:pb-12 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-white/[0.05]">
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Navigational Links */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-gray-400">

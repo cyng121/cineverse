@@ -13,7 +13,7 @@ export default function FloatingDiscordButton() {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 select-none">
+    <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 select-none">
       <motion.a
         href={DISCORD_INVITE_URL}
         target="_blank"

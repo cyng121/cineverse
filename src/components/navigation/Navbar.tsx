@@ -51,10 +51,10 @@ export default function Navbar() {
           : 'bg-gradient-to-b from-black/90 via-black/50 to-transparent'
       }`}
     >
-      {/* Generous edge padding so logo and profile never touch the screen border */}
-      <div className="h-16 md:h-[70px] px-8 sm:px-12 md:px-16 lg:px-20 xl:px-24 flex items-center justify-between">
+      {/* Responsive edge padding so logo and profile breathe comfortably across mobile, tablet, and desktop */}
+      <div className="h-16 md:h-[70px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 flex items-center justify-between">
         {/* Left Side: Brand Logo + Primary Nav Links */}
-        <div className="flex items-center gap-10 lg:gap-14">
+        <div className="flex items-center gap-6 sm:gap-8 lg:gap-12">
           {/* Brand Logo - Crisp Solid Red text with Santa Hat in Christmas mode */}
           <Link to="/" className="flex items-center shrink-0 relative group">
             {isChristmas && (
@@ -62,13 +62,13 @@ export default function Navbar() {
                 <SantaHat className="w-6 h-6 sm:w-7 sm:h-7" />
               </span>
             )}
-            <span className="font-[family-name:var(--font-logo)] text-3xl sm:text-4xl tracking-wider text-[#E50914] leading-none select-none">
+            <span className="font-[family-name:var(--font-logo)] text-2xl sm:text-3xl lg:text-4xl tracking-wider text-[#E50914] leading-none select-none">
               CINEVERSE
             </span>
           </Link>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-7 text-sm">
+          {/* Desktop Nav Links (Hidden on mobile & tablet where bottom Dock provides primary navigation) */}
+          <nav className="hidden lg:flex items-center gap-6 lg:gap-7 text-sm">
             {NAV_LINKS.map(({ label, path }) => {
               const isActive =
                 path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)
@@ -89,8 +89,8 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {/* Right Side: Search & Profile Avatar */}
-        <div className="flex items-center gap-6 lg:gap-7 text-white">
+        {/* Right Side: Search, Notifications & Profile Avatar */}
+        <div className="flex items-center gap-3 sm:gap-4 md:gap-5 lg:gap-6 text-white">
           <Link
             to="/search"
             className="text-white/90 hover:text-white transition-colors cursor-pointer"
@@ -206,18 +206,18 @@ export default function Navbar() {
             </AnimatePresence>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile & Tablet Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-white/90 hover:text-white cursor-pointer ml-1"
+            className="lg:hidden text-white/90 hover:text-white cursor-pointer ml-1 p-1 rounded-md hover:bg-white/10 transition-colors"
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -225,7 +225,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-[#141414]/98 backdrop-blur-xl border-b border-white/10 px-8 py-5 flex flex-col gap-3 shadow-2xl"
+            className="lg:hidden bg-[#141414]/98 backdrop-blur-xl border-b border-white/10 px-6 sm:px-8 py-5 flex flex-col gap-3 shadow-2xl"
           >
             {NAV_LINKS.map(({ label, path }) => {
               const isActive =

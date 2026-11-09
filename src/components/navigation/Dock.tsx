@@ -25,9 +25,9 @@ const DOCK_ITEMS = [
 ]
 
 /**
- * Mobile/tablet bottom dock navigation.
+ * Mobile and tablet bottom dock navigation.
  * Rectangular glassmorphism bar pinned to the viewport bottom.
- * Hidden on desktop (md+) where the top Navbar handles navigation.
+ * Active on mobile & tablet viewports (< lg), hidden on desktop (lg+).
  */
 export default function Dock() {
   const location = useLocation()
@@ -36,15 +36,15 @@ export default function Dock() {
   return (
     <nav
       className={`
-        md:hidden fixed bottom-0 left-0 right-0 z-50
-        bg-[#0a0a0a]/85 backdrop-blur-2xl
+        lg:hidden fixed bottom-0 left-0 right-0 z-50
+        bg-[#0a0a0a]/90 backdrop-blur-2xl
         border-t ${isChristmas ? 'border-white/15 shadow-[0_-4px_24px_rgba(229,9,20,0.15)]' : 'border-white/[0.08]'}
         safe-area-bottom
       `}
       role="navigation"
-      aria-label="Mobile navigation dock"
+      aria-label="Mobile and tablet navigation dock"
     >
-      <div className="flex items-center justify-around h-16 px-1">
+      <div className="max-w-2xl mx-auto flex items-center justify-around h-16 px-1 sm:px-6">
         {DOCK_ITEMS.map(({ label, path, icon: Icon }) => {
           const isActive =
             path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)

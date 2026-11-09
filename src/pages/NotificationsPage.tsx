@@ -49,7 +49,7 @@ export default function NotificationsPage() {
   const shown = (items ?? []).filter((n) => filter === 'all' || n.kind === filter)
 
   return (
-    <div className="pt-24 md:pt-28 pb-24 px-4 sm:px-8 md:px-16 max-w-3xl mx-auto min-h-[70vh]">
+    <div className="pt-20 sm:pt-24 md:pt-28 pb-28 lg:pb-24 px-4 sm:px-6 md:px-8 max-w-3xl mx-auto min-h-[70vh]">
       <h1 className="text-2xl font-bold text-white">Notifications</h1>
       <div className="flex flex-wrap gap-2 mt-4">
         {FILTERS.map((f) => (
