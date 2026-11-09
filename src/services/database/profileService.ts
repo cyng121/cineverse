@@ -157,6 +157,18 @@ export async function saveRemoteProfile(
 ): Promise<void> {
   if (!supabase || !userId) return
 
+  // Never store inline images (data: URLs) in the cloud. They get copied into
+  // the login token and make every request too large for Supabase to accept.
+  const isInline = (v?: string) => typeof v === 'string' && (v.startsWith('data:') || v.startsWith('blob:') || v.length > 2000)
+  if (isInline(updates.avatarUrl) || isInline(updates.bannerUrl)) {
+    console.warn('Profile image was not saved to the cloud: upload to storage failed. Please try again.')
+    updates = {
+      ...updates,
+      avatarUrl: isInline(updates.avatarUrl) ? undefined : updates.avatarUrl,
+      bannerUrl: isInline(updates.bannerUrl) ? undefined : updates.bannerUrl,
+    }
+  }
+
   // 1. Update Supabase Auth user_metadata directly (guaranteed cloud persistence across devices)
   try {
     await supabase.auth.updateUser({
