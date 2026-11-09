@@ -30,6 +30,7 @@ function Stars({ value, size = 16 }: { value: number; size?: number }) {
 
 function FeedbackCard({ item, onOpenImage }: { item: FeedbackItem; onOpenImage: (url: string) => void }) {
   const initial = (item.user_name || 'C').trim().charAt(0).toUpperCase()
+  const [avatarFailed, setAvatarFailed] = useState(false)
   return (
     <article className="break-inside-avoid mb-4 rounded-lg bg-[#191919] border border-white/10 overflow-hidden">
       {item.image_url && (
@@ -46,8 +47,15 @@ function FeedbackCard({ item, onOpenImage }: { item: FeedbackItem; onOpenImage: 
         <Stars value={item.rating} />
         <p className="mt-2 text-sm text-neutral-200 whitespace-pre-wrap break-words">{item.message}</p>
         <div className="mt-3 flex items-center gap-2">
-          {item.avatar_url ? (
-            <img src={item.avatar_url} alt="" loading="lazy" className="w-6 h-6 rounded-full object-cover" />
+          {item.avatar_url && !avatarFailed ? (
+            <img
+              src={item.avatar_url}
+              alt=""
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={() => setAvatarFailed(true)}
+              className="w-6 h-6 rounded-full object-cover"
+            />
           ) : (
             <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#E50914] to-[#1E3A8A] text-[11px] font-bold text-white flex items-center justify-center">
               {initial}
