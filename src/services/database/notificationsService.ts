@@ -1,7 +1,5 @@
-// ──────────────────────────────────────────────────────────────
 // Site notifications (written by the Cineverse Bot, read by everyone)
 // Read/unread state is kept per device in localStorage.
-// ──────────────────────────────────────────────────────────────
 
 import { supabase } from '@/utils/supabase/client'
 
@@ -49,4 +47,31 @@ export function countUnread(items: SiteNotification[]): number {
   return items.filter((n) => Date.parse(n.created_at) > seen).length
 }
 
-e
+export function markAllSeen(): void {
+  try {
+    localStorage.setItem(LAST_SEEN_KEY, String(Date.now()))
+  } catch {
+    // storage unavailable: unread badge simply stays
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT))
+}
+
+export function onSeenChange(cb: () => void): () => void {
+  window.addEventListener(CHANGE_EVENT, cb)
+  return () => window.removeEventListener(CHANGE_EVENT, cb)
+}
+
+export function timeAgo(iso: string): string {
+  const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000))
+  if (mins < 1) return 'just now'
+  if (mins < 60) return `${mins}m ago`
+  if (mins < 1440) return `${Math.round(mins / 60)}h ago`
+  return `${Math.round(mins / 1440)}d ago`
+}
+
+export const KIND_LABEL: Record<NotificationKind, string> = {
+  release: 'New release',
+  update: 'Site update',
+  announcement: 'Announcement',
+  alert: 'Alert',
+}
