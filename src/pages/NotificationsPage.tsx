@@ -24,19 +24,27 @@ export default function NotificationsPage() {
   })
 
   const [items, setItems] = useState<SiteNotification[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [filter, setFilter] = useState<'all' | NotificationKind>('all')
 
   useEffect(() => {
     let cancelled = false
+    setFailed(false)
+    setItems(null)
     void fetchNotifications(100).then((data) => {
       if (cancelled) return
+      if (data === null) {
+        setFailed(true)
+        return
+      }
       setItems(data)
       markAllSeen()
     })
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [attempt])
 
   const shown = (items ?? []).filter((n) => filter === 'all' || n.kind === filter)
 
@@ -60,7 +68,17 @@ export default function NotificationsPage() {
       </div>
 
       <div className="mt-6 rounded-lg bg-[#191919] border border-white/10 overflow-hidden">
-        {items === null ? (
+        {failed ? (
+          <div className="px-4 py-12 text-center text-sm text-neutral-400">
+            Couldn't load notifications.
+            <button
+              onClick={() => setAttempt((a) => a + 1)}
+              className="block mx-auto mt-3 font-semibold text-white hover:underline cursor-pointer"
+            >
+              Retry
+            </button>
+          </div>
+        ) : items === null ? (
           <p className="px-4 py-12 text-center text-sm text-neutral-400">Loading…</p>
         ) : shown.length === 0 ? (
           <p className="px-4 py-12 text-center text-sm text-neutral-400">

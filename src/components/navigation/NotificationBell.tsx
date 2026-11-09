@@ -17,11 +17,17 @@ const REFRESH_MS = 5 * 60 * 1000
 export default function NotificationBell() {
   const [items, setItems] = useState<SiteNotification[]>([])
   const [unread, setUnread] = useState(0)
+  const [failed, setFailed] = useState(false)
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
   const load = useCallback(async () => {
     const data = await fetchNotifications(8)
+    if (data === null) {
+      setFailed(true)
+      return
+    }
+    setFailed(false)
     setItems(data)
     setUnread(countUnread(data))
   }, [])
@@ -80,54 +86,15 @@ export default function NotificationBell() {
             <div className="px-4 py-2.5 border-b border-white/10 text-sm font-semibold text-white">
               Notifications
             </div>
-            {items.length === 0 ? (
-              <p className="px-4 py-8 text-center text-xs text-neutral-400">Nothing new yet.</p>
-            ) : (
-              <ul className="max-h-96 overflow-y-auto divide-y divide-white/5">
-                {items.map((n) => (
-                  <li key={n.id}>
-                    <NotificationRow n={n} onNavigate={() => setOpen(false)} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Link
-              to="/notifications"
-              onClick={() => setOpen(false)}
-              className="block px-4 py-2.5 text-center text-xs font-semibold text-white/80 hover:text-white hover:bg-white/5 border-t border-white/10"
-            >
-              View all
-            </Link>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-export function NotificationRow({ n, onNavigate }: { n: SiteNotification; onNavigate?: () => void }) {
-  const img = n.image_url ? tmdbImage(n.image_url, 'w92') : ''
-  const inner = (
-    <div className="flex gap-3 px-4 py-3 hover:bg-white/5 transition-colors">
-      {img && <img src={img} alt="" loading="lazy" className="w-9 h-[54px] rounded object-cover shrink-0 bg-white/5" />}
-      <div className="min-w-0">
-        <p className="text-xs font-semibold text-white leading-snug">{n.title}</p>
-        {n.body && <p className="text-[11px] text-neutral-400 mt-0.5 line-clamp-2">{n.body}</p>}
-        <p className="text-[10px] text-neutral-500 mt-1">{timeAgo(n.created_at)}</p>
-      </div>
-    </div>
-  )
-  if (!n.link) return inner
-  if (/^https?:\/\//i.test(n.link)) {
-    return (
-      <a href={n.link} target="_blank" rel="noopener noreferrer" onClick={onNavigate}>
-        {inner}
-      </a>
-    )
-  }
-  return (
-    <Link to={n.link} onClick={onNavigate}>
-      {inner}
-    </Link>
-  )
-}
+            {failed && items.length === 0 ? (
+              <div className="px-4 py-8 text-center text-xs text-neutral-400">
+                Couldn't load notifications.
+                <button
+                  onClick={() => void load()}
+                  className="block mx-auto mt-2 font-semibold text-white/90 hover:text-white cursor-pointer"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : items.length === 0 ? (
+              <p className="px-4 py-8 text-center text-xs

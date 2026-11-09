@@ -13,39 +13,47 @@ const supabaseKey: string =
   (env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY as string) ||
   'sb_publishable_vSrK8NCXT8tt2JSvcOTfyQ_Yqkb_RD2'
 
+const DIRECT_HOST = 'https://hreiomdmiqqazuxlvyep.supabase.co'
+const PROXY_FLAG = 'cineverse_use_supabase_proxy'
+
+// Some networks block *.supabase.co. After one direct failure we route through
+// our own domain (/api/supabase, a Cloudflare Pages Function) for the session.
+let useProxy = false
+try {
+  useProxy = sessionStorage.getItem(PROXY_FLAG) === '1'
+} catch {
+  /* storage unavailable */
+}
+
+const toProxy = (url: string) => url.replace(DIRECT_HOST, '/api/supabase')
+
 const resilientFetch: typeof fetch = async (input, init) => {
+  const url =
+    typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url
+  const isSupabase = url.startsWith(DIRECT_HOST)
+  const backup = input instanceof Request ? input.clone() : null
+
+  if (isSupabase && useProxy && typeof window !== 'undefined') {
+    return input instanceof Request
+      ? fetch(new Request(toProxy(url), input))
+      : fetch(toProxy(url), init)
+  }
+
   try {
     return await fetch(input, init)
   } catch (err) {
-    if (typeof window !== 'undefined') {
-      try {
-        let targetUrl: string | null = null
-        if (typeof input === 'string') {
-          targetUrl = input
-        } else if (input instanceof URL) {
-          targetUrl = input.toString()
-        } else if (input instanceof Request) {
-          targetUrl = input.url
-        }
-
-        if (targetUrl && targetUrl.includes('hreiomdmiqqazuxlvyep.supabase.co')) {
-          const proxiedUrl = targetUrl.replace('https://hreiomdmiqqazuxlvyep.supabase.co', '/api/supabase')
-          let res: Response
-          if (input instanceof Request) {
-            res = await fetch(new Request(proxiedUrl, input))
-          } else {
-            res = await fetch(proxiedUrl, init)
-          }
-          if (res.status === 413) {
-            throw new Error('Attachment is too large. Please use a smaller image.')
-          }
-          return res
-        }
-      } catch {
-        // Fall through to throw err
-      }
+    if (!isSupabase || typeof window === 'undefined') throw err
+    useProxy = true
+    try {
+      sessionStorage.setItem(PROXY_FLAG, '1')
+    } catch {
+      /* ignore */
     }
-    throw err
+    const res = backup
+      ? await fetch(new Request(toProxy(url), backup))
+      : await fetch(toProxy(url), init)
+    if (res.status === 413) throw new Error('Attachment is too large. Please use a smaller image.')
+    return res
   }
 }
 
