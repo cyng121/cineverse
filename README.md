@@ -31,7 +31,7 @@ cd cineverse
 npm install
 ```
 
-### Environment Variables
+### Environment Variabless
 
 Copy the example environment file and fill in your credentials:
 
