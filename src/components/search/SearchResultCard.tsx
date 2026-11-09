@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { memo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 
 import { tmdbImage, handleImageError } from '@/services/api/client'
@@ -11,7 +11,7 @@ interface SearchResultCardProps {
   onLeave?: () => void
 }
 
-export default function SearchResultCard({
+function SearchResultCard({
   item,
   onHover,
   onLeave,
@@ -77,7 +77,7 @@ export default function SearchResultCard({
       <div className="aspect-[2/3] w-full overflow-hidden rounded-lg bg-[#1f1f1f] relative shadow-lg shadow-black/50 border border-white/5 transition-all duration-300 group-hover:border-white/20">
         {item.poster_path ? (
           <img
-            src={tmdbImage(item.poster_path, 'w500')}
+            src={tmdbImage(item.poster_path, 'w342')}
             alt={item.title}
             loading="lazy"
             decoding="async"
@@ -116,3 +116,5 @@ export default function SearchResultCard({
     </Link>
   )
 }
+
+export default memo(SearchResultCard)

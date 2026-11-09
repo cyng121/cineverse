@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { memo, useState, useRef, useEffect, useCallback } from 'react'
 import { Film, RefreshCw, Sparkles } from 'lucide-react'
 import SearchResultCard from '@/components/search/SearchResultCard'
 import ExpandedPreviewCard, { type MediaItem } from '@/components/carousel/ExpandedPreviewCard'
@@ -14,7 +14,7 @@ interface SearchResultsGridProps {
   onResetQuery?: () => void
 }
 
-export default function SearchResultsGrid({
+function SearchResultsGrid({
   items,
   isLoading,
   isLoadingMore = false,
@@ -222,3 +222,5 @@ export default function SearchResultsGrid({
     </div>
   )
 }
+
+export default memo(SearchResultsGrid)

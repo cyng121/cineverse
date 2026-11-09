@@ -25,6 +25,16 @@ export default function SearchPage() {
   const [selectedGenre, setSelectedGenre] = useState<number | null>(null)
   const [sortOption, setSortOption] = useState<SearchSortOption>('relevance')
 
+  const searchJsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'SearchResultsPage',
+      name: 'Search Cineverse Catalog',
+      url: typeof window !== 'undefined' ? window.location.origin + '/search' : 'https://cineverse.hiotaku.in/search',
+    }),
+    [],
+  )
+
   useSEO({
     title: debouncedQuery.trim()
       ? `Search results for "${debouncedQuery.trim()}" | Cineverse`
@@ -33,12 +43,7 @@ export default function SearchPage() {
       ? `Find and stream movies, TV shows, and anime matching "${debouncedQuery.trim()}" in HD on Cineverse.`
       : 'Search thousands of movies, television shows, and anime titles on Cineverse with genre and release filters.',
     keywords: 'search movies, find tv shows, anime search, movie streaming engine, cineverse search',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'SearchResultsPage',
-      name: 'Search Cineverse Catalog',
-      url: typeof window !== 'undefined' ? window.location.href : 'https://cineverse.hiotaku.in/search',
-    },
+    jsonLd: searchJsonLd,
   })
 
   const [rawResults, setRawResults] = useState<SearchMediaItem[]>([])
@@ -333,12 +338,12 @@ export default function SearchPage() {
     return items
   }, [rawResults, effectiveMediaType, effectiveGenre, sortOption])
 
-  const handleClear = () => {
+  const handleClear = useCallback(() => {
     setQuery('')
     setDebouncedQuery('')
     setSearchParams({}, { replace: true })
     setSelectedGenre(null)
-  }
+  }, [setSearchParams])
 
   const handleLoadMore = useCallback(() => {
     if (page < totalPages && !isLoadingMore && !isLoading) {
@@ -435,15 +440,17 @@ export default function SearchPage() {
           />
 
           {/* Results Grid */}
-          <SearchResultsGrid
-            items={filteredAndSortedResults}
-            isLoading={isLoading}
-            isLoadingMore={isLoadingMore}
-            hasMore={page < totalPages}
-            onLoadMore={handleLoadMore}
-            query={debouncedQuery}
-            onResetQuery={handleClear}
-          />
+          <div className={isLoading && filteredAndSortedResults.length > 0 ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
+            <SearchResultsGrid
+              items={filteredAndSortedResults}
+              isLoading={isLoading && filteredAndSortedResults.length === 0}
+              isLoadingMore={isLoadingMore}
+              hasMore={page < totalPages}
+              onLoadMore={handleLoadMore}
+              query={debouncedQuery}
+              onResetQuery={handleClear}
+            />
+          </div>
         </section>
       ) : (
         /* ─── Initial Discover State (When query is empty) ──────── */

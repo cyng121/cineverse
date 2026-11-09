@@ -209,9 +209,8 @@ export async function tmdbFetch<T>(
     return inFlight as Promise<T>
   }
 
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json;charset=utf-8',
-  }
+  // No Content-Type on GET: it would force a CORS preflight (extra round trip) on every request.
+  const headers: Record<string, string> = {}
   if (token) {
     headers['Authorization'] = `Bearer ${token}`
   }
