@@ -17,6 +17,7 @@ const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const AuthPage = lazy(() => import('@/pages/AuthPage'))
 const NotificationsPage = lazy(() => import('@/pages/NotificationsPage'))
+const FeedbackPage = lazy(() => import('@/pages/FeedbackPage'))
 
 function SuspenseWrapper({ children }: { children: React.ReactNode }) {
   return <Suspense fallback={<PageLoader />}>{children}</Suspense>
@@ -54,6 +55,7 @@ export const router = createBrowserRouter([
       { path: 'watch/:type/:id', element: <SuspenseWrapper><WatchPage /></SuspenseWrapper> },
       { path: 'profile', element: <SuspenseWrapper><ProfilePage /></SuspenseWrapper> },
       { path: 'notifications', element: <SuspenseWrapper><NotificationsPage /></SuspenseWrapper> },
+      { path: 'feedback', element: <SuspenseWrapper><FeedbackPage /></SuspenseWrapper> },
       { path: '*', element: <SuspenseWrapper><NotFoundPage /></SuspenseWrapper> },
     ],
   },
