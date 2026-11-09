@@ -70,7 +70,7 @@ export default function NotificationsPage() {
       <div className="mt-6 rounded-lg bg-[#191919] border border-white/10 overflow-hidden">
         {failed ? (
           <div className="px-4 py-12 text-center text-sm text-neutral-400">
-            Couldn't load notifications.
+            Could not load notifications.
             <button
               onClick={() => setAttempt((a) => a + 1)}
               className="block mx-auto mt-3 font-semibold text-white hover:underline cursor-pointer"

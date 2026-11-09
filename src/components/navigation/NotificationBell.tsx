@@ -13,6 +13,7 @@ import {
 import { tmdbImage } from '@/services/api/client'
 
 const REFRESH_MS = 5 * 60 * 1000
+const EMPTY_CLASS = 'px-4 py-8 text-center text-xs text-neutral-400'
 
 export default function NotificationBell() {
   const [items, setItems] = useState<SiteNotification[]>([])
@@ -88,7 +89,7 @@ export default function NotificationBell() {
             </div>
             {failed && items.length === 0 ? (
               <div className="px-4 py-8 text-center text-xs text-neutral-400">
-                Couldn't load notifications.
+                Could not load notifications.
                 <button
                   onClick={() => void load()}
                   className="block mx-auto mt-2 font-semibold text-white/90 hover:text-white cursor-pointer"
@@ -97,4 +98,53 @@ export default function NotificationBell() {
                 </button>
               </div>
             ) : items.length === 0 ? (
-              <p className="px-4 py-8 text-center text-xs
+              <p className={EMPTY_CLASS}>Nothing new yet.</p>
+            ) : (
+              <ul className="max-h-96 overflow-y-auto divide-y divide-white/5">
+                {items.map((n) => (
+                  <li key={n.id}>
+                    <NotificationRow n={n} onNavigate={() => setOpen(false)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Link
+              to="/notifications"
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2.5 text-center text-xs font-semibold text-white/80 hover:text-white hover:bg-white/5 border-t border-white/10"
+            >
+              View all
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+export function NotificationRow({ n, onNavigate }: { n: SiteNotification; onNavigate?: () => void }) {
+  const img = n.image_url ? tmdbImage(n.image_url, 'w92') : ''
+  const inner = (
+    <div className="flex gap-3 px-4 py-3 hover:bg-white/5 transition-colors">
+      {img && <img src={img} alt="" loading="lazy" className="w-9 h-[54px] rounded object-cover shrink-0 bg-white/5" />}
+      <div className="min-w-0">
+        <p className="text-xs font-semibold text-white leading-snug">{n.title}</p>
+        {n.body && <p className="text-[11px] text-neutral-400 mt-0.5 line-clamp-2">{n.body}</p>}
+        <p className="text-[10px] text-neutral-500 mt-1">{timeAgo(n.created_at)}</p>
+      </div>
+    </div>
+  )
+  if (!n.link) return inner
+  if (/^https?:\/\//i.test(n.link)) {
+    return (
+      <a href={n.link} target="_blank" rel="noopener noreferrer" onClick={onNavigate}>
+        {inner}
+      </a>
+    )
+  }
+  return (
+    <Link to={n.link} onClick={onNavigate}>
+      {inner}
+    </Link>
+  )
+}
