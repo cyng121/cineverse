@@ -4,6 +4,7 @@ import { Star, ImagePlus, X } from 'lucide-react'
 import { useSEO } from '@/hooks/useSEO'
 import { getCurrentUser, onAuthStateChange, type AuthUser } from '@/services/auth/authService'
 import { supabase } from '@/utils/supabase/client'
+import { isVideoMedia } from '@/utils/mediaStorage'
 import { timeAgo } from '@/services/database/notificationsService'
 import {
   MAX_MESSAGE,
@@ -48,14 +49,26 @@ function FeedbackCard({ item, onOpenImage }: { item: FeedbackItem; onOpenImage: 
         <p className="mt-2 text-sm text-neutral-200 whitespace-pre-wrap break-words">{item.message}</p>
         <div className="mt-3 flex items-center gap-2">
           {item.avatar_url && !avatarFailed ? (
-            <img
-              src={item.avatar_url}
-              alt=""
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              onError={() => setAvatarFailed(true)}
-              className="w-6 h-6 rounded-full object-cover"
-            />
+            isVideoMedia(item.avatar_url) ? (
+              <video
+                src={item.avatar_url}
+                autoPlay
+                loop
+                muted
+                playsInline
+                onError={() => setAvatarFailed(true)}
+                className="w-6 h-6 rounded-full object-cover pointer-events-none"
+              />
+            ) : (
+              <img
+                src={item.avatar_url}
+                alt=""
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                onError={() => setAvatarFailed(true)}
+                className="w-6 h-6 rounded-full object-cover"
+              />
+            )
           ) : (
             <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#E50914] to-[#1E3A8A] text-[11px] font-bold text-white flex items-center justify-center">
               {initial}

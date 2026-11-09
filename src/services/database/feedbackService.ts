@@ -6,6 +6,7 @@ import { supabase } from '@/utils/supabase/client'
 
 export interface FeedbackItem {
   id: number
+  user_id: string
   user_name: string
   avatar_url: string | null
   rating: number
@@ -15,7 +16,7 @@ export interface FeedbackItem {
   created_at: string
 }
 
-const COLUMNS = 'id,user_name,avatar_url,rating,message,image_url,status,created_at'
+const COLUMNS = 'id,user_id,user_name,avatar_url,rating,message,image_url,status,created_at'
 export const MAX_MESSAGE = 600
 export const MIN_MESSAGE = 10
 
@@ -28,7 +29,26 @@ export async function fetchApprovedFeedback(limit = 60): Promise<FeedbackItem[] 
       .order('created_at', { ascending: false })
       .limit(limit)
     if (error) return null
-    return (data ?? []) as FeedbackItem[]
+    const items = (data ?? []) as FeedbackItem[]
+
+    // Use each user's CURRENT profile name and avatar, so changes there show here too.
+    const ids = [...new Set(items.map((i) => i.user_id))]
+    if (ids.length) {
+      const { data: profiles } = await supabase
+        .from('profiles')
+        .select('id,name,username,avatar_url')
+        .in('id', ids)
+      const byId = new Map(
+        (profiles ?? []).map((p) => [p.id as string, p as { name: string | null; username: string | null; avatar_url: string | null }]),
+      )
+      for (const it of items) {
+        const p = byId.get(it.user_id)
+        if (!p) continue
+        it.avatar_url = p.avatar_url || it.avatar_url
+        it.user_name = p.name || p.username || it.user_name
+      }
+    }
+    return items
   } catch {
     return null
   }
