@@ -4,7 +4,7 @@ import useChristmasTheme from '@/hooks/useChristmasTheme'
 import DiscordIcon from '@/components/common/DiscordIcon'
 
 const CURRENT_YEAR = new Date().getFullYear()
-const DISCORD_INVITE_URL = 'https://discord.gg/NpPEmdKpaB'
+const DISCORD_INVITE_URL = 'https://discord.gg/YEDwHm6Gft'
 
 export default function Footer() {
   const { isChristmas, toggleChristmas } = useChristmasTheme()
