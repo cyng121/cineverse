@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import DiscordIcon from '@/components/common/DiscordIcon'
 
-const DISCORD_INVITE_URL = 'https://discord.gg/NpPEmdKpaB'
+const DISCORD_INVITE_URL = 'https://discord.gg/YEDwHm6Gft'
 
 /**
  * Floating Discord button pinned to the bottom-right corner.
