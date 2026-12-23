@@ -15,10 +15,10 @@ const ALL_MOVIES = [...MOCK_MOVIES, ...MOCK_HOLIDAY_MOVIES]
 
 const TMDB_BASE_URL =
   import.meta.env.VITE_TMDB_API_BASE_URL ||
-  'https://tmdb-proxy.arcreborn540.workers.dev/api'
+  'https://tmdb.cyngcreator1234.workers.dev/api'
 const TMDB_IMAGE_BASE =
   import.meta.env.VITE_TMDB_IMAGE_BASE_URL ||
-  'https://tmdb-proxy.arcreborn540.workers.dev/image'
+  'https://tmdb.cyngcreator1234.workers.dev/image'
 
 function getReadAccessToken(): string {
   return import.meta.env.VITE_TMDB_READ_ACCESS_TOKEN ?? ''
