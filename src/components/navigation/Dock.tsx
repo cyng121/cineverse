@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Home, Tv, Film, Flame, Search } from 'lucide-react'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
+import { BarSnowCap } from '@/components/common/SnowDriftCap'
 
 // Anime-inspired icon component using '仝' glyph
 export function AnimeIcon({ className }: { className?: string; strokeWidth?: number }) {
@@ -44,6 +45,9 @@ export default function Dock() {
       role="navigation"
       aria-label="Mobile and tablet navigation dock"
     >
+      {isChristmas && (
+        <BarSnowCap className="absolute -top-2 left-0 right-0 h-2.5 opacity-80" />
+      )}
       <div className="max-w-2xl mx-auto flex items-center justify-around h-16 px-1 sm:px-6">
         {DOCK_ITEMS.map(({ label, path, icon: Icon }) => {
           const isActive =

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import { Search, ChevronDown, Menu, X, Snowflake } from 'lucide-react'
 import SantaHat from '@/components/common/SantaHat'
+import { LogoSnowCap, BarSnowCap } from '@/components/common/SnowDriftCap'
 import NotificationBell from '@/components/navigation/NotificationBell'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
 import { getCurrentUser, onAuthStateChange, signOut, type AuthUser } from '@/services/auth/authService'
@@ -55,14 +56,21 @@ export default function Navbar() {
       <div className="h-16 md:h-[70px] px-8 sm:px-12 md:px-16 lg:px-20 xl:px-24 flex items-center justify-between">
         {/* Left Side: Brand Logo + Primary Nav Links */}
         <div className="flex items-center gap-10 lg:gap-14">
-          {/* Brand Logo - Crisp Solid Red text with Santa Hat in Christmas mode */}
+          {/* Brand Logo - Crisp Solid Red text with Santa Hat & Snow Cap in Christmas mode */}
           <Link to="/" className="flex items-center shrink-0 relative group">
             {isChristmas && (
-              <span className="absolute -top-3.5 -left-2.5 z-10 transition-transform group-hover:rotate-6">
-                <SantaHat className="w-6 h-6 sm:w-7 sm:h-7" />
-              </span>
+              <>
+                <span className="absolute -top-3.5 -left-2.5 z-20 transition-transform group-hover:rotate-6 pointer-events-none">
+                  <SantaHat className="w-6 h-6 sm:w-7 sm:h-7" />
+                </span>
+                <LogoSnowCap className="absolute -top-2.5 -left-0.5 w-[108%] h-5 sm:h-6 z-10" />
+              </>
             )}
-            <span className="font-[family-name:var(--font-logo)] text-3xl sm:text-4xl tracking-wider text-[#E50914] leading-none select-none">
+            <span
+              className={`font-[family-name:var(--font-logo)] text-3xl sm:text-4xl tracking-wider text-[#E50914] leading-none select-none ${
+                isChristmas ? 'drop-shadow-[0_0_12px_rgba(224,242,254,0.22)]' : ''
+              }`}
+            >
               CINEVERSE
             </span>
           </Link>
@@ -252,6 +260,10 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+      {/* Subtle frosted snowdrift edge along the navbar when scrolled */}
+      {isChristmas && isScrolled && (
+        <BarSnowCap className="absolute left-0 right-0 -bottom-2.5 h-3 opacity-70" />
+      )}
     </header>
   )
 }

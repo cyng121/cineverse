@@ -2,6 +2,7 @@ import { Snowflake } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
 import DiscordIcon from '@/components/common/DiscordIcon'
+import { BarSnowCap } from '@/components/common/SnowDriftCap'
 
 const CURRENT_YEAR = new Date().getFullYear()
 const DISCORD_INVITE_URL = 'https://discord.gg/YEDwHm6Gft'
@@ -10,7 +11,10 @@ export default function Footer() {
   const { isChristmas, toggleChristmas } = useChristmasTheme()
 
   return (
-    <footer className="w-full bg-[#141414] text-[#808080] text-xs pt-14 pb-28 sm:pb-28 lg:pb-12 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-white/[0.05]">
+    <footer className="relative w-full bg-[#141414] text-[#808080] text-xs pt-14 pb-28 sm:pb-28 lg:pb-12 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-white/[0.05]">
+      {isChristmas && (
+        <BarSnowCap className="absolute -top-2 left-0 right-0 h-3 opacity-65" />
+      )}
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Navigational Links */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-gray-400">
