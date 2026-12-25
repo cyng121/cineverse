@@ -1,445 +1,2984 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://anixtv.buzz/tv/1396</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg</image:loc>
-      <image:title>Breaking Bad (2008) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Breaking Bad (2008) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/66732</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/49WJfeN0moxb9IPfGn8AIqMGskD.jpg</image:loc>
-      <image:title>Stranger Things (2016) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Stranger Things (2016) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/94605</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg</image:loc>
-      <image:title>Arcane (2021) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Arcane (2021) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/224377</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/zqhAvZvEQ51ocWegraztkwAEucN.jpg</image:loc>
-      <image:title>Harry Potter (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Harry Potter (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/259909</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/o2Oyi3boT100bY5kCP4MBiTeetO.jpg</image:loc>
-      <image:title>Dexter: Resurrection (2025) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Dexter: Resurrection (2025) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/337372</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg</image:loc>
-      <image:title>Eshref Tek (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Eshref Tek (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/82596</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/wPfMtuCyACsDMMSw4YACpmVWhC0.jpg</image:loc>
-      <image:title>Emily in Paris (2020) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Emily in Paris (2020) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/296244</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/9wNdTWthGpTZZaOBKlO07pK77pU.jpg</image:loc>
-      <image:title>Frisco King (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Frisco King (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/256726</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/63basY5kmrmqYRsgV2K6WToZdnl.jpg</image:loc>
-      <image:title>Tantara (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Tantara (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/254630</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg</image:loc>
-      <image:title>12 12 12 (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of 12 12 12 (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/153312</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg</image:loc>
-      <image:title>Tulsa King (2022) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Tulsa King (2022) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/292741</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg</image:loc>
-      <image:title>Nocturne (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Nocturne (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/64840</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/9icDiP3TCTade5zGO6BizxaIp1o.jpg</image:loc>
-      <image:title>Signal (2016) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Signal (2016) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/338938</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/pH1zpLMuagE8wji4kg3SEJ1RB3.jpg</image:loc>
-      <image:title>I Miss You (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of I Miss You (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/284200</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/SLUwjcKFz8y7zGfjlYSPFNJXyC.jpg</image:loc>
-      <image:title>Liao Zhai (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Liao Zhai (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/297430</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/26EALpY7vBaaboL9YE9HMopp5LE.jpg</image:loc>
-      <image:title>Purple Dahlia (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Purple Dahlia (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/73223</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/uZUtoVChBGhNj9OfrM2LYpwBm8E.jpg</image:loc>
-      <image:title>Black Clover (2017) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Black Clover (2017) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/250670</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/slKAbvY2CjAIyJFqoLSh1WICzg6.jpg</image:loc>
-      <image:title>Maxton Hall – The World Between Us (2024) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Maxton Hall – The World Between Us (2024) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/283428</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/rke9UC2QrogvxiQD9TGpbvqDosi.jpg</image:loc>
-      <image:title>The Ramparts of Ice (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of The Ramparts of Ice (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/291507</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/zleCYDRbW5mKwgZwVK4SNIrKXWx.jpg</image:loc>
-      <image:title>The Body (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of The Body (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/250307</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg</image:loc>
-      <image:title>The Pitt (2025) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of The Pitt (2025) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/291074</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/xG2uaXJfosfKPUzO3ZkaOgECvYy.jpg</image:loc>
-      <image:title>ted: the animated series (2026) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of ted: the animated series (2026) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/33238</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/2Wmmu1MkqxJ48J7aySET9EKEjXz.jpg</image:loc>
-      <image:title>Running Man (2010) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Running Man (2010) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/94722</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/7dFZJ2ZJJdcmkp05B9NWlqTJ5tq.jpg</image:loc>
-      <image:title>Tagesschau (1952) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Tagesschau (1952) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/11890</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/p1oXgtJ0q0wAcEp3tHA5DpiynxL.jpg</image:loc>
-      <image:title>Goede Tijden, Slechte Tijden (1990) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Goede Tijden, Slechte Tijden (1990) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/22980</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/onSD9UXfJwrMXWhq7UY7hGF2S1h.jpg</image:loc>
-      <image:title>Watch What Happens Live with Andy Cohen (2009) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Watch What Happens Live with Andy Cohen (2009) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/2261</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/uSvET5YUvHNDIeoCpErrbSmasFb.jpg</image:loc>
-      <image:title>The Tonight Show Starring Johnny Carson (1962) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of The Tonight Show Starring Johnny Carson (1962) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
   <url>
     <loc>https://anixtv.buzz/tv/72879</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2017-07-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/c6nAwZgiMobI3HrmZR78wpIjSnr.jpg</image:loc>
+      <image:title>Tomorrow Is Ours — TV Series on AnixTV</image:title>
+      <image:caption>The story revolves around the people of Sète, France. Their lives are punctuated by family rivalries, romance and scenes from daily life, but also by plots involving police...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/n6LIjlzlTFbowOik0EghVJUTysA.jpg</image:loc>
-      <image:title>Tomorrow Is Ours (2017) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Tomorrow Is Ours (2017) in HD on AnixTV.</image:caption>
+      <image:title>Tomorrow Is Ours Poster — AnixTV</image:title>
+      <image:caption>The story revolves around the people of Sète, France. Their lives are punctuated by family rivalries, romance and scenes from daily life, but also by plots involving police...</image:caption>
     </image:image>
   </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/2734</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/pHNhUwSXuDQ9jPZOCb8SgJaQZsc.jpg</image:loc>
-      <image:title>Law &amp; Order: Special Victims Unit (1999) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Law &amp; Order: Special Victims Unit (1999) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/1399</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg</image:loc>
-      <image:title>Game of Thrones (2011) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Game of Thrones (2011) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/59941</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/1N4o5PmmqhlVDrcdJ2RlCFWbLGX.jpg</image:loc>
-      <image:title>The Tonight Show Starring Jimmy Fallon (2014) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of The Tonight Show Starring Jimmy Fallon (2014) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/50821</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/mT6VFzwGPddwGjWGxzNOy4JVL8.jpg</image:loc>
-      <image:title>Among Friends (1998) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Among Friends (1998) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/14424</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/bF24r2FxsjzgkJcrbBU8RC9JVoU.jpg</image:loc>
-      <image:title>Young Hearts (1995) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Young Hearts (1995) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/206559</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2005-10-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/s1dTt4M31q2HwD5Fkl1tf5tQzJg.jpg</image:loc>
+      <image:title>Binnelanders — TV Series on AnixTV</image:title>
+      <image:caption>A South African Afrikaans soap opera. It is set in and around the fictional private hospital, Binneland Kliniek, in Pretoria, and the storyline follows the trials, trauma...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/3bzECfllho8PphdYujLUIuhncJD.jpg</image:loc>
-      <image:title>Binnelanders (2005) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Binnelanders (2005) in HD on AnixTV.</image:caption>
+      <image:title>Binnelanders Poster — AnixTV</image:title>
+      <image:caption>A South African Afrikaans soap opera. It is set in and around the fictional private hospital, Binneland Kliniek, in Pretoria, and the storyline follows the trials, trauma...</image:caption>
     </image:image>
   </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/291</loc>
+    <lastmod>1960-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/5APjn4LnV5wWk5DXq7ZewT6zzP1.jpg</image:loc>
+      <image:title>Coronation Street — TV Series on AnixTV</image:title>
+      <image:caption>The residents of Coronation Street are ordinary, working-class people, and the show follows them through regular social and family interactions at home, in the workplace,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5x1HXqYqPyYw7oc7Isu1lvVmwRP.jpg</image:loc>
+      <image:title>Coronation Street Poster — AnixTV</image:title>
+      <image:caption>The residents of Coronation Street are ordinary, working-class people, and the show follows them through regular social and family interactions at home, in the workplace,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1871</loc>
+    <lastmod>1985-02-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/2jzrUm0vGW2TqJPds1PfZVRYrh7.jpg</image:loc>
+      <image:title>EastEnders — TV Series on AnixTV</image:title>
+      <image:caption>The everyday lives of working-class residents of Albert Square, a traditional Victorian square of terrace houses surrounding a park in the East End of London's Walford...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/ETFWCToRFx45vNAsNexh31ufSE.jpg</image:loc>
+      <image:title>EastEnders Poster — AnixTV</image:title>
+      <image:caption>The everyday lives of working-class residents of Albert Square, a traditional Victorian square of terrace houses surrounding a park in the East End of London's Walford...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/112470</loc>
+    <lastmod>2020-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/vgeDRVpSUa4Hvovg4C6dgm4dfUW.jpg</image:loc>
+      <image:title>Ici tout commence — TV Series on AnixTV</image:title>
+      <image:caption>This television drama series is centered around the prestigious culinary school of renowned chef Auguste Armand. The show follows the lives of students and staff as they...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/umIMGX0BucQ0AFFd3NYrOaV1lMY.jpg</image:loc>
+      <image:title>Ici tout commence Poster — AnixTV</image:title>
+      <image:caption>This television drama series is centered around the prestigious culinary school of renowned chef Auguste Armand. The show follows the lives of students and staff as they...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2912</loc>
+    <lastmod>1984-09-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/55tcKzl0gZ0lR1q7TrVJm0h9lkT.jpg</image:loc>
+      <image:title>Jeopardy! — TV Series on AnixTV</image:title>
+      <image:caption>America's favorite quiz show where contestants are presented with general knowledge clues in the form of answers, and must phrase their responses in question form.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/11rWvQOEZBouD7wet0sWHwu7NDs.jpg</image:loc>
+      <image:title>Jeopardy! Poster — AnixTV</image:title>
+      <image:caption>America's favorite quiz show where contestants are presented with general knowledge clues in the form of answers, and must phrase their responses in question form.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/81329</loc>
+    <lastmod>2018-08-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/aizbHLcKVWvJ7jxkflJzTu5Z8GE.jpg</image:loc>
+      <image:title>Chronicles of the Sun — TV Series on AnixTV</image:title>
+      <image:caption>Claire is surprised when she gets arrested for the murder of her childhood friend after she returns to Montpellier.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/t6jVlbPMtZOJoAOfeoR4yQmnjXM.jpg</image:loc>
+      <image:title>Chronicles of the Sun Poster — AnixTV</image:title>
+      <image:caption>Claire is surprised when she gets arrested for the murder of her childhood friend after she returns to Montpellier.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/16807</loc>
+    <lastmod>1969-09-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/m9lBl3aEn2nGt8qHQYL2sIJbvcB.jpg</image:loc>
+      <image:title>Jornal Nacional — TV Series on AnixTV</image:title>
+      <image:caption>Jornal Nacional is a Brazilian Emmy-winning primetime news program aired by Rede Globo since September 1, 1969. It was the first news program broadcast live by a television...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/g0x9tcHp8SV8UH4yq40g5zu6phu.jpg</image:loc>
+      <image:title>Jornal Nacional Poster — AnixTV</image:title>
+      <image:caption>Jornal Nacional is a Brazilian Emmy-winning primetime news program aired by Rede Globo since September 1, 1969. It was the first news program broadcast live by a television...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65282</loc>
+    <lastmod>2013-03-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/sztoil0XfQ0cSHy4PXmYW6uAdfQ.jpg</image:loc>
+      <image:title>Home Alone — TV Series on AnixTV</image:title>
+      <image:caption>It can be a badge of honor to be “single.” “I Live Alone” is a documentary-style South Korean reality series that follows the members of a self-formed club called Rainbow,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/1hqGagr94soBq70Lq7tPHvNmmxy.jpg</image:loc>
+      <image:title>Home Alone Poster — AnixTV</image:title>
+      <image:caption>It can be a badge of honor to be “single.” “I Live Alone” is a documentary-style South Korean reality series that follows the members of a self-formed club called Rainbow,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1900</loc>
+    <lastmod>1988-09-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/eNjzPQsNNPd8zluKTpv7Axhk8p4.jpg</image:loc>
+      <image:title>LIVE with Kelly and Mark — TV Series on AnixTV</image:title>
+      <image:caption>A morning talk show with A-list celebrity guests, top-notch performances and one-of-a-kind segments that are unrivaled on daytime television, plus spontaneous, hilarious and...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/8eXDNLIhOGSoKCaIw9JJFNbnZ5x.jpg</image:loc>
+      <image:title>LIVE with Kelly and Mark Poster — AnixTV</image:title>
+      <image:caption>A morning talk show with A-list celebrity guests, top-notch performances and one-of-a-kind segments that are unrivaled on daytime television, plus spontaneous, hilarious and...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/55216</loc>
+    <lastmod>2009-11-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/pnTYmGcsJBgQyI6qB8wHyvbuHBW.jpg</image:loc>
+      <image:title>Scènes de ménages — TV Series on AnixTV</image:title>
+      <image:caption>Scènes de ménages depicts the daily lives of several couples from different generations, illustrating with humor their arguments, tender moments and little idiosyncrasies....</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3pWAyqQWXqIFrwrnrRCg0CkBIH5.jpg</image:loc>
+      <image:title>Scènes de ménages Poster — AnixTV</image:title>
+      <image:caption>Scènes de ménages depicts the daily lives of several couples from different generations, illustrating with humor their arguments, tender moments and little idiosyncrasies....</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2527</loc>
+    <lastmod>1972-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/kkyrixKwSU6fHCUOD9QJj6XKYmi.jpg</image:loc>
+      <image:title>Emmerdale — TV Series on AnixTV</image:title>
+      <image:caption>The lives of several families in the Yorkshire Dales revolve around a farm and the nearby village. With murders, affairs, lies, deceit, laughter and tears, it's all there in...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/4elMyMe6W782VxXr5R1BmWDoqSg.jpg</image:loc>
+      <image:title>Emmerdale Poster — AnixTV</image:title>
+      <image:caption>The lives of several families in the Yorkshire Dales revolve around a farm and the nearby village. With murders, affairs, lies, deceit, laughter and tears, it's all there in...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/235484</loc>
+    <lastmod>2015-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ynd225o8GuCahYGjHtFdEt8Xizm.jpg</image:loc>
+      <image:title>Suidooster — TV Series on AnixTV</image:title>
+      <image:caption>Suidooster is a South African television soap opera produced by Suidooster Films which revolves around a matriarch, her family, friends and the people of Suidooster, a small...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/sS0N6EfeaeykTpvVwIDEtB07SNr.jpg</image:loc>
+      <image:title>Suidooster Poster — AnixTV</image:title>
+      <image:caption>Suidooster is a South African television soap opera produced by Suidooster Films which revolves around a matriarch, her family, friends and the people of Suidooster, a small...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/154770</loc>
+    <lastmod>2022-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/pvOI0jUuBVigqNTXClGGhIK2dSk.jpg</image:loc>
+      <image:title>Hello Saturday — TV Series on AnixTV</image:title>
+      <image:caption>"Hello, Saturday" is the rebranding of the popular Chinese show "Happy Camp", hosted by He Jiong and with a fixed group of regular celebrity members. The program showcases...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/wsTjWy6NE2s3h0neChr0D92ddwI.jpg</image:loc>
+      <image:title>Hello Saturday Poster — AnixTV</image:title>
+      <image:caption>"Hello, Saturday" is the rebranding of the popular Chinese show "Happy Camp", hosted by He Jiong and with a fixed group of regular celebrity members. The program showcases...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/831</loc>
+    <lastmod>1999-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/wQZ93yloQFkB8xIGerh04Z53sy0.jpg</image:loc>
+      <image:title>Loose Women — TV Series on AnixTV</image:title>
+      <image:caption>A panel of four women discuss topical issues, ranging from daily politics and current affairs to celebrity gossip.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/d9UVT0nFG16lXzu3kCspwbJ0Tjy.jpg</image:loc>
+      <image:title>Loose Women Poster — AnixTV</image:title>
+      <image:caption>A panel of four women discuss topical issues, ranging from daily politics and current affairs to celebrity gossip.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/203769</loc>
+    <lastmod>2022-06-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/4vw2auyqSnxlXRb0NP1Z3nZ59TP.jpg</image:loc>
+      <image:title>Pushpa Impossible — TV Series on AnixTV</image:title>
+      <image:caption>Pushpa Impossible is the story about a feisty middle-aged woman having studied until grade 9 in a Gujarati medium school and going back to school at the age of 44! She is...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jInpgPiN2KnTFAu2mtIbFJtFp7A.jpg</image:loc>
+      <image:title>Pushpa Impossible Poster — AnixTV</image:title>
+      <image:caption>Pushpa Impossible is the story about a feisty middle-aged woman having studied until grade 9 in a Gujarati medium school and going back to school at the age of 44! She is...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1549</loc>
+    <lastmod>1999-04-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/mWIyoSdVQxdr1bA423tObJwJSR.jpg</image:loc>
+      <image:title>WWE Friday Night SmackDown — TV Series on AnixTV</image:title>
+      <image:caption>The superstars of World Wrestling Entertainment's "SmackDown" brand collide each and every Friday on WWE Friday Night SmackDown.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/nO1dO7DjG9A3FyiJWSMo0GoaKQW.jpg</image:loc>
+      <image:title>WWE Friday Night SmackDown Poster — AnixTV</image:title>
+      <image:caption>The superstars of World Wrestling Entertainment's "SmackDown" brand collide each and every Friday on WWE Friday Night SmackDown.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/33238</loc>
+    <lastmod>2010-07-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/wsHj4oHQJoe7DMYaqNFwVoyLiAh.jpg</image:loc>
+      <image:title>Running Man — TV Series on AnixTV</image:title>
+      <image:caption>These days, as variety shows are gradually disappearing, this is one of Korea’s representative variety shows that has been responsible for Sunday evenings for over 10 years....</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/2Wmmu1MkqxJ48J7aySET9EKEjXz.jpg</image:loc>
+      <image:title>Running Man Poster — AnixTV</image:title>
+      <image:caption>These days, as variety shows are gradually disappearing, this is one of Korea’s representative variety shows that has been responsible for Sunday evenings for over 10 years....</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/11890</loc>
+    <lastmod>1990-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zODSh29kHeo4CFzD2JWqlVmYU3K.jpg</image:loc>
+      <image:title>Goede Tijden, Slechte Tijden — TV Series on AnixTV</image:title>
+      <image:caption>Goede tijden, slechte tijden, also known as GTST, is the longest-running Dutch soap opera, revolving around the lives of the families Alberts, Sanders, De Jong, Van Houten...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/p1oXgtJ0q0wAcEp3tHA5DpiynxL.jpg</image:loc>
+      <image:title>Goede Tijden, Slechte Tijden Poster — AnixTV</image:title>
+      <image:caption>Goede tijden, slechte tijden, also known as GTST, is the longest-running Dutch soap opera, revolving around the lives of the families Alberts, Sanders, De Jong, Van Houten...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2661</loc>
+    <lastmod>1971-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/usLRh1bcbL0Q9X8zf6rL4OV1qrA.jpg</image:loc>
+      <image:title>Kamen Rider — TV Series on AnixTV</image:title>
+      <image:caption>Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg</image:loc>
+      <image:title>Kamen Rider Poster — AnixTV</image:title>
+      <image:caption>Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/107113</loc>
+    <lastmod>2021-08-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/5GLTnUnyGVA2jGFFG9VcWRQGlM8.jpg</image:loc>
+      <image:title>Only Murders in the Building — TV Series on AnixTV</image:title>
+      <image:caption>Three strangers share an obsession with true crime and suddenly find themselves wrapped up in one.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/tvdmO28R440JQVdThrNPrOl5vBm.jpg</image:loc>
+      <image:title>Only Murders in the Building Poster — AnixTV</image:title>
+      <image:caption>Three strangers share an obsession with true crime and suddenly find themselves wrapped up in one.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/4656</loc>
+    <lastmod>1993-01-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ykWWT8FAChBffNxcDzoJMCK9LBb.jpg</image:loc>
+      <image:title>Raw — TV Series on AnixTV</image:title>
+      <image:caption>A regularly scheduled, live, year-round program featuring some of the biggest WWE Superstars.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/fstEe6RsyNyPUnMwNcL20iNl0nE.jpg</image:loc>
+      <image:title>Raw Poster — AnixTV</image:title>
+      <image:caption>A regularly scheduled, live, year-round program featuring some of the biggest WWE Superstars.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/72896</loc>
+    <lastmod>2016-08-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/vrLDuQ5L45f7vFWpMT17WopdWx0.jpg</image:loc>
+      <image:title>My Little Old Boy — TV Series on AnixTV</image:title>
+      <image:caption>How much do you know about your grown up son? In Mom’s Diary, the daily lives of the grown up celebrity sons are closely observed by their mothers. Do you know why your son...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/fgeWRIiigNHLxy3qEzM0HqNcFHT.jpg</image:loc>
+      <image:title>My Little Old Boy Poster — AnixTV</image:title>
+      <image:caption>How much do you know about your grown up son? In Mom’s Diary, the daily lives of the grown up celebrity sons are closely observed by their mothers. Do you know why your son...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/70672</loc>
+    <lastmod>2015-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/a8a8z4aJr40zYgRMfmSESppX2eO.jpg</image:loc>
+      <image:title>Men on a Mission — TV Series on AnixTV</image:title>
+      <image:caption>Male celebs play make-believe as high schoolers, welcoming star transfer students every week and engaging in battles of witty humor and slapstick.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/2jIi55JtYKJTL1km8qHMuUilOWo.jpg</image:loc>
+      <image:title>Men on a Mission Poster — AnixTV</image:title>
+      <image:caption>Male celebs play make-believe as high schoolers, welcoming star transfer students every week and engaging in battles of witty humor and slapstick.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/224</loc>
+    <lastmod>1964-08-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/3EGjqKhVHGsvNHvBIbxmqS17Aal.jpg</image:loc>
+      <image:title>Match of the Day — TV Series on AnixTV</image:title>
+      <image:caption>BBC's football highlights and analysis. "The longest-running football television programme in the world" as recognised by Guinness World Records in 2015.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/tVFCu0jE9m5QHmHM4rzEFGs1kUI.jpg</image:loc>
+      <image:title>Match of the Day Poster — AnixTV</image:title>
+      <image:caption>BBC's football highlights and analysis. "The longest-running football television programme in the world" as recognised by Guinness World Records in 2015.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/7967</loc>
+    <lastmod>2008-09-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/lrKyCG1DSJHvpJsw7YozU3e4ydV.jpg</image:loc>
+      <image:title>The Rachel Maddow Show — TV Series on AnixTV</image:title>
+      <image:caption>The Rachel Maddow Show is a daily news and opinion television program that airs on MSNBC, running in the 9:00 pm ET timeslot. It is hosted by Rachel Maddow, who gained...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/nm4ubPrrnksdaD9EAvqzClfGlFo.jpg</image:loc>
+      <image:title>The Rachel Maddow Show Poster — AnixTV</image:title>
+      <image:caption>The Rachel Maddow Show is a daily news and opinion television program that airs on MSNBC, running in the 9:00 pm ET timeslot. It is hosted by Rachel Maddow, who gained...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65270</loc>
+    <lastmod>2007-05-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/kCd0rmnNwCd3sgupO9DqSi9aHa0.jpg</image:loc>
+      <image:title>Radio Star — TV Series on AnixTV</image:title>
+      <image:caption>“Radio Star” is a South Korean music talk show where the guests and hosts talk openly and intimately about their lives, their pasts and their work. It is part of Munhwa...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/uRUZDsvUfIP3JUEgOC8ReBlQQUU.jpg</image:loc>
+      <image:title>Radio Star Poster — AnixTV</image:title>
+      <image:caption>“Radio Star” is a South Korean music talk show where the guests and hosts talk openly and intimately about their lives, their pasts and their work. It is part of Munhwa...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/64369</loc>
+    <lastmod>2001-05-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/v9vBuJPjCRKWij9ujdsc6gEQ7wD.jpg</image:loc>
+      <image:title>TV Animal Farm — TV Series on AnixTV</image:title>
+      <image:caption>A variety show where touching true stories of human-animal relationship are introduced.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/1KlFhfN7PEWXHo70w8XejLyNdam.jpg</image:loc>
+      <image:title>TV Animal Farm Poster — AnixTV</image:title>
+      <image:caption>A variety show where touching true stories of human-animal relationship are introduced.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/36361</loc>
+    <lastmod>2005-09-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/cchlQWYrnMPyl1EbjZWCzeAz8l5.jpg</image:loc>
+      <image:title>Ulice — TV Series on AnixTV</image:title>
+      <image:caption>Ulice is a Czech soap opera produced and broadcast by Nova. In the Czech language Ulice means street. The show describes the lives of the Farský, Jordán, Boháč, Nikl, and...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/zBEHcmVe87YjfI8SmIYkiDtX35I.jpg</image:loc>
+      <image:title>Ulice Poster — AnixTV</image:title>
+      <image:caption>Ulice is a Czech soap opera produced and broadcast by Nova. In the Czech language Ulice means street. The show describes the lives of the Farský, Jordán, Boháč, Nikl, and...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/14750</loc>
+    <lastmod>2003-01-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/pmB8uYJF1WKQCZnJjhnAx2IJjhk.jpg</image:loc>
+      <image:title>Na Wspólnej — TV Series on AnixTV</image:title>
+      <image:caption>Na Wspólnej is a Polish soap opera. It has been running since 2003 on the TVN channel as its flagship primetime weekday soap opera. It is loosely based on the German...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/uksRhdaOn64bO5d33d7rcTbrhJI.jpg</image:loc>
+      <image:title>Na Wspólnej Poster — AnixTV</image:title>
+      <image:caption>Na Wspólnej is a Polish soap opera. It has been running since 2003 on the TVN channel as its flagship primetime weekday soap opera. It is loosely based on the German...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/3034</loc>
+    <lastmod>1970-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/A4iwF1mpDq8HScQ3MZMhMJuT93k.jpg</image:loc>
+      <image:title>Scene of the Crime — TV Series on AnixTV</image:title>
+      <image:caption>Tatort is a long-running German/Austrian/Swiss crime television series set in various parts of these countries. The show is broadcast on the channels of ARD in Germany, ORF...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/yh43TKi9himQWhzrlWBxV8WjsFn.jpg</image:loc>
+      <image:title>Scene of the Crime Poster — AnixTV</image:title>
+      <image:caption>Tatort is a long-running German/Austrian/Swiss crime television series set in various parts of these countries. The show is broadcast on the channels of ARD in Germany, ORF...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/19538</loc>
+    <lastmod>1973-08-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/b8VGbwQNwV0YYq8A8ixKEZ6sJaQ.jpg</image:loc>
+      <image:title>Fantástico — TV Series on AnixTV</image:title>
+      <image:caption>'Fantástico' is a journalistic program shown on Sundays, presented by Poliana Abritta and Maju Coutinho. Every week, he presents special reports, shows and various paintings.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/8N6BBpC561JHXULRzGzFzJGBV14.jpg</image:loc>
+      <image:title>Fantástico Poster — AnixTV</image:title>
+      <image:caption>'Fantástico' is a journalistic program shown on Sundays, presented by Poliana Abritta and Maju Coutinho. Every week, he presents special reports, shows and various paintings.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/91555</loc>
+    <lastmod>2019-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/vWdiP5OtIRqKyi6yKj8o6Wkaljp.jpg</image:loc>
+      <image:title>All Elite Wrestling: Dynamite — TV Series on AnixTV</image:title>
+      <image:caption>A world-class roster of diverse male and female wrestlers give fans a new wrestling experience for the first time in 20 years.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/uXst536FXtszhbUJzFikifRKvrK.jpg</image:loc>
+      <image:title>All Elite Wrestling: Dynamite Poster — AnixTV</image:title>
+      <image:caption>A world-class roster of diverse male and female wrestlers give fans a new wrestling experience for the first time in 20 years.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1220</loc>
+    <lastmod>2007-02-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/5UNcEz7Lc3OGilpPn1Tb9cd1xsc.jpg</image:loc>
+      <image:title>The Graham Norton Show — TV Series on AnixTV</image:title>
+      <image:caption>Each week celebrity guests join Irish comedian Graham Norton to discuss what's being going on around the world that week. The guests poke fun and share their opinions on the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/vrbqaBXB8AALynQzpWz6JdCPEJS.jpg</image:loc>
+      <image:title>The Graham Norton Show Poster — AnixTV</image:title>
+      <image:caption>Each week celebrity guests join Irish comedian Graham Norton to discuss what's being going on around the world that week. The guests poke fun and share their opinions on the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/4026</loc>
+    <lastmod>1979-01-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/5stzCCL0Ya04gq3tYQ9wA6zb2Dq.jpg</image:loc>
+      <image:title>CBS News Sunday Morning — TV Series on AnixTV</image:title>
+      <image:caption>The sparkling notes of a trumpet fanfare and the familiar logo of the sun alert viewers that it's time for CBS's Sunday morning staple. Journalist Jane Pauley helms the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/gwZg0jXns5LNo8wUosZOThmOCRl.jpg</image:loc>
+      <image:title>CBS News Sunday Morning Poster — AnixTV</image:title>
+      <image:caption>The sparkling notes of a trumpet fanfare and the familiar logo of the sun alert viewers that it's time for CBS's Sunday morning staple. Journalist Jane Pauley helms the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/78648</loc>
+    <lastmod>2018-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/pNdUVPm6RwvG9Ycd2cuYpLbM7lk.jpg</image:loc>
+      <image:title>Amazing Saturday — TV Series on AnixTV</image:title>
+      <image:caption>A group of hungry celebrities listen to poppin’ tunes, from recent hits to all-time-favorites, to correctly dictate a part of the lyrics. The songs may sound familiar, but...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/nEwybsfZBSPjcZamPpKDTaTI5g.jpg</image:loc>
+      <image:title>Amazing Saturday Poster — AnixTV</image:title>
+      <image:caption>A group of hungry celebrities listen to poppin’ tunes, from recent hits to all-time-favorites, to correctly dictate a part of the lyrics. The songs may sound familiar, but...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/94722</loc>
+    <lastmod>1952-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/jWXrQstj7p3Wl5MfYWY6IHqRpDb.jpg</image:loc>
+      <image:title>Tagesschau — TV Series on AnixTV</image:title>
+      <image:caption>German daily news program, the oldest still existing program on German television.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/7dFZJ2ZJJdcmkp05B9NWlqTJ5tq.jpg</image:loc>
+      <image:title>Tagesschau Poster — AnixTV</image:title>
+      <image:caption>German daily news program, the oldest still existing program on German television.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/22980</loc>
+    <lastmod>2009-07-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/hINekSpbcBxjnjGqmIm6I4bz2ab.jpg</image:loc>
+      <image:title>Watch What Happens Live with Andy Cohen — TV Series on AnixTV</image:title>
+      <image:caption>Bravo network executive Andy Cohen discusses pop culture topics with celebrities and reality show personalities.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/onSD9UXfJwrMXWhq7UY7hGF2S1h.jpg</image:loc>
+      <image:title>Watch What Happens Live with Andy Cohen Poster — AnixTV</image:title>
+      <image:caption>Bravo network executive Andy Cohen discusses pop culture topics with celebrities and reality show personalities.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2261</loc>
+    <lastmod>1962-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/qFfWFwfaEHzDLWLuttWiYq7Poy2.jpg</image:loc>
+      <image:title>The Tonight Show Starring Johnny Carson — TV Series on AnixTV</image:title>
+      <image:caption>The Tonight Show Starring Johnny Carson is a talk show hosted by Johnny Carson under The Tonight Show franchise from 1962 to 1992. It originally aired during late-night. For...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/uSvET5YUvHNDIeoCpErrbSmasFb.jpg</image:loc>
+      <image:title>The Tonight Show Starring Johnny Carson Poster — AnixTV</image:title>
+      <image:caption>The Tonight Show Starring Johnny Carson is a talk show hosted by Johnny Carson under The Tonight Show franchise from 1962 to 1992. It originally aired during late-night. For...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2734</loc>
+    <lastmod>1999-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/xhK9YCxNwnE0OB1SWvCY39heHQI.jpg</image:loc>
+      <image:title>Law &amp; Order: Special Victims Unit — TV Series on AnixTV</image:title>
+      <image:caption>In the criminal justice system, sexually-based offenses are considered especially heinous. In New York City, the dedicated detectives who investigate these vicious felonies...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/pHNhUwSXuDQ9jPZOCb8SgJaQZsc.jpg</image:loc>
+      <image:title>Law &amp; Order: Special Victims Unit Poster — AnixTV</image:title>
+      <image:caption>In the criminal justice system, sexually-based offenses are considered especially heinous. In New York City, the dedicated detectives who investigate these vicious felonies...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1399</loc>
+    <lastmod>2011-04-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg</image:loc>
+      <image:title>Game of Thrones — TV Series on AnixTV</image:title>
+      <image:caption>Seven noble families fight for control of the mythical land of Westeros. Friction between the houses leads to full-scale war. All while a very ancient evil awakens in the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg</image:loc>
+      <image:title>Game of Thrones Poster — AnixTV</image:title>
+      <image:caption>Seven noble families fight for control of the mythical land of Westeros. Friction between the houses leads to full-scale war. All while a very ancient evil awakens in the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/59941</loc>
+    <lastmod>2014-02-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/i4OYRb5V13BrOnTPJGdyXWg4r0J.jpg</image:loc>
+      <image:title>The Tonight Show Starring Jimmy Fallon — TV Series on AnixTV</image:title>
+      <image:caption>After Jay Leno's second retirement from the program, Jimmy Fallon stepped in as his permanent replacement. After 42 years in Los Angeles the program was brought back to New...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/1N4o5PmmqhlVDrcdJ2RlCFWbLGX.jpg</image:loc>
+      <image:title>The Tonight Show Starring Jimmy Fallon Poster — AnixTV</image:title>
+      <image:caption>After Jay Leno's second retirement from the program, Jimmy Fallon stepped in as his permanent replacement. After 42 years in Los Angeles the program was brought back to New...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/50821</loc>
+    <lastmod>1998-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/hHMWfDlqKisD5zVcZfz3KEw5U3v.jpg</image:loc>
+      <image:title>Among Friends — TV Series on AnixTV</image:title>
+      <image:caption>Miklós introduces viewers into the world of Money and Charm.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/mT6VFzwGPddwGjWGxzNOy4JVL8.jpg</image:loc>
+      <image:title>Among Friends Poster — AnixTV</image:title>
+      <image:caption>Miklós introduces viewers into the world of Money and Charm.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/14424</loc>
+    <lastmod>1995-04-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/7Vpk75SxS86Ai7o2iilJUz5rx4x.jpg</image:loc>
+      <image:title>Young Hearts — TV Series on AnixTV</image:title>
+      <image:caption>Malhação is a Brazilian television series for the teenage audience. The soap started in 1995, and was set in a fictional Gym Club called Malhação on Barra da Tijuca, Rio de...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/bF24r2FxsjzgkJcrbBU8RC9JVoU.jpg</image:loc>
+      <image:title>Young Hearts Poster — AnixTV</image:title>
+      <image:caption>Malhação is a Brazilian television series for the teenage audience. The soap started in 1995, and was set in a fictional Gym Club called Malhação on Barra da Tijuca, Rio de...</image:caption>
+    </image:image>
+  </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/2224</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1996-07-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/qLMfcvdCcCGD2BNLH8b6ZCBuO7D.jpg</image:loc>
+      <image:title>The Daily Show — TV Series on AnixTV</image:title>
+      <image:caption>The World's Fakest News Team tackle the biggest stories in news, politics and pop culture.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/ixcfyK7it6FjRM36Te4OdblAq4X.jpg</image:loc>
-      <image:title>The Daily Show (1996) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of The Daily Show (1996) in HD on AnixTV.</image:caption>
+      <image:title>The Daily Show Poster — AnixTV</image:title>
+      <image:caption>The World's Fakest News Team tackle the biggest stories in news, politics and pop culture.</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/13945</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1992-05-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ottT2Yt0OfHiHp3PHJTLNVV8JPE.jpg</image:loc>
+      <image:title>Gute Zeiten, schlechte Zeiten — TV Series on AnixTV</image:title>
+      <image:caption>Gute Zeiten, schlechte Zeiten is a long-running German television soap opera, first broadcast on RTL in 1992. The programme concerns the lives of a fictional neighborhood in...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/qujVFLAlBnPU9mZElV4NZgL8iXT.jpg</image:loc>
-      <image:title>Gute Zeiten, schlechte Zeiten (1992) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Gute Zeiten, schlechte Zeiten (1992) in HD on AnixTV.</image:caption>
+      <image:title>Gute Zeiten, schlechte Zeiten Poster — AnixTV</image:title>
+      <image:caption>Gute Zeiten, schlechte Zeiten is a long-running German television soap opera, first broadcast on RTL in 1992. The programme concerns the lives of a fictional neighborhood in...</image:caption>
     </image:image>
   </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/456</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/tf0CUEynk6GfmrlHIQKQ5mfFP5P.jpg</image:loc>
-      <image:title>The Simpsons (1989) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of The Simpsons (1989) in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/498</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1993-08-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/7jEnft2CLNbILWAiBRIBrXNN7Qh.jpg</image:loc>
+      <image:title>Late Show with David Letterman — TV Series on AnixTV</image:title>
+      <image:caption>David Letterman uses mature humor to appeal to his audience in this weeknight series, which gets its music from a house band led by Paul Shaffer. Among the show's...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/fTBC5EpsgKmli9VQcJMtqQ08Qj4.jpg</image:loc>
-      <image:title>Late Show with David Letterman (1993) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Late Show with David Letterman (1993) in HD on AnixTV.</image:caption>
+      <image:title>Late Show with David Letterman Poster — AnixTV</image:title>
+      <image:caption>David Letterman uses mature humor to appeal to his audience in this weeknight series, which gets its music from a house band led by Paul Shaffer. Among the show's...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/549</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1990-09-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/hrfP9BQ4mOMZOa8nHbFJLSDHBLz.jpg</image:loc>
+      <image:title>Law &amp; Order — TV Series on AnixTV</image:title>
+      <image:caption>In cases ripped from the headlines, police investigate serious and often deadly crimes, weighing the evidence and questioning the suspects until someone is taken into...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/hmd2tEtjolLWpNLCTvXS2PO5VCi.jpg</image:loc>
-      <image:title>Law &amp; Order (1990) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Law &amp; Order (1990) in HD on AnixTV.</image:caption>
+      <image:title>Law &amp; Order Poster — AnixTV</image:title>
+      <image:caption>In cases ripped from the headlines, police investigate serious and often deadly crimes, weighing the evidence and questioning the suspects until someone is taken into...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/61818</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2014-02-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/dfX2UaHVE5c7kLBFbgmEZJuy4Ev.jpg</image:loc>
+      <image:title>Late Night with Seth Meyers — TV Series on AnixTV</image:title>
+      <image:caption>Seth Meyers, who is "Saturday Night Live's" longest serving anchor on the show's wildly popular "Weekend Update," takes over as host of NBC's "Late Night" — home to A-list...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/u0ttHM5ZQCvnfL0lkueEgS4h2nI.jpg</image:loc>
-      <image:title>Late Night with Seth Meyers (2014) – Stream on AnixTV</image:title>
-      <image:caption>Stream all seasons and episodes of Late Night with Seth Meyers (2014) in HD on AnixTV.</image:caption>
+      <image:title>Late Night with Seth Meyers Poster — AnixTV</image:title>
+      <image:caption>Seth Meyers, who is "Saturday Night Live's" longest serving anchor on the show's wildly popular "Weekend Update," takes over as host of NBC's "Late Night" — home to A-list...</image:caption>
     </image:image>
   </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/63770</loc>
+    <lastmod>2015-09-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/gMMnf8VRg3Z98WaFmOLr9Jk8pIs.jpg</image:loc>
+      <image:title>The Late Show with Stephen Colbert — TV Series on AnixTV</image:title>
+      <image:caption>Stephen Colbert brings his signature satire and comedy to The Late Show with Stephen Colbert, the #1 show in late night, where he talks with an eclectic mix of guests about...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/9jkThAGYj2yp8jsS6Nriy5mzKFT.jpg</image:loc>
+      <image:title>The Late Show with Stephen Colbert Poster — AnixTV</image:title>
+      <image:caption>Stephen Colbert brings his signature satire and comedy to The Late Show with Stephen Colbert, the #1 show in late night, where he talks with an eclectic mix of guests about...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/4614</loc>
+    <lastmod>2003-09-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rHKRZCBpDFSNc45kzyf665LJYp3.jpg</image:loc>
+      <image:title>NCIS — TV Series on AnixTV</image:title>
+      <image:caption>From murder and espionage to terrorism and stolen submarines, a team of special agents investigates any crime that has any connection to Navy and Marine Corps personnel,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/y4fGncqELtnvRQuwSpuH8LncZqU.jpg</image:loc>
+      <image:title>NCIS Poster — AnixTV</image:title>
+      <image:caption>From murder and espionage to terrorism and stolen submarines, a team of special agents investigates any crime that has any connection to Navy and Marine Corps personnel,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/15226</loc>
+    <lastmod>1998-01-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/1gZrOa2E9DOohEvSLLBJqus2zGu.jpg</image:loc>
+      <image:title>C.I.D. — TV Series on AnixTV</image:title>
+      <image:caption>A team of dedicated men and women in the Crime Investigation Department will risk everything to solve Mumbai's toughest, most complicated crimes.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3UymnlLfLMKxG8OcFhSnAlnhQfZ.jpg</image:loc>
+      <image:title>C.I.D. Poster — AnixTV</image:title>
+      <image:caption>A team of dedicated men and women in the Crime Investigation Department will risk everything to solve Mumbai's toughest, most complicated crimes.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/37606</loc>
+    <lastmod>2011-05-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/gmO3aezFgDcrhcymhNSJLGZ3CT.jpg</image:loc>
+      <image:title>The Amazing World of Gumball — TV Series on AnixTV</image:title>
+      <image:caption>The life of Gumball Watterson, a 12-year old cat who attends middle school in Elmore. Accompanied by his pet, adoptive brother, and best friend Darwin Watterson, he...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/VYnnyA2hyxi3VUPgCA71mMtt69.jpg</image:loc>
+      <image:title>The Amazing World of Gumball Poster — AnixTV</image:title>
+      <image:caption>The life of Gumball Watterson, a 12-year old cat who attends middle school in Elmore. Accompanied by his pet, adoptive brother, and best friend Darwin Watterson, he...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1416</loc>
+    <lastmod>2005-03-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/A4NwkQXTXElE5iAsne5RpvS8R2Z.jpg</image:loc>
+      <image:title>Grey's Anatomy — TV Series on AnixTV</image:title>
+      <image:caption>Follows the personal and professional lives of a group of doctors at Seattle's Grey Sloan Memorial Hospital.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/gO8Fo47KV1opiutRDdBS5jclTQB.jpg</image:loc>
+      <image:title>Grey's Anatomy Poster — AnixTV</image:title>
+      <image:caption>Follows the personal and professional lives of a group of doctors at Seattle's Grey Sloan Memorial Hospital.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1434</loc>
+    <lastmod>1999-01-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/jbTqU6BJMufoMnPSlO4ThrcXs3Y.jpg</image:loc>
+      <image:title>Family Guy — TV Series on AnixTV</image:title>
+      <image:caption>Sick, twisted, politically incorrect and Freakin' Sweet animated series featuring the adventures of the dysfunctional Griffin family. Bumbling Peter and long-suffering Lois...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3PFsEuAiyLkWsP4GG6dIV37Q6gu.jpg</image:loc>
+      <image:title>Family Guy Poster — AnixTV</image:title>
+      <image:caption>Sick, twisted, politically incorrect and Freakin' Sweet animated series featuring the adventures of the dysfunctional Griffin family. Bumbling Peter and long-suffering Lois...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/5920</loc>
+    <lastmod>2008-09-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rJFqKcmMSttdNP58l0dVzY2NcTA.jpg</image:loc>
+      <image:title>The Mentalist — TV Series on AnixTV</image:title>
+      <image:caption>Patrick Jane, a former celebrity psychic medium, uses his razor sharp skills of observation and expertise at "reading" people to solve serious crimes with the California...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/k0kMdO52LpC5JWgd0uWEH7gqcCe.jpg</image:loc>
+      <image:title>The Mentalist Poster — AnixTV</image:title>
+      <image:caption>Patrick Jane, a former celebrity psychic medium, uses his razor sharp skills of observation and expertise at "reading" people to solve serious crimes with the California...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/45789</loc>
+    <lastmod>2005-09-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/kGxPVyra9Lvf5tPmTXnMEBpwOip.jpg</image:loc>
+      <image:title>Sturm der Liebe — TV Series on AnixTV</image:title>
+      <image:caption>These are the stories of relationships taking place in the fictional five-star hotel Fürstenhof, located in Feldkirchen-Westerham near Rosenheim with the plot revolving...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jfFNydakwvbeACEwSd2Gh8UWtba.jpg</image:loc>
+      <image:title>Sturm der Liebe Poster — AnixTV</image:title>
+      <image:caption>These are the stories of relationships taking place in the fictional five-star hotel Fürstenhof, located in Feldkirchen-Westerham near Rosenheim with the plot revolving...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/265167</loc>
+    <lastmod>2003-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/17887</loc>
+    <lastmod>2000-04-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ovnj5NSQRAn54e81ecIyAIfKRZK.jpg</image:loc>
+      <image:title>7de Laan — TV Series on AnixTV</image:title>
+      <image:caption>7de Laan is an extraordinary microcosm where good and bad, evil and wholesome characters find themselves forming part of a wholesome community where no matter what –...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/vQcC4Kcx0ZEXxmj0gUrfkFR14LU.jpg</image:loc>
+      <image:title>7de Laan Poster — AnixTV</image:title>
+      <image:caption>7de Laan is an extraordinary microcosm where good and bad, evil and wholesome characters find themselves forming part of a wholesome community where no matter what –...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1408</loc>
+    <lastmod>2004-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/r0Q6eeN9L1ORL9QsV0Sg8ZV3vnv.jpg</image:loc>
+      <image:title>House — TV Series on AnixTV</image:title>
+      <image:caption>Dr. Gregory House, a drug-addicted, unconventional, misanthropic medical genius, leads a team of diagnosticians at the fictional Princeton–Plainsboro Teaching Hospital in...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg</image:loc>
+      <image:title>House Poster — AnixTV</image:title>
+      <image:caption>Dr. Gregory House, a drug-addicted, unconventional, misanthropic medical genius, leads a team of diagnosticians at the fictional Princeton–Plainsboro Teaching Hospital in...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65701</loc>
+    <lastmod>2012-01-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/hvFCS0dMeC3ffiF4uYTKzUAkvYL.jpg</image:loc>
+      <image:title>Good Mythical Morning — TV Series on AnixTV</image:title>
+      <image:caption>Two "Internetainers" (Rhett &amp; Link) go far out and do the weirdest things, giving you a daily dose of casual comedy every Monday-Friday.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jMpBQr2aNOFAI6wsC47zsOG6qOh.jpg</image:loc>
+      <image:title>Good Mythical Morning Poster — AnixTV</image:title>
+      <image:caption>Two "Internetainers" (Rhett &amp; Link) go far out and do the weirdest things, giving you a daily dose of casual comedy every Monday-Friday.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1622</loc>
+    <lastmod>2005-09-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/lirPqYLTtd6XZqGn4cS1wiesTq0.jpg</image:loc>
+      <image:title>Supernatural — TV Series on AnixTV</image:title>
+      <image:caption>When they were boys, Sam and Dean Winchester lost their mother to a mysterious and demonic supernatural force. Subsequently, their father raised them to be soldiers. He...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/8iixmfGx5EIFPdpNvB2JvI3VIqX.jpg</image:loc>
+      <image:title>Supernatural Poster — AnixTV</image:title>
+      <image:caption>When they were boys, Sam and Dean Winchester lost their mother to a mysterious and demonic supernatural force. Subsequently, their father raised them to be soldiers. He...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/62992</loc>
+    <lastmod>1991-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/yMg0l6hxCnR94Fcl1F1IEkmG26V.jpg</image:loc>
+      <image:title>DAS! Poster — AnixTV</image:title>
+      <image:caption>Every evening at 6:45 p.m. sharp, a prominent guest takes a seat on the red sofa—and DAS! provides daily updates on what's hot in the north.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/14686</loc>
+    <lastmod>2006-09-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/2o0cVL6fOa06aXd5xogZhD1h4ce.jpg</image:loc>
+      <image:title>Alles was zählt — TV Series on AnixTV</image:title>
+      <image:caption>Alles was zählt is a German television soap opera first broadcast on RTL on September 4, 2006. The original plot revolved around Diana Sommer's dream to become a world class...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/zExwkyO7exxrMVrpOkDvK0BTelW.jpg</image:loc>
+      <image:title>Alles was zählt Poster — AnixTV</image:title>
+      <image:caption>Alles was zählt is a German television soap opera first broadcast on RTL on September 4, 2006. The original plot revolved around Diana Sommer's dream to become a world class...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/64190</loc>
+    <lastmod>1999-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rWZXt8MOLNF4zSj68rptePNzksX.jpg</image:loc>
+      <image:title>Volle Kanne — TV Series on AnixTV</image:title>
+      <image:caption>Watch Volle Kanne (TV Series) in HD on AnixTV.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3tHHtqwNmQzRpiGqZNfj2OQUgYB.jpg</image:loc>
+      <image:title>Volle Kanne Poster — AnixTV</image:title>
+      <image:caption>Watch Volle Kanne (TV Series) in HD on AnixTV.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/79744</loc>
+    <lastmod>2018-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/6iNWfGVCEfASDdlNb05TP5nG0ll.jpg</image:loc>
+      <image:title>The Rookie — TV Series on AnixTV</image:title>
+      <image:caption>Starting over isn't easy, especially for small-town guy John Nolan who, after a life-altering incident, is pursuing his dream of being an LAPD officer. As the force's oldest...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/70kTz0OmjjZe7zHvIDrq2iKW7PJ.jpg</image:loc>
+      <image:title>The Rookie Poster — AnixTV</image:title>
+      <image:caption>Starting over isn't easy, especially for small-town guy John Nolan who, after a life-altering incident, is pursuing his dream of being an LAPD officer. As the force's oldest...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/4057</loc>
+    <lastmod>2005-09-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tUtXfyVy54BY7eJnRtI8Xnmr1ZL.jpg</image:loc>
+      <image:title>Criminal Minds — TV Series on AnixTV</image:title>
+      <image:caption>An elite team of FBI profilers analyze the country's most twisted criminal minds, anticipating their next moves before they strike again. The Behavioral Analysis Unit's most...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/gigxjNnACiXAfrwoMox5WJFgc0I.jpg</image:loc>
+      <image:title>Criminal Minds Poster — AnixTV</image:title>
+      <image:caption>An elite team of FBI profilers analyze the country's most twisted criminal minds, anticipating their next moves before they strike again. The Behavioral Analysis Unit's most...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/91759</loc>
+    <lastmod>2017-02-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/dyFTt1a9ZpFdKE96kPlE9fQvXOJ.jpg</image:loc>
+      <image:title>Come Home Love: Lo and Behold — TV Series on AnixTV</image:title>
+      <image:caption>Hung Sue Gan starting from the bottom, established his own logistics company, which is now running smoothly. His only concern now are his three daughters. His eldest...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lgD4j9gUGmMckZpWWRJjorWqGVT.jpg</image:loc>
+      <image:title>Come Home Love: Lo and Behold Poster — AnixTV</image:title>
+      <image:caption>Hung Sue Gan starting from the bottom, established his own logistics company, which is now running smoothly. His only concern now are his three daughters. His eldest...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/764</loc>
+    <lastmod>1997-03-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/qVmgq1KXBp6BF2EqYPPaUG9iUGy.jpg</image:loc>
+      <image:title>Midsomer Murders — TV Series on AnixTV</image:title>
+      <image:caption>The peacefulness of the Midsomer community is shattered by violent crimes, suspects are placed under suspicion, and it is up to a veteran DCI and his young sergeant to...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/pz7tsWxe0TTdfJnWPjZAEnrSl5M.jpg</image:loc>
+      <image:title>Midsomer Murders Poster — AnixTV</image:title>
+      <image:caption>The peacefulness of the Midsomer community is shattered by violent crimes, suspects are placed under suspicion, and it is up to a veteran DCI and his young sergeant to...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/14610</loc>
+    <lastmod>1999-01-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/nG2im8JKKNB6dXg9ZmVTuiYqFJI.jpg</image:loc>
+      <image:title>Secret Lives — TV Series on AnixTV</image:title>
+      <image:caption>Salatut elämät (Secret Lives) is a Finnish television soap opera that premiered on MTV3 on 25 January 1999. The series' storylines follow the daily lives of several families...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/ugYAGyxwajuplDUUYT8Bzbj8eNR.jpg</image:loc>
+      <image:title>Secret Lives Poster — AnixTV</image:title>
+      <image:caption>Salatut elämät (Secret Lives) is a Finnish television soap opera that premiered on MTV3 on 25 January 1999. The series' storylines follow the daily lives of several families...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/27181</loc>
+    <lastmod>2006-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/qZ1odCAlNZhUIeLXZXU06JxRqjo.jpg</image:loc>
+      <image:title>Rote Rosen — TV Series on AnixTV</image:title>
+      <image:caption>Rote Rosen is a German telenovela produced by Studio Hamburg Serienwerft Lüneburg and broadcast by Das Erste since November 6, 2006. The show is a complex telenovela, who...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/swL2qUjGrChFyj14ExwA0pwWtzv.jpg</image:loc>
+      <image:title>Rote Rosen Poster — AnixTV</image:title>
+      <image:caption>Rote Rosen is a German telenovela produced by Studio Hamburg Serienwerft Lüneburg and broadcast by Das Erste since November 6, 2006. The show is a complex telenovela, who...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/32415</loc>
+    <lastmod>2010-11-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/2Ib8kvWa9gGhJrAfGlhIvbmtbWn.jpg</image:loc>
+      <image:title>Conan — TV Series on AnixTV</image:title>
+      <image:caption>A late night television talk show hosted by Conan O'Brien.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/oQxrvUhP3ycwnlxIrIMQ9Z3kleq.jpg</image:loc>
+      <image:title>Conan Poster — AnixTV</image:title>
+      <image:caption>A late night television talk show hosted by Conan O'Brien.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/37288</loc>
+    <lastmod>1992-07-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/aJlCBcmAE4xvLGR1xFMMB3rd1GI.jpg</image:loc>
+      <image:title>Morgenmagazin Poster — AnixTV</image:title>
+      <image:caption>Watch Morgenmagazin (TV Series) in HD on AnixTV.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/82873</loc>
+    <lastmod>2019-09-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/bk7QdAIUqkGpZO5GUX4AMB2AZIB.jpg</image:loc>
+      <image:title>The Kelly Clarkson Show — TV Series on AnixTV</image:title>
+      <image:caption>Kelly Clarkson presents the biggest newsmakers and names in film, television and music; as well as emerging new talent and everyday people who are beacons of hope in their...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/sBix25bie9UQFzbarN51DpFO5ky.jpg</image:loc>
+      <image:title>The Kelly Clarkson Show Poster — AnixTV</image:title>
+      <image:caption>Kelly Clarkson presents the biggest newsmakers and names in film, television and music; as well as emerging new talent and everyday people who are beacons of hope in their...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1433</loc>
+    <lastmod>2005-02-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/iLhBqngZEjmIqVpnAFCsNtfEf3Z.jpg</image:loc>
+      <image:title>American Dad! — TV Series on AnixTV</image:title>
+      <image:caption>The series focuses on an eccentric motley crew that is the Smith family and their three housemates: Father, husband, and breadwinner Stan Smith; his better half housewife,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/eb9sH2am9IUSQ8GhXTNAVoujk8W.jpg</image:loc>
+      <image:title>American Dad! Poster — AnixTV</image:title>
+      <image:caption>The series focuses on an eccentric motley crew that is the Smith family and their three housemates: Father, husband, and breadwinner Stan Smith; his better half housewife,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/14981</loc>
+    <lastmod>2005-01-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/m0bV3qBiJBBlpFaaKjwHo13MVjm.jpg</image:loc>
+      <image:title>The Late Late Show with Craig Ferguson — TV Series on AnixTV</image:title>
+      <image:caption>The Late Late Show with Craig Ferguson is an American late-night talk show hosted by Scottish American comedian Craig Ferguson, who is the third regular host of the Late...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/gGC7zSDgG0FY0MbM1pjfhTCWQBI.jpg</image:loc>
+      <image:title>The Late Late Show with Craig Ferguson Poster — AnixTV</image:title>
+      <image:caption>The Late Late Show with Craig Ferguson is an American late-night talk show hosted by Scottish American comedian Craig Ferguson, who is the third regular host of the Late...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1636</loc>
+    <lastmod>1964-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/q8fmM50In8xGVW0iYoENPa71kAA.jpg</image:loc>
+      <image:title>Top of the Pops — TV Series on AnixTV</image:title>
+      <image:caption>The biggest stars, the most iconic performances, the most outrageous outfits – it’s Britain’s number one pop show.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jjfTTjVYWyD6rGHVbnC44IrsJ7P.jpg</image:loc>
+      <image:title>Top of the Pops Poster — AnixTV</image:title>
+      <image:caption>The biggest stars, the most iconic performances, the most outrageous outfits – it’s Britain’s number one pop show.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1431</loc>
+    <lastmod>2000-10-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/cvlLBcQWpO9X21jDHhgPJnE2aVq.jpg</image:loc>
+      <image:title>CSI: Crime Scene Investigation — TV Series on AnixTV</image:title>
+      <image:caption>A Las Vegas team of forensic investigators are trained to solve criminal cases by scouring the crime scene, collecting irrefutable evidence and finding the missing pieces...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/i5hmoRjHNWady4AtAGICTUXknKH.jpg</image:loc>
+      <image:title>CSI: Crime Scene Investigation Poster — AnixTV</image:title>
+      <image:caption>A Las Vegas team of forensic investigators are trained to solve criminal cases by scouring the crime scene, collecting irrefutable evidence and finding the missing pieces...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/8590</loc>
+    <lastmod>2004-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/lqDlYLNA0RdMXDiz70lU8Ib1nwW.jpg</image:loc>
+      <image:title>Plus belle la vie — TV Series on AnixTV</image:title>
+      <image:caption>The daily lives of the inhabitants of "le Mistral", an imaginary neighbourhood in the Mediterranean port city of Marseille, where wealthy families cross paths with the less...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jmU8HlTDn87xmRqXagcL2swDr8I.jpg</image:loc>
+      <image:title>Plus belle la vie Poster — AnixTV</image:title>
+      <image:caption>The daily lives of the inhabitants of "le Mistral", an imaginary neighbourhood in the Mediterranean port city of Marseille, where wealthy families cross paths with the less...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/5092</loc>
+    <lastmod>2005-04-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/s2qJb1FLwp1Mse9lY08JqgMp0kw.jpg</image:loc>
+      <image:title>Infinite Challenge — TV Series on AnixTV</image:title>
+      <image:caption>Infinite Challenge has been reported as the first "Real-Variety" show in Korean television history. The program is largely unscripted, and follows a similar format of...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3ZIPTvMnzI5ThmdGeEYQFxJV5Sg.jpg</image:loc>
+      <image:title>Infinite Challenge Poster — AnixTV</image:title>
+      <image:caption>Infinite Challenge has been reported as the first "Real-Variety" show in Korean television history. The program is largely unscripted, and follows a similar format of...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/308</loc>
+    <lastmod>2003-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/i4vk5wn9seCC0Kb3cz1jrLXJ7yx.jpg</image:loc>
+      <image:title>Strawberries with Sugar — TV Series on AnixTV</image:title>
+      <image:caption>Across several generations, groups of young Portuguese people navigate school life and summer holidays while dealing with friendships, first loves, rivalries, family...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/uyzx0JkWOOF3Mfcq4uiuIr2Ykju.jpg</image:loc>
+      <image:title>Strawberries with Sugar Poster — AnixTV</image:title>
+      <image:caption>Across several generations, groups of young Portuguese people navigate school life and summer holidays while dealing with friendships, first loves, rivalries, family...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/39429</loc>
+    <lastmod>2009-04-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/gWTJDV0iRWkkiwlL5uXHQvRPbkk.jpg</image:loc>
+      <image:title>You Hee-yeol's Sketchbook — TV Series on AnixTV</image:title>
+      <image:caption>You Hee-yeol's Sketchbook is a Korean pop music program that is both a talk show and live music show. The host of this program is You Hee-yeol, also known as Toy, a one-man...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5zsoaVX483aJG90rJhlAup1VAXI.jpg</image:loc>
+      <image:title>You Hee-yeol's Sketchbook Poster — AnixTV</image:title>
+      <image:caption>You Hee-yeol's Sketchbook is a Korean pop music program that is both a talk show and live music show. The host of this program is You Hee-yeol, also known as Toy, a one-man...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1911</loc>
+    <lastmod>2005-09-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/aSye04zKzWtUP3U6Cl4bOXc5Ih9.jpg</image:loc>
+      <image:title>Bones — TV Series on AnixTV</image:title>
+      <image:caption>Dr. Temperance Brennan and her colleagues at the Jeffersonian's Medico-Legal Lab assist Special Agent Seeley Booth with murder investigations when the remains are so badly...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/eyTu5c8LniVciRZIOSHTvvkkgJa.jpg</image:loc>
+      <image:title>Bones Poster — AnixTV</image:title>
+      <image:caption>Dr. Temperance Brennan and her colleagues at the Jeffersonian's Medico-Legal Lab assist Special Agent Seeley Booth with murder investigations when the remains are so badly...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/19530</loc>
+    <lastmod>1988-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/luUTaPpTBM8BjP4wgCLxNIPkx6k.jpg</image:loc>
+      <image:title>Pili — TV Series on AnixTV</image:title>
+      <image:caption>Pili is a puppet show from Taiwan. It is made by Pili International Multimedia. The TV series started in 1985, and it still continues today. It is one of the most popular TV...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/sBVfyRYPmKSARRTodsTbwHqgcRA.jpg</image:loc>
+      <image:title>Pili Poster — AnixTV</image:title>
+      <image:caption>Pili is a puppet show from Taiwan. It is made by Pili International Multimedia. The TV series started in 1985, and it still continues today. It is one of the most popular TV...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/4385</loc>
+    <lastmod>2005-10-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/Ajku4m7jbMpCTEPr794Imv19mCA.jpg</image:loc>
+      <image:title>The Colbert Report — TV Series on AnixTV</image:title>
+      <image:caption>The Colbert Report is an American satirical late night television program. It stars political humorist Stephen Colbert, a former correspondent for The Daily Show with Jon...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/pn2CVXjOlR8kY5MgOTJjZ71IM0Q.jpg</image:loc>
+      <image:title>The Colbert Report Poster — AnixTV</image:title>
+      <image:caption>The Colbert Report is an American satirical late night television program. It stars political humorist Stephen Colbert, a former correspondent for The Daily Show with Jon...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2316</loc>
+    <lastmod>2005-03-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/bY2J2Jq8rSrKm5xCFtzYzqFh44o.jpg</image:loc>
+      <image:title>The Office — TV Series on AnixTV</image:title>
+      <image:caption>The everyday lives of office employees in the Scranton, Pennsylvania branch of the fictional Dunder Mifflin Paper Company.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/dg9e5fPRRId8PoBE0F6jl5y85Eu.jpg</image:loc>
+      <image:title>The Office Poster — AnixTV</image:title>
+      <image:caption>The everyday lives of office employees in the Scranton, Pennsylvania branch of the fictional Dunder Mifflin Paper Company.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/23915</loc>
+    <lastmod>2008-06-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/qJnjJXBLgG4tummCm792nvNz7u1.jpg</image:loc>
+      <image:title>Markus Lanz — TV Series on AnixTV</image:title>
+      <image:caption>TV presenter Markus Lanz invites prominent guests and experts from all areas of public life to his colourful talk show. As a rule, there are four guests, introduced...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/tr4cLn4ecRASV0SPM9FRv0AJOQF.jpg</image:loc>
+      <image:title>Markus Lanz Poster — AnixTV</image:title>
+      <image:caption>TV presenter Markus Lanz invites prominent guests and experts from all areas of public life to his colourful talk show. As a rule, there are four guests, introduced...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1405</loc>
+    <lastmod>2006-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/nS5ZSmrX92lu1GYAlXZye1mkDfd.jpg</image:loc>
+      <image:title>Dexter — TV Series on AnixTV</image:title>
+      <image:caption>Dexter Morgan, a blood spatter pattern analyst for the Miami Metro Police also leads a secret life as a serial killer, hunting down criminals who have slipped through the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/i8ORB1biusVy703lGxUi5Rle6zA.jpg</image:loc>
+      <image:title>Dexter Poster — AnixTV</image:title>
+      <image:caption>Dexter Morgan, a blood spatter pattern analyst for the Miami Metro Police also leads a secret life as a serial killer, hunting down criminals who have slipped through the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/79917</loc>
+    <lastmod>2013-08-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/wNzhjVcigBJx3dATrlEmaoKbRpx.jpg</image:loc>
+      <image:title>Bares für Rares — TV Series on AnixTV</image:title>
+      <image:caption>In the show, selected applicants each present a curiosity, rarity or antique they have brought with them. Once they have received their expertise, they will have the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/j9SzcU00nl64FdgLs4otaHBfRkj.jpg</image:loc>
+      <image:title>Bares für Rares Poster — AnixTV</image:title>
+      <image:caption>In the show, selected applicants each present a curiosity, rarity or antique they have brought with them. Once they have received their expertise, they will have the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/310818</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/mNff4Cv49lmJRBqZNAOpWbPUjCw.jpg</image:loc>
+      <image:title>Yunchu's Vengeance — TV Series on AnixTV</image:title>
+      <image:caption>After being betrayed and killed in her first life, noblewoman Yun Chu is given a second chance and returns with a cold, calculated resolve. Using wit and subtle...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/w7ESXIZRr53e09X9uJ6QugUk6it.jpg</image:loc>
+      <image:title>Yunchu's Vengeance Poster — AnixTV</image:title>
+      <image:caption>After being betrayed and killed in her first life, noblewoman Yun Chu is given a second chance and returns with a cold, calculated resolve. Using wit and subtle...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1396</loc>
+    <lastmod>2008-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg</image:loc>
+      <image:title>Breaking Bad — TV Series on AnixTV</image:title>
+      <image:caption>Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg</image:loc>
+      <image:title>Breaking Bad Poster — AnixTV</image:title>
+      <image:caption>Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/16656</loc>
+    <lastmod>1962-06-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/hdlpSh7NstYZSVmuoeVENJdNaLR.jpg</image:loc>
+      <image:title>Fuse — TV Series on AnixTV</image:title>
+      <image:caption>Fitil is a popular Soviet/Russian television satirical/comedy short film series which ran for about 500 episodes. Some of the episodes were aimed at children, and were...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/dBgJKqZnmfARnN8bkaA7elWjhz9.jpg</image:loc>
+      <image:title>Fuse Poster — AnixTV</image:title>
+      <image:caption>Fitil is a popular Soviet/Russian television satirical/comedy short film series which ran for about 500 episodes. Some of the episodes were aimed at children, and were...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/44217</loc>
+    <lastmod>2013-03-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/13kblIK8DnxMurcRDkeyy2sGR7v.jpg</image:loc>
+      <image:title>Vikings — TV Series on AnixTV</image:title>
+      <image:caption>The adventures of Ragnar Lothbrok, the greatest hero of his age. The series tells the sagas of Ragnar's band of Viking brothers and his family, as he rises to become King of...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/bQLrHIRNEkE3PdIWQrZHynQZazu.jpg</image:loc>
+      <image:title>Vikings Poster — AnixTV</image:title>
+      <image:caption>The adventures of Ragnar Lothbrok, the greatest hero of his age. The series tells the sagas of Ragnar's band of Viking brothers and his family, as he rises to become King of...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1421</loc>
+    <lastmod>2009-09-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/nO7EzksrBzlNpAg5rgv8HzaBIkx.jpg</image:loc>
+      <image:title>Modern Family — TV Series on AnixTV</image:title>
+      <image:caption>The Pritchett-Dunphy-Tucker clan is a wonderfully large and blended family. They give us an honest and often hilarious look into the sometimes warm, sometimes twisted,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/klL4yhwiU8aF4AuF5dCfJA9sRnS.jpg</image:loc>
+      <image:title>Modern Family Poster — AnixTV</image:title>
+      <image:caption>The Pritchett-Dunphy-Tucker clan is a wonderfully large and blended family. They give us an honest and often hilarious look into the sometimes warm, sometimes twisted,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/15844</loc>
+    <lastmod>1995-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/w6SFPNZJScvO47QjGyFlaUvriKX.jpg</image:loc>
+      <image:title>A Kindred Spirit — TV Series on AnixTV</image:title>
+      <image:caption>A Kindred Spirit was a television drama series that was broadcast on TVB Jade in Hong Kong from 15 May 1995 to 13 November 1999. It is one of the longest running drama shows...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/fpOAhBePSowxPsRUUT0ov9tMXwc.jpg</image:loc>
+      <image:title>A Kindred Spirit Poster — AnixTV</image:title>
+      <image:caption>A Kindred Spirit was a television drama series that was broadcast on TVB Jade in Hong Kong from 15 May 1995 to 13 November 1999. It is one of the longest running drama shows...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65278</loc>
+    <lastmod>1998-02-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/eXySrZkDWeOel45DlXTcSWiM6NH.jpg</image:loc>
+      <image:title>Inkigayo — TV Series on AnixTV</image:title>
+      <image:caption>The program is a weekly music show that features and introduces viewers to the most popular artists in Korea. Every week, they ask viewers to vote and select the most...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/hvY5NH73JRvfJI714MF6Ja4TM3.jpg</image:loc>
+      <image:title>Inkigayo Poster — AnixTV</image:title>
+      <image:caption>The program is a weekly music show that features and introduces viewers to the most popular artists in Korea. Every week, they ask viewers to vote and select the most...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/9912</loc>
+    <lastmod>1999-07-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/pNaBRxBaPGNYWSYeh3nnxvHsufM.jpg</image:loc>
+      <image:title>Passions — TV Series on AnixTV</image:title>
+      <image:caption>Passions is an American television soap opera which aired on NBC from July 5, 1999 to September 7, 2007 and on The 101 Network from September 17, 2007 to August 7, 2008....</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/oSC2G5Git9MSPmiAOmE8cZwlR75.jpg</image:loc>
+      <image:title>Passions Poster — AnixTV</image:title>
+      <image:caption>Passions is an American television soap opera which aired on NBC from July 5, 1999 to September 7, 2007 and on The 101 Network from September 17, 2007 to August 7, 2008....</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/46831</loc>
+    <lastmod>2012-09-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ucsg6ywfOf0u21sM54orBcXGjGs.jpg</image:loc>
+      <image:title>Government Job — TV Series on AnixTV</image:title>
+      <image:caption>The backbone of the "Državni Posao (Government Job)" are satirical talks between the three actors, the comments are reminiscent of the "stand-up" form. These are short,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/sceVlRK5RvnU1qjNipyWDHQXB7x.jpg</image:loc>
+      <image:title>Government Job Poster — AnixTV</image:title>
+      <image:caption>The backbone of the "Državni Posao (Government Job)" are satirical talks between the three actors, the comments are reminiscent of the "stand-up" form. These are short,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/44984</loc>
+    <lastmod>1991-09-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/3qoErDEO5T9LhCSOW4VmF5w6CBF.jpg</image:loc>
+      <image:title>The Shine — TV Series on AnixTV</image:title>
+      <image:caption>Lampsi is one of the most popular series on Greek television. It was broadcast for more than 14 years by the Greek television station ANT1 nearly every day. This TV series...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/9DLOHcXTDFQykCPqqWYcdp6f57Y.jpg</image:loc>
+      <image:title>The Shine Poster — AnixTV</image:title>
+      <image:caption>Lampsi is one of the most popular series on Greek television. It was broadcast for more than 14 years by the Greek television station ANT1 nearly every day. This TV series...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/10536</loc>
+    <lastmod>1961-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/wW9TkEkmiDD6XAfiBQ07kL7KK8x.jpg</image:loc>
+      <image:title>The Mike Douglas Show — TV Series on AnixTV</image:title>
+      <image:caption>The Mike Douglas Show is an American daytime television talk show hosted by Mike Douglas that originally aired only in the Cleveland area during much of its first two years...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/qNk97cbF3dZyhkfIcJhjFDD64sM.jpg</image:loc>
+      <image:title>The Mike Douglas Show Poster — AnixTV</image:title>
+      <image:caption>The Mike Douglas Show is an American daytime television talk show hosted by Mike Douglas that originally aired only in the Cleveland area during much of its first two years...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/52910</loc>
+    <lastmod>2011-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/sgE2evtpaP5b9tavrgYCy2nKYLT.jpg</image:loc>
+      <image:title>Law of the Jungle — TV Series on AnixTV</image:title>
+      <image:caption>Law of the Jungle is a hybrid reality show combining elements of drama and documentary. The show is hosted by comedian Kim Byung Man, and each episode invites various...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/zgMOq3H27nYikqjykeXCIIFRbjK.jpg</image:loc>
+      <image:title>Law of the Jungle Poster — AnixTV</image:title>
+      <image:caption>Law of the Jungle is a hybrid reality show combining elements of drama and documentary. The show is hosted by comedian Kim Byung Man, and each episode invites various...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/80318</loc>
+    <lastmod>2001-01-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/gaDoBxJXVQ32nU9Rp9DotShZcEC.jpg</image:loc>
+      <image:title>CentoVetrine — TV Series on AnixTV</image:title>
+      <image:caption>The series tells the stories of some of the characters who work or are related to an imaginary shopping center Centovetrine, located in the center of Turin. There are many...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/25v6iDGmIpyG3zndfYdt4KfQgQ9.jpg</image:loc>
+      <image:title>CentoVetrine Poster — AnixTV</image:title>
+      <image:caption>The series tells the stories of some of the characters who work or are related to an imaginary shopping center Centovetrine, located in the center of Turin. There are many...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/12415</loc>
+    <lastmod>1992-04-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/9daf0KXr3xUkMt2NCI0ZhDIZJEa.jpg</image:loc>
+      <image:title>Egoli: Place of Gold — TV Series on AnixTV</image:title>
+      <image:caption>A South African television soap opera created by Franz Marx which revolves around the daily ups, downs, trials and tribulations of a handful of families in and around...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/l8ivo9sEkKrLYRsNeyaVmAbH0eg.jpg</image:loc>
+      <image:title>Egoli: Place of Gold Poster — AnixTV</image:title>
+      <image:caption>A South African television soap opera created by Franz Marx which revolves around the daily ups, downs, trials and tribulations of a handful of families in and around...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/108978</loc>
+    <lastmod>2022-02-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/pF0qkRsrHkdYadPWY9AMeFZfcwk.jpg</image:loc>
+      <image:title>Reacher — TV Series on AnixTV</image:title>
+      <image:caption>Jack Reacher, a veteran military police investigator, has just recently entered civilian life. Reacher is a drifter, carrying no phone and the barest of essentials as he...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/f1VCQIG2iCyOookdgOzwtUpwWC0.jpg</image:loc>
+      <image:title>Reacher Poster — AnixTV</image:title>
+      <image:caption>Jack Reacher, a veteran military police investigator, has just recently entered civilian life. Reacher is a drifter, carrying no phone and the barest of essentials as he...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2221</loc>
+    <lastmod>1997-08-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tHZsAFdtNsKNxE58jopl9Eh4f7a.jpg</image:loc>
+      <image:title>The View — TV Series on AnixTV</image:title>
+      <image:caption>ABC Daytime's morning chatfest, currently featuring Whoopi Goldberg, Joy Behar, Sunny Hostin, Sara Haines, Alyssa Farah Griffin, and Ana Navarro discussing the most exciting...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/pEUNIxCMh2jFjUj7u09f4O5CcR4.jpg</image:loc>
+      <image:title>The View Poster — AnixTV</image:title>
+      <image:caption>ABC Daytime's morning chatfest, currently featuring Whoopi Goldberg, Joy Behar, Sunny Hostin, Sara Haines, Alyssa Farah Griffin, and Ana Navarro discussing the most exciting...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/57243</loc>
+    <lastmod>2005-03-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/vcFW09U4834DyFOeRZpsx9x1D3S.jpg</image:loc>
+      <image:title>Doctor Who — TV Series on AnixTV</image:title>
+      <image:caption>The Doctor is a Time Lord: a 900 year old alien with 2 hearts, part of a gifted civilization who mastered time travel. The Doctor saves planets for a living—more of a hobby...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lHfmc6d8pOVFrD0eOKPiDbjeucG.jpg</image:loc>
+      <image:title>Doctor Who Poster — AnixTV</image:title>
+      <image:caption>The Doctor is a Time Lord: a 900 year old alien with 2 hearts, part of a gifted civilization who mastered time travel. The Doctor saves planets for a living—more of a hobby...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1668</loc>
+    <lastmod>1994-09-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/l0qVZIpXtIo7km9u5Yqh0nKPOr5.jpg</image:loc>
+      <image:title>Friends — TV Series on AnixTV</image:title>
+      <image:caption>Six young people from New York City, on their own and struggling to survive in the real world, find the companionship, comfort and support they get from each other to be the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg</image:loc>
+      <image:title>Friends Poster — AnixTV</image:title>
+      <image:caption>Six young people from New York City, on their own and struggling to survive in the real world, find the companionship, comfort and support they get from each other to be the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/3091</loc>
+    <lastmod>1997-03-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/oVzzgkPAf9eN4NNGFcZ5amk8NZF.jpg</image:loc>
+      <image:title>Family Affairs Poster — AnixTV</image:title>
+      <image:caption>Focuses on the lives of residents in the fictional London suburb of Charnham.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/502</loc>
+    <lastmod>1969-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tNi2aJPdCKfielGYzIi3IKxStz9.jpg</image:loc>
+      <image:title>Sesame Street — TV Series on AnixTV</image:title>
+      <image:caption>On a special inner city street, the inhabitants—human and muppet—teach preschoolers basic educational and social concepts using comedy, cartoons, games, and songs.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/14k9BfZ2p4rQBMeJ5crKTfUZVwD.jpg</image:loc>
+      <image:title>Sesame Street Poster — AnixTV</image:title>
+      <image:caption>On a special inner city street, the inhabitants—human and muppet—teach preschoolers basic educational and social concepts using comedy, cartoons, games, and songs.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2190</loc>
+    <lastmod>1997-08-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/3UviYOlhn8EgXMBuiT6MnUuo1w9.jpg</image:loc>
+      <image:title>South Park — TV Series on AnixTV</image:title>
+      <image:caption>Follow the misadventures of four irreverent grade-schoolers in the quiet, dysfunctional town of South Park, Colorado.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/k7n2EVge7G77eMr3brztRGG1fFU.jpg</image:loc>
+      <image:title>South Park Poster — AnixTV</image:title>
+      <image:caption>Follow the misadventures of four irreverent grade-schoolers in the quiet, dysfunctional town of South Park, Colorado.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/221468</loc>
+    <lastmod>1998-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/vHwgcxGQH8KpgTL4KEV4eG2IAn8.jpg</image:loc>
+      <image:title>Hollywood Squares Poster — AnixTV</image:title>
+      <image:caption>On September 14, 1998, a Hollywood Squares revival debuted with Tom Bergeron as its host. In addition to her production duties, Whoopi Goldberg served as the permanent...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/66046</loc>
+    <lastmod>2015-04-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/xDXaptzkHFHGyQ2QGZ3aGnEE1dK.jpg</image:loc>
+      <image:title>Mystery Music Show: King of Mask Singer — TV Series on AnixTV</image:title>
+      <image:caption>Competitors are given elaborate masks to wear in order to conceal their identity, thus removing factors such as popularity, career and age that could lead to prejudiced...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/vlnAfmirzYx1TSxXuaPhHjkPPmK.jpg</image:loc>
+      <image:title>Mystery Music Show: King of Mask Singer Poster — AnixTV</image:title>
+      <image:caption>Competitors are given elaborate masks to wear in order to conceal their identity, thus removing factors such as popularity, career and age that could lead to prejudiced...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/40663</loc>
+    <lastmod>2002-10-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/xkRI8RfjnMTDn8d9otLYneMzsJx.jpg</image:loc>
+      <image:title>AIBOU: Tokyo Detective Duo — TV Series on AnixTV</image:title>
+      <image:caption>Detective Ukyo Sugishita confronts crime on the basis of his own convictions. He has a partner that works for him in the Special Task Unit. For the first 7 seasons, Ukyo’s...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/8u8rCCeuBufMQ1VlGX0lruhDaPR.jpg</image:loc>
+      <image:title>AIBOU: Tokyo Detective Duo Poster — AnixTV</image:title>
+      <image:caption>Detective Ukyo Sugishita confronts crime on the basis of his own convictions. He has a partner that works for him in the Special Task Unit. For the first 7 seasons, Ukyo’s...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/121</loc>
+    <lastmod>1963-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/8VWgyQjExeMgeg6Qzv6agduMU1A.jpg</image:loc>
+      <image:title>Doctor Who — TV Series on AnixTV</image:title>
+      <image:caption>The adventures of The Doctor, a time-traveling humanoid alien known as a Time Lord. He explores the universe in his TARDIS, a sentient time-traveling spaceship. Its exterior...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xinqAmYrZ1TEwowcQhgTkZVtVE0.jpg</image:loc>
+      <image:title>Doctor Who Poster — AnixTV</image:title>
+      <image:caption>The adventures of The Doctor, a time-traveling humanoid alien known as a Time Lord. He explores the universe in his TARDIS, a sentient time-traveling spaceship. Its exterior...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2883</loc>
+    <lastmod>1966-06-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/fmFsm4dq02k2Xxs7M887unPAiXd.jpg</image:loc>
+      <image:title>Dark Shadows — TV Series on AnixTV</image:title>
+      <image:caption>Dark Shadows is an American gothic soap opera that originally aired weekdays on the ABC television network, from June 27, 1966, to April 2, 1971. The show was created by Dan...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/eRtnI7qTJIiPUmlY3J8TTM3jlT7.jpg</image:loc>
+      <image:title>Dark Shadows Poster — AnixTV</image:title>
+      <image:caption>Dark Shadows is an American gothic soap opera that originally aired weekdays on the ABC television network, from June 27, 1966, to April 2, 1971. The show was created by Dan...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/57532</loc>
+    <lastmod>2013-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/7OrV2aAH5Yp7hA9zCCvUloLvZtl.jpg</image:loc>
+      <image:title>PAW Patrol — TV Series on AnixTV</image:title>
+      <image:caption>Marshall, Rocky, Rubble, Zuma and Skye are doing their best to protect the people of their town. Led by Ryder, a tech-savvy 10-year-old boy, each of them is equipped with...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/8HXkgUBO5OF8ZK9XbY69RM4S5rv.jpg</image:loc>
+      <image:title>PAW Patrol Poster — AnixTV</image:title>
+      <image:caption>Marshall, Rocky, Rubble, Zuma and Skye are doing their best to protect the people of their town. Led by Ryder, a tech-savvy 10-year-old boy, each of them is equipped with...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/50895</loc>
+    <lastmod>2005-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/dgRGG6x56500Bd1n9KdkVpVgnkg.jpg</image:loc>
+      <image:title>Ordinace v růžové zahradě — TV Series on AnixTV</image:title>
+      <image:caption>Ordinace v růžové zahradě je původní český televizní seriál z lékařského prostředí, který vysílá televize Nova. Seriál se začal vysílat 6. září 2005. Nejprve vyprávěl...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lI0YdSKZXWG5DHcjpgILH9IqyZE.jpg</image:loc>
+      <image:title>Ordinace v růžové zahradě Poster — AnixTV</image:title>
+      <image:caption>Ordinace v růžové zahradě je původní český televizní seriál z lékařského prostředí, který vysílá televize Nova. Seriál se začal vysílat 6. září 2005. Nejprve vyprávěl...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/4419</loc>
+    <lastmod>2003-02-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/njEGYHyq58q94ZPJlSGs6bGrepv.jpg</image:loc>
+      <image:title>Real Time with Bill Maher — TV Series on AnixTV</image:title>
+      <image:caption>Each week Bill Maher surrounds himself with a panel of guests which include politicians, actors, comedians, musicians and the like to discuss what's going on in the world.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/pbpoLLp4kvnYVfnEGiEhagpJuVZ.jpg</image:loc>
+      <image:title>Real Time with Bill Maher Poster — AnixTV</image:title>
+      <image:caption>Each week Bill Maher surrounds himself with a panel of guests which include politicians, actors, comedians, musicians and the like to discuss what's going on in the world.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/62223</loc>
+    <lastmod>2015-03-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/amtOltTVcK9vQtL1iQS6p3LBi05.jpg</image:loc>
+      <image:title>The Late Late Show with James Corden — TV Series on AnixTV</image:title>
+      <image:caption>Once Craig Ferguson retires, James Corden will be taking over The Late Late Show. The show is a late night talk show that interviews celebrities and has its own bits. And of...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/qPmVoG8G9tc1nN8ZwGV2zYcknit.jpg</image:loc>
+      <image:title>The Late Late Show with James Corden Poster — AnixTV</image:title>
+      <image:caption>Once Craig Ferguson retires, James Corden will be taking over The Late Late Show. The show is a late night talk show that interviews celebrities and has its own bits. And of...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65334</loc>
+    <lastmod>2015-10-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/lH22EnM0ofC7GsVGU8dAA2RXV1c.jpg</image:loc>
+      <image:title>Miraculous: Tales of Ladybug &amp; Cat Noir — TV Series on AnixTV</image:title>
+      <image:caption>Marinette and Adrien, two Parisian teenagers, are entrusted with powerful jewels in order to transform into superheroes Ladybug and Cat Noir. But neither hero knows the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/acrtAy8gmxcsEvrDP09MpMSCeDZ.jpg</image:loc>
+      <image:title>Miraculous: Tales of Ladybug &amp; Cat Noir Poster — AnixTV</image:title>
+      <image:caption>Marinette and Adrien, two Parisian teenagers, are entrusted with powerful jewels in order to transform into superheroes Ladybug and Cat Noir. But neither hero knows the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/114863</loc>
+    <lastmod>2011-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/o6KKirdK4WyXfnSTd3QRzHcZJat.jpg</image:loc>
+      <image:title>Mentiras verdaderas — TV Series on AnixTV</image:title>
+      <image:caption>Daily interviews discussing the guest's personal lives and national contingency.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lBm5uxFGU40Hz7wztTAcsvh6Ng9.jpg</image:loc>
+      <image:title>Mentiras verdaderas Poster — AnixTV</image:title>
+      <image:caption>Daily interviews discussing the guest's personal lives and national contingency.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1400</loc>
+    <lastmod>1989-07-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tMRdEsMg9MyXAkcufK9YJEeIaNW.jpg</image:loc>
+      <image:title>Seinfeld — TV Series on AnixTV</image:title>
+      <image:caption>A stand-up comedian and his three offbeat friends weather the pitfalls and payoffs of life in New York City in the '90s. It's a show about nothing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg</image:loc>
+      <image:title>Seinfeld Poster — AnixTV</image:title>
+      <image:caption>A stand-up comedian and his three offbeat friends weather the pitfalls and payoffs of life in New York City in the '90s. It's a show about nothing.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/276161</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/sGitHICLzIQQBiwE67lZLy6W67u.jpg</image:loc>
+      <image:title>Teach You a Lesson — TV Series on AnixTV</image:title>
+      <image:caption>An inspector from the Educational Rights Protection Bureau (ERPB) who is authorized by the government to use physical intervention and unconventional methods to discipline...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/fMECSPrTmRClSViMsXFYmiYIcWP.jpg</image:loc>
+      <image:title>Teach You a Lesson Poster — AnixTV</image:title>
+      <image:caption>An inspector from the Educational Rights Protection Bureau (ERPB) who is authorized by the government to use physical intervention and unconventional methods to discipline...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/299167</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ewlmL0nxo2lLqBj69upgp2gjHpV.jpg</image:loc>
+      <image:title>Dutton Ranch — TV Series on AnixTV</image:title>
+      <image:caption>Rip Wheeler and Beth Dutton gamble everything on a new life in South Texas, but the promise of building a future far from the ghosts of Yellowstone quickly collides with...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xsiecCxd8lkcAluw0wWwbW5CwSv.jpg</image:loc>
+      <image:title>Dutton Ranch Poster — AnixTV</image:title>
+      <image:caption>Rip Wheeler and Beth Dutton gamble everything on a new life in South Texas, but the promise of building a future far from the ghosts of Yellowstone quickly collides with...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/278573</loc>
+    <lastmod>2026-04-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/6ekykPwvAywJRjFEnUoCFWTO9O3.jpg</image:loc>
+      <image:title>Perfect Crown — TV Series on AnixTV</image:title>
+      <image:caption>In 21st-century Korea under a constitutional monarchy, a chaebol heiress with everything but status tries to take control of her future after crossing paths with a lonely...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/ocXkHSslrSWMz2ZJGl5MjF6dQr3.jpg</image:loc>
+      <image:title>Perfect Crown Poster — AnixTV</image:title>
+      <image:caption>In 21st-century Korea under a constitutional monarchy, a chaebol heiress with everything but status tries to take control of her future after crossing paths with a lonely...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/229544</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zoa11EvyuasC3j7PmH1QGftrSvf.jpg</image:loc>
+      <image:title>Among Us — TV Series on AnixTV</image:title>
+      <image:caption>Eccentric, monochromatic crewmates of a ship transporting junk across the galaxy must root out an Impostor in their midst before they fall victim to its villainous designs.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/ourBbG4B1dAjfFUCzuUYEZpR101.jpg</image:loc>
+      <image:title>Among Us Poster — AnixTV</image:title>
+      <image:caption>Eccentric, monochromatic crewmates of a ship transporting junk across the galaxy must root out an Impostor in their midst before they fall victim to its villainous designs.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/214999</loc>
+    <lastmod>2023-04-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zOZqdv7UTc2sP2Tu5Cxj8j1M2r8.jpg</image:loc>
+      <image:title>The Good Bad Mother — TV Series on AnixTV</image:title>
+      <image:caption>A tragic accident leaves an ambitious prosecutor with the mind of a child – forcing him and his mother to embark on a journey to heal their relationship.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/m3xAWhl5Au7EYm6d2EQ26lPjuQF.jpg</image:loc>
+      <image:title>The Good Bad Mother Poster — AnixTV</image:title>
+      <image:caption>A tragic accident leaves an ambitious prosecutor with the mind of a child – forcing him and his mother to embark on a journey to heal their relationship.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/279246</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg</image:loc>
+      <image:title>The Remarried Empress — TV Series on AnixTV</image:title>
+      <image:caption>Beloved Empress Navier rules the Eastern Empire alongside Emperor Sovieshu. But when Sovieshu falls for a runaway slave and demands a divorce, Navier will agree on one...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3x6c9ybt0762idyzIifUZeTD5MZ.jpg</image:loc>
+      <image:title>The Remarried Empress Poster — AnixTV</image:title>
+      <image:caption>Beloved Empress Navier rules the Eastern Empire alongside Emperor Sovieshu. But when Sovieshu falls for a runaway slave and demands a divorce, Navier will agree on one...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/273240</loc>
+    <lastmod>2026-05-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/cdD0InWMH4e6AxceQs93fQRYsfO.jpg</image:loc>
+      <image:title>Off Campus — TV Series on AnixTV</image:title>
+      <image:caption>Hannah Wells tutors hockey captain Garrett Graham to win over her crush. Their deal becomes real connection as they face their pasts. Friends Logan, Dean, Tucker, and Allie...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/tcPc5ZMBO4y2BtCJMe3o2nwZb2B.jpg</image:loc>
+      <image:title>Off Campus Poster — AnixTV</image:title>
+      <image:caption>Hannah Wells tutors hockey captain Garrett Graham to win over her crush. Their deal becomes real connection as they face their pasts. Friends Logan, Dean, Tucker, and Allie...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/259666</loc>
+    <lastmod>2024-08-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/398I0eYBCuLdsvqYNmFRHbZeUoE.jpg</image:loc>
+      <image:title>No One Will Miss Us — TV Series on AnixTV</image:title>
+      <image:caption>It's the '90s, and five losers run an illegal business at their high school. They sell homework and assignments to their classmates. The advantage is that no one ever...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jMWihiG2mY8RLJNEe1fehtQn3o6.jpg</image:loc>
+      <image:title>No One Will Miss Us Poster — AnixTV</image:title>
+      <image:caption>It's the '90s, and five losers run an illegal business at their high school. They sell homework and assignments to their classmates. The advantage is that no one ever...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/219246</loc>
+    <lastmod>2025-03-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/a9qlroMOHewiDsUR93PYMVfpbF5.jpg</image:loc>
+      <image:title>When Life Gives You Tangerines — TV Series on AnixTV</image:title>
+      <image:caption>In Jeju, a spirited girl and a steadfast boy's island story blossoms into a lifelong tale of setbacks and triumphs — proving love endures across time.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/1VC3sEFxYXYDqQUCAnvWfUsYg1s.jpg</image:loc>
+      <image:title>When Life Gives You Tangerines Poster — AnixTV</image:title>
+      <image:caption>In Jeju, a spirited girl and a steadfast boy's island story blossoms into a lifelong tale of setbacks and triumphs — proving love endures across time.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/246</loc>
+    <lastmod>2005-02-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/kU98MbVVgi72wzceyrEbClZmMFe.jpg</image:loc>
+      <image:title>Avatar: The Last Airbender — TV Series on AnixTV</image:title>
+      <image:caption>In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/yaGt4GIutpbXHsv48tWceWg6s56.jpg</image:loc>
+      <image:title>Avatar: The Last Airbender Poster — AnixTV</image:title>
+      <image:caption>In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/245026</loc>
+    <lastmod>2024-10-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/TxicZcsiP9VHYXMYHm4IEHnwv9.jpg</image:loc>
+      <image:title>Wizards Beyond Waverly Place — TV Series on AnixTV</image:title>
+      <image:caption>Justin Russo has chosen to lead a normal, mortal life with his family, Giada, Roman and Milo. But when Justin's sister Alex brings Billie to his home seeking help, Justin...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5hrBpjFzIqmN9k7QxEC610gwZGw.jpg</image:loc>
+      <image:title>Wizards Beyond Waverly Place Poster — AnixTV</image:title>
+      <image:caption>Justin Russo has chosen to lead a normal, mortal life with his family, Giada, Roman and Milo. But when Justin's sister Alex brings Billie to his home seeking help, Justin...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/322430</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/hGCQ0tsJMpKjfrnCyYY0kMY2kY1.jpg</image:loc>
+      <image:title>The Polygamist — TV Series on AnixTV</image:title>
+      <image:caption>Social media darling, Joyce, is the picture of marital perfection — until her cheating husband's conquests ignite a scandalous emotional meltdown.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/vamznpYBCI9n7VhrI3mxuzff7XP.jpg</image:loc>
+      <image:title>The Polygamist Poster — AnixTV</image:title>
+      <image:caption>Social media darling, Joyce, is the picture of marital perfection — until her cheating husband's conquests ignite a scandalous emotional meltdown.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/284833</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/t2KFGH07Al4XuIZLHRlF1Hj9IJB.jpg</image:loc>
+      <image:title>Avatar: Seven Havens — TV Series on AnixTV</image:title>
+      <image:caption>In a world shattered by a devastating cataclysm, a young Earthbender discovers she's the new Avatar after Korra. But in this dangerous era, that title marks her as...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/u62d0BPqsdv2TUDifcMmoePbHPL.jpg</image:loc>
+      <image:title>Avatar: Seven Havens Poster — AnixTV</image:title>
+      <image:caption>In a world shattered by a devastating cataclysm, a young Earthbender discovers she's the new Avatar after Korra. But in this dangerous era, that title marks her as...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/94605</loc>
+    <lastmod>2021-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/5cvnxEHT3e39DvT6ARw4GNCFrB0.jpg</image:loc>
+      <image:title>Arcane — TV Series on AnixTV</image:title>
+      <image:caption>Amid the stark discord of twin cities Piltover and Zaun, two sisters fight on rival sides of a war between magic technologies and clashing convictions.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg</image:loc>
+      <image:title>Arcane Poster — AnixTV</image:title>
+      <image:caption>Amid the stark discord of twin cities Piltover and Zaun, two sisters fight on rival sides of a war between magic technologies and clashing convictions.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/87108</loc>
+    <lastmod>2019-05-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/900tHlUYUkp7Ol04XFSoAaEIXcT.jpg</image:loc>
+      <image:title>Chernobyl — TV Series on AnixTV</image:title>
+      <image:caption>The true story of one of the worst man-made catastrophes in history: the catastrophic nuclear accident at Chernobyl. A tale of the brave men and women who sacrificed to save...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg</image:loc>
+      <image:title>Chernobyl Poster — AnixTV</image:title>
+      <image:caption>The true story of one of the worst man-made catastrophes in history: the catastrophic nuclear accident at Chernobyl. A tale of the brave men and women who sacrificed to save...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/64010</loc>
+    <lastmod>2015-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/wgmikRStgBbrzjxFVe5rhFlpL2R.jpg</image:loc>
+      <image:title>Reply 1988 — TV Series on AnixTV</image:title>
+      <image:caption>Take a nostalgic trip back to the late 1980s through the lives of five families and their five teenage kids living in a small neighbourhood in Seoul.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/655MownSWwplhvVlXERRJ4OSOG2.jpg</image:loc>
+      <image:title>Reply 1988 Poster — AnixTV</image:title>
+      <image:caption>Take a nostalgic trip back to the late 1980s through the lives of five families and their five teenage kids living in a small neighbourhood in Seoul.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/60059</loc>
+    <lastmod>2015-02-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rfxryDIv8huejujg4JueDJx8zCz.jpg</image:loc>
+      <image:title>Better Call Saul — TV Series on AnixTV</image:title>
+      <image:caption>Six years before Saul Goodman meets Walter White. We meet him when the man who will become Saul Goodman is known as Jimmy McGill, a small-time lawyer searching for his...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg</image:loc>
+      <image:title>Better Call Saul Poster — AnixTV</image:title>
+      <image:caption>Six years before Saul Goodman meets Walter White. We meet him when the man who will become Saul Goodman is known as Jimmy McGill, a small-time lawyer searching for his...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/301507</loc>
+    <lastmod>2025-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/3vuBfAuAltIR6UdANUQ1lLXOeia.jpg</image:loc>
+      <image:title>Heated Rivalry — TV Series on AnixTV</image:title>
+      <image:caption>Two of the biggest stars in Major League Hockey are bound by ambition, rivalry, and a magnetic pull neither of them fully understands. What begins as a secret fling between...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3YCKbtAkYWCMDLHvkUjGhG7eWoS.jpg</image:loc>
+      <image:title>Heated Rivalry Poster — AnixTV</image:title>
+      <image:caption>Two of the biggest stars in Major League Hockey are bound by ambition, rivalry, and a magnetic pull neither of them fully understands. What begins as a secret fling between...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/138502</loc>
+    <lastmod>2024-03-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/jIyEmnBrZtl6SEWyBoMO2hZnzMa.jpg</image:loc>
+      <image:title>X-Men '97 — TV Series on AnixTV</image:title>
+      <image:caption>The X-Men, a band of mutants who use their uncanny gifts to protect a world that hates and fears them, are challenged like never before, forced to face a dangerous and...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/2HKBc5UiFw8JrruHq8S1Y7TnlW0.jpg</image:loc>
+      <image:title>X-Men '97 Poster — AnixTV</image:title>
+      <image:caption>The X-Men, a band of mutants who use their uncanny gifts to protect a world that hates and fears them, are challenged like never before, forced to face a dangerous and...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/259837</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/y2u7d8evmnTivi3LaVql01Sfea4.jpg</image:loc>
+      <image:title>The WONDERfools — TV Series on AnixTV</image:title>
+      <image:caption>A goofy group of townies stumbles into superpowers and fights rising evil as doomsday panic grows in this wild, turn-of-the-century action comedy.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jj7AYkz2OLRDL1wfJmjTXyWQ5I4.jpg</image:loc>
+      <image:title>The WONDERfools Poster — AnixTV</image:title>
+      <image:caption>A goofy group of townies stumbles into superpowers and fights rising evil as doomsday panic grows in this wild, turn-of-the-century action comedy.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1398</loc>
+    <lastmod>1999-01-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/lNpkvX2s8LGB0mjGODMT4o6Up7j.jpg</image:loc>
+      <image:title>The Sopranos — TV Series on AnixTV</image:title>
+      <image:caption>The story of New Jersey-based Italian-American mobster Tony Soprano and the difficulties he faces as he tries to balance the conflicting requirements of his home life and...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg</image:loc>
+      <image:title>The Sopranos Poster — AnixTV</image:title>
+      <image:caption>The story of New Jersey-based Italian-American mobster Tony Soprano and the difficulties he faces as he tries to balance the conflicting requirements of his home life and...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/92685</loc>
+    <lastmod>2020-01-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/bGqKaVROpz7pWUNuBxgU8hbcXYn.jpg</image:loc>
+      <image:title>The Owl House — TV Series on AnixTV</image:title>
+      <image:caption>Luz, a self-assured teenage human girl, accidentally stumbles upon a portal to a magical new world where she befriends a rebellious witch, Eda, and an adorably tiny warrior,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/cZLxKTslrf9gzRomVy8BhaYjg7n.jpg</image:loc>
+      <image:title>The Owl House Poster — AnixTV</image:title>
+      <image:caption>Luz, a self-assured teenage human girl, accidentally stumbles upon a portal to a magical new world where she befriends a rebellious witch, Eda, and an adorably tiny warrior,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/60625</loc>
+    <lastmod>2013-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/iFOkrSrJRwE27PwbyQeYLlMJXzw.jpg</image:loc>
+      <image:title>Rick and Morty — TV Series on AnixTV</image:title>
+      <image:caption>Follows a sociopathic genius scientist who drags his inherently timid grandson on adventures across the universe.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/owhkU6KRqdXoUQpjV8uyZGPtX58.jpg</image:loc>
+      <image:title>Rick and Morty Poster — AnixTV</image:title>
+      <image:caption>Follows a sociopathic genius scientist who drags his inherently timid grandson on adventures across the universe.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/247718</loc>
+    <lastmod>2025-03-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/h0OC7ouop8YLwbAVfS3UUE2Lw4T.jpg</image:loc>
+      <image:title>MobLand — TV Series on AnixTV</image:title>
+      <image:caption>Two mob families clash in a war that threatens to topple empires and lives.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5Xc7WpWsgflfgEMoBlf9TmWhfbH.jpg</image:loc>
+      <image:title>MobLand Poster — AnixTV</image:title>
+      <image:caption>Two mob families clash in a war that threatens to topple empires and lives.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1430</loc>
+    <lastmod>1980-09-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/hjJ5XDKP7XY2ADUuMdHM5NsC32s.jpg</image:loc>
+      <image:title>Cosmos: A Personal Voyage — TV Series on AnixTV</image:title>
+      <image:caption>Carl Sagan covers a wide range of scientific subjects, including the origin of life and a perspective of our place in the universe.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/nOGArjE0WMkzY2GW1taJm8l9gxD.jpg</image:loc>
+      <image:title>Cosmos: A Personal Voyage Poster — AnixTV</image:title>
+      <image:caption>Carl Sagan covers a wide range of scientific subjects, including the origin of life and a perspective of our place in the universe.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/200709</loc>
+    <lastmod>2022-11-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/cLTAda6fMRirkCY1xfO4pmcHVkk.jpg</image:loc>
+      <image:title>Weak Hero — TV Series on AnixTV</image:title>
+      <image:caption>With the aid of unexpected friends, a gifted but introverted student confronts bullies and violent foes — unaware of how dangerous his world will become.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/hS9VVF5ffTVWNoC9B48QNsZFGy9.jpg</image:loc>
+      <image:title>Weak Hero Poster — AnixTV</image:title>
+      <image:caption>With the aid of unexpected friends, a gifted but introverted student confronts bullies and violent foes — unaware of how dangerous his world will become.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1044</loc>
+    <lastmod>2006-03-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rsQDFOcMvmX93MNot0bwLaRi9hK.jpg</image:loc>
+      <image:title>Planet Earth — TV Series on AnixTV</image:title>
+      <image:caption>David Attenborough celebrates the amazing variety of the natural world in this epic documentary series, filmed over four years across 64 different countries.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/bNcNxUtZ520d5de5s78onoiSiwQ.jpg</image:loc>
+      <image:title>Planet Earth Poster — AnixTV</image:title>
+      <image:caption>David Attenborough celebrates the amazing variety of the natural world in this epic documentary series, filmed over four years across 64 different countries.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/68595</loc>
+    <lastmod>2016-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/mGcfMh6BndPUdKVvC5nLGKyZMa9.jpg</image:loc>
+      <image:title>Planet Earth II — TV Series on AnixTV</image:title>
+      <image:caption>David Attenborough presents a documentary series exploring how animals meet the challenges of surviving in the most iconic habitats on earth.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5maYKYzWpE68ycxGh1luu4P2LOS.jpg</image:loc>
+      <image:title>Planet Earth II Poster — AnixTV</image:title>
+      <image:caption>David Attenborough presents a documentary series exploring how animals meet the challenges of surviving in the most iconic habitats on earth.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/70785</loc>
+    <lastmod>2017-03-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/70YdbMELM4b8x8VXjlubymb2bQ0.jpg</image:loc>
+      <image:title>Anne with an E — TV Series on AnixTV</image:title>
+      <image:caption>A coming-of-age story about an outsider who, against all odds and numerous challenges, fights for love and acceptance and for her place in the world. The series centers on a...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/6P6tXhjT5tK3qOXzxF9OMLlG7iz.jpg</image:loc>
+      <image:title>Anne with an E Poster — AnixTV</image:title>
+      <image:caption>A coming-of-age story about an outsider who, against all odds and numerous challenges, fights for love and acceptance and for her place in the world. The series centers on a...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/74313</loc>
+    <lastmod>2017-10-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/1nfIEJu02Zhv9omTKkzwHnK8Dji.jpg</image:loc>
+      <image:title>Blue Planet II — TV Series on AnixTV</image:title>
+      <image:caption>There is nowhere more powerful and unforgiving yet more beautiful and compelling than the ocean. Join us and explore the greatest yet least known parts of our planet.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/j1NsoYYDYHnPkRr7Enqr8tlexgO.jpg</image:loc>
+      <image:title>Blue Planet II Poster — AnixTV</image:title>
+      <image:caption>There is nowhere more powerful and unforgiving yet more beautiful and compelling than the ocean. Join us and explore the greatest yet least known parts of our planet.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1438</loc>
+    <lastmod>2002-06-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/aQTtua5pG490fMfeKgtYg5B853e.jpg</image:loc>
+      <image:title>The Wire — TV Series on AnixTV</image:title>
+      <image:caption>Told from the points of view of both the Baltimore homicide and narcotics detectives and their targets, the series captures a universe in which the national war on drugs has...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/4lbclFySvugI51fwsyxBTOm4DqK.jpg</image:loc>
+      <image:title>The Wire Poster — AnixTV</image:title>
+      <image:caption>Told from the points of view of both the Baltimore homicide and narcotics detectives and their targets, the series captures a universe in which the national war on drugs has...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/131378</loc>
+    <lastmod>2023-08-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/vRAM2el4bAygzUWfwXdt34E71Ee.jpg</image:loc>
+      <image:title>Adventure Time: Fionna and Cake — TV Series on AnixTV</image:title>
+      <image:caption>Fionna and Cake – with the help of the former Ice King, Simon Petrikov - embark on a multiverse-hopping adventure and journey of self-discovery. All the while a powerful new...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/fi1b6U1kp73xheECzqwzMn8u3mX.jpg</image:loc>
+      <image:title>Adventure Time: Fionna and Cake Poster — AnixTV</image:title>
+      <image:caption>Fionna and Cake – with the help of the former Ice King, Simon Petrikov - embark on a multiverse-hopping adventure and journey of self-discovery. All the while a powerful new...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/89456</loc>
+    <lastmod>2019-10-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zBfnpI8883yeQkXK2kpLavHv9Yw.jpg</image:loc>
+      <image:title>Primal — TV Series on AnixTV</image:title>
+      <image:caption>A caveman forms a bond with a dinosaur as they struggle to survive in a hostile world.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/mf12pRakr3eYdJtv6klQtoznnbU.jpg</image:loc>
+      <image:title>Primal Poster — AnixTV</image:title>
+      <image:caption>A caveman forms a bond with a dinosaur as they struggle to survive in a hostile world.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/261145</loc>
+    <lastmod>2023-10-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/3fQPswQc7mT3Q3tSNqnZtyUpEgN.jpg</image:loc>
+      <image:title>The Amazing Digital Circus — TV Series on AnixTV</image:title>
+      <image:caption>A woman finds herself trapped in a virtual circus where she and five other humans are subject to the whims of a wacky AI ringmaster. In this digital purgatory they must face...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lpfrgfomX8uNFxv4VaEzvJGs9TK.jpg</image:loc>
+      <image:title>The Amazing Digital Circus Poster — AnixTV</image:title>
+      <image:caption>A woman finds herself trapped in a virtual circus where she and five other humans are subject to the whims of a wacky AI ringmaster. In this digital purgatory they must face...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/80040</loc>
+    <lastmod>2013-04-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/uv5U2deliF1kYtbNT5glLFv4Uxb.jpg</image:loc>
+      <image:title>Desafío Champions Sendokai — TV Series on AnixTV</image:title>
+      <image:caption>Watch Desafío Champions Sendokai (TV Series) in HD on AnixTV.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/8dBMIQ2r8FdLABrZeGklAUAUYCH.jpg</image:loc>
+      <image:title>Desafío Champions Sendokai Poster — AnixTV</image:title>
+      <image:caption>Watch Desafío Champions Sendokai (TV Series) in HD on AnixTV.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/43</loc>
+    <lastmod>2003-03-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ooFdkopLCwPp42zymuM9syg8M22.jpg</image:loc>
+      <image:title>31 Minutes — TV Series on AnixTV</image:title>
+      <image:caption>The program focuses on the adventures of the team of a low-prestige newscast, where something unexpected always happens. Their notes, while some are quite ridiculous, others...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/rI0hXEJFcgRaigCWGEuqEXQvOjY.jpg</image:loc>
+      <image:title>31 Minutes Poster — AnixTV</image:title>
+      <image:caption>The program focuses on the adventures of the team of a low-prestige newscast, where something unexpected always happens. Their notes, while some are quite ridiculous, others...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/77696</loc>
+    <lastmod>2015-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/c8dm74uPCMA27iKAR1WnHKTsI9h.jpg</image:loc>
+      <image:title>Run BTS! — TV Series on AnixTV</image:title>
+      <image:caption>Run BTS! is a variety web series starring BTS, broadcasting intermittent for free viewing on Weverse and YouTube, was formerly offered weekly for free viewing on V LIVE.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xi6fnObkhQI7onZWeSB9rA80Abs.jpg</image:loc>
+      <image:title>Run BTS! Poster — AnixTV</image:title>
+      <image:caption>Run BTS! is a variety web series starring BTS, broadcasting intermittent for free viewing on Weverse and YouTube, was formerly offered weekly for free viewing on V LIVE.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/31132</loc>
+    <lastmod>2010-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/bhF63Jd90gRYyTHd4y5GCGA2vX6.jpg</image:loc>
+      <image:title>Regular Show — TV Series on AnixTV</image:title>
+      <image:caption>The surreal misadventures of two best friends - a blue jay and a raccoon - as they seek to liven up their mundane jobs as groundskeepers at the local park.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/mS5SLxMYcKfUxA0utBSR5MOAWWr.jpg</image:loc>
+      <image:title>Regular Show Poster — AnixTV</image:title>
+      <image:caption>The surreal misadventures of two best friends - a blue jay and a raccoon - as they seek to liven up their mundane jobs as groundskeepers at the local park.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/72637</loc>
+    <lastmod>2017-06-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/yLyKDdCqSuUXWhAW3TtoXTvmpHo.jpg</image:loc>
+      <image:title>Once — TV Series on AnixTV</image:title>
+      <image:caption>The series revolves around Gabo, a soccer-loving teenager who, upon receiving a scholarship from the prestigious Sports Academic Institute (IAD) of Buenos Aires, will see...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/d4vPg3QsTJJh6C5MHARTb5CyqOu.jpg</image:loc>
+      <image:title>Once Poster — AnixTV</image:title>
+      <image:caption>The series revolves around Gabo, a soccer-loving teenager who, upon receiving a scholarship from the prestigious Sports Academic Institute (IAD) of Buenos Aires, will see...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/40075</loc>
+    <lastmod>2012-06-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/l0XvAI856XdyDYEfr1njztjH7u0.jpg</image:loc>
+      <image:title>Gravity Falls — TV Series on AnixTV</image:title>
+      <image:caption>Twin brother and sister Dipper and Mabel Pines are in for an unexpected adventure when they spend the summer helping their great uncle Stan run a tourist trap in the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/qwi3p6PzKfQZ4YXBzv3CP5pO2dE.jpg</image:loc>
+      <image:title>Gravity Falls Poster — AnixTV</image:title>
+      <image:caption>Twin brother and sister Dipper and Mabel Pines are in for an unexpected adventure when they spend the summer helping their great uncle Stan run a tourist trap in the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/3854</loc>
+    <lastmod>2008-03-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/fypGcrQCyb9vQ7L8AM6PHCjQSBC.jpg</image:loc>
+      <image:title>The Spectacular Spider-Man — TV Series on AnixTV</image:title>
+      <image:caption>Having spent the summer engaging common criminals with his new-found powers, not so typical 16-year-old Peter Parker must conceal his secret identity and battle...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/dCNxOhXT7c4lqYuRpdM3m8s9XDp.jpg</image:loc>
+      <image:title>The Spectacular Spider-Man Poster — AnixTV</image:title>
+      <image:caption>Having spent the summer engaging common criminals with his new-found powers, not so typical 16-year-old Peter Parker must conceal his secret identity and battle...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/231280</loc>
+    <lastmod>2025-05-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/8l1BN0IIjHmRyW0oDfUfs3F6F4N.jpg</image:loc>
+      <image:title>Good Boy — TV Series on AnixTV</image:title>
+      <image:caption>Olympic medalists join the police force through a special recruitment program, trading medals for badges as they tackle violent crimes and injustices with their athletic...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/59MAdHaHepsz3uDCU1LyoNQcLlT.jpg</image:loc>
+      <image:title>Good Boy Poster — AnixTV</image:title>
+      <image:caption>Olympic medalists join the police force through a special recruitment program, trading medals for badges as they tackle violent crimes and injustices with their athletic...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/95557</loc>
+    <lastmod>2021-03-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/o5QLdLh4SDkY4yDncW0qTZXETdD.jpg</image:loc>
+      <image:title>INVINCIBLE — TV Series on AnixTV</image:title>
+      <image:caption>Mark Grayson is a normal teenager except for the fact that his father is the most powerful superhero on the planet. Shortly after his seventeenth birthday, Mark begins to...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/4tblBrslcKSifMVZ3TmtT2ukMor.jpg</image:loc>
+      <image:title>INVINCIBLE Poster — AnixTV</image:title>
+      <image:caption>Mark Grayson is a normal teenager except for the fact that his father is the most powerful superhero on the planet. Shortly after his seventeenth birthday, Mark begins to...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/3498</loc>
+    <lastmod>2007-10-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/7CVy5uTj3JNF8wqb2VnfQdjL07V.jpg</image:loc>
+      <image:title>Wizards of Waverly Place — TV Series on AnixTV</image:title>
+      <image:caption>Alex, Justin and Max Russo are not your ordinary kids - they're wizards in training! While their parents run the Waverly Sub Station, the siblings struggle to balance their...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/spVI8Zns4Ep30zzxcoO7f7nwfck.jpg</image:loc>
+      <image:title>Wizards of Waverly Place Poster — AnixTV</image:title>
+      <image:caption>Alex, Justin and Max Russo are not your ordinary kids - they're wizards in training! While their parents run the Waverly Sub Station, the siblings struggle to balance their...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/4613</loc>
+    <lastmod>2001-09-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/2yDV0xLyqW88dn5qE7YCRnoYmfy.jpg</image:loc>
+      <image:title>Band of Brothers — TV Series on AnixTV</image:title>
+      <image:caption>Drawn from interviews with survivors of Easy Company, as well as their journals and letters, Band of Brothers chronicles the experiences of these men from paratrooper...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/pGzV187ogXzgJrvPRy2YPi29ofH.jpg</image:loc>
+      <image:title>Band of Brothers Poster — AnixTV</image:title>
+      <image:caption>Drawn from interviews with survivors of Easy Company, as well as their journals and letters, Band of Brothers chronicles the experiences of these men from paratrooper...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/67915</loc>
+    <lastmod>2016-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/smSbK5cd8T9XHcxEUcems23BDEF.jpg</image:loc>
+      <image:title>Guardian: The Lonely and Great God — TV Series on AnixTV</image:title>
+      <image:caption>In his quest for a bride to break his immortal curse, a 939-year-old guardian of souls meets a grim reaper and a sprightly student with a tragic past.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/sPkxHNw5BFvuCFGWw825TS7n6X3.jpg</image:loc>
+      <image:title>Guardian: The Lonely and Great God Poster — AnixTV</image:title>
+      <image:caption>In his quest for a bride to break his immortal curse, a 939-year-old guardian of souls meets a grim reaper and a sprightly student with a tragic past.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/280945</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ttbmzTZHTzqDK4JniKonMrsQath.jpg</image:loc>
+      <image:title>Bon Appétit, Your Majesty — TV Series on AnixTV</image:title>
+      <image:caption>After time traveling to the Joseon era, a talented chef meets a tyrant king. Her modern dishes captivate his palate, but royal challenges await her.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/exUXEOierAwZ597010TLQka9TFy.jpg</image:loc>
+      <image:title>Bon Appétit, Your Majesty Poster — AnixTV</image:title>
+      <image:caption>After time traveling to the Joseon era, a talented chef meets a tyrant king. Her modern dishes captivate his palate, but royal challenges await her.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/230923</loc>
+    <lastmod>2024-04-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/vbkpl0ps4s5tMTUnC7SFXNzWmVr.jpg</image:loc>
+      <image:title>Lovely Runner — TV Series on AnixTV</image:title>
+      <image:caption>Right after Ryu Sun-jae, a top star, ends his life, Im Sol, his top fan, somehow ends up at a time when they were in high school and tries to protect him. A fantasy romance...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/adcdNzLJ8LOjWJjNFrapXGzFco3.jpg</image:loc>
+      <image:title>Lovely Runner Poster — AnixTV</image:title>
+      <image:caption>Right after Ryu Sun-jae, a top star, ends his life, Im Sol, his top fan, somehow ends up at a time when they were in high school and tries to protect him. A fantasy romance...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/100</loc>
+    <lastmod>2004-05-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/cJKGfZHkMFtbVA4m2kwmdGk8uHp.jpg</image:loc>
+      <image:title>I Am Not an Animal — TV Series on AnixTV</image:title>
+      <image:caption>I Am Not An Animal is an animated comedy series about the only six talking animals in the world, whose cosseted existence in a vivisection unit is turned upside down when...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/zXhtWhYtlJVyyp5MdT7ggMJn5si.jpg</image:loc>
+      <image:title>I Am Not an Animal Poster — AnixTV</image:title>
+      <image:caption>I Am Not An Animal is an animated comedy series about the only six talking animals in the world, whose cosseted existence in a vivisection unit is turned upside down when...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/62914</loc>
+    <lastmod>2015-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/1p7cUZ0X9YXX4FZ4aTdLYLdH64S.jpg</image:loc>
+      <image:title>Merlí — TV Series on AnixTV</image:title>
+      <image:caption>He’s surly, unorthodox, unapologetically blunt, and he’s about to change your life. Meet the new philosophy teacher, Merlí, who will help his students view the world in a...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/wQaGnuwIHhmB1jgY6CM3rJgScYR.jpg</image:loc>
+      <image:title>Merlí Poster — AnixTV</image:title>
+      <image:caption>He’s surly, unorthodox, unapologetically blunt, and he’s about to change your life. Meet the new philosophy teacher, Merlí, who will help his students view the world in a...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/2098</loc>
+    <lastmod>1992-09-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/jszr5nLTaK946h85MBl1K2dkvKN.jpg</image:loc>
+      <image:title>Batman: The Animated Series — TV Series on AnixTV</image:title>
+      <image:caption>Vowing to avenge the murder of his parents, Bruce Wayne devotes his life to wiping out crime in Gotham City as the masked vigilante "Batman".</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lBomQFW1vlm1yUYMNSbFZ45R4Ox.jpg</image:loc>
+      <image:title>Batman: The Animated Series Poster — AnixTV</image:title>
+      <image:caption>Vowing to avenge the murder of his parents, Bruce Wayne devotes his life to wiping out crime in Gotham City as the masked vigilante "Batman".</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/119464</loc>
+    <lastmod>2021-03-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ylS5KdDgb8s4Y7P3sDifrizvmA4.jpg</image:loc>
+      <image:title>Navillera — TV Series on AnixTV</image:title>
+      <image:caption>A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/pBd6pEhszsWk95TrUqo4bdXhH8T.jpg</image:loc>
+      <image:title>Navillera Poster — AnixTV</image:title>
+      <image:caption>A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/85349</loc>
+    <lastmod>2019-06-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/jSTglzkXYPMOI6sNdXGqGM02AP2.jpg</image:loc>
+      <image:title>Amphibia — TV Series on AnixTV</image:title>
+      <image:caption>The adventures of 13-year-old, self-centered Anne Boonchuy who is magically transported to the fictitious world of Amphibia, a rural marshland full of frog-people. With the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/bFCgv9iWZECWSDxNQYc9soqvwjx.jpg</image:loc>
+      <image:title>Amphibia Poster — AnixTV</image:title>
+      <image:caption>The adventures of 13-year-old, self-centered Anne Boonchuy who is magically transported to the fictitious world of Amphibia, a rural marshland full of frog-people. With the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/82728</loc>
+    <lastmod>2018-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tWdNZ3xuFBhJ2ZoQ9vShNGHTb85.jpg</image:loc>
+      <image:title>Bluey — TV Series on AnixTV</image:title>
+      <image:caption>Bluey is an inexhaustible six year-old Blue Heeler dog, who loves to play and turns everyday family life into extraordinary adventures, developing her imagination as well as...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/9p4pNoGcuyCfHcGWKNrTopqMWtq.jpg</image:loc>
+      <image:title>Bluey Poster — AnixTV</image:title>
+      <image:caption>Bluey is an inexhaustible six year-old Blue Heeler dog, who loves to play and turns everyday family life into extraordinary adventures, developing her imagination as well as...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/79141</loc>
+    <lastmod>2018-04-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/80AhZSbY4eYe7HZnmkqX18ZcAFj.jpg</image:loc>
+      <image:title>Scissor Seven — TV Series on AnixTV</image:title>
+      <image:caption>Seeking to recover his memory, a scissor-wielding, hairdressing, bungling quasi-assassin stumbles into a struggle for power among feuding factions.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/mSLSrOndwNoompAARPHBaxF2E6E.jpg</image:loc>
+      <image:title>Scissor Seven Poster — AnixTV</image:title>
+      <image:caption>Seeking to recover his memory, a scissor-wielding, hairdressing, bungling quasi-assassin stumbles into a struggle for power among feuding factions.</image:caption>
+    </image:image>
+  </url>
+
 </urlset>

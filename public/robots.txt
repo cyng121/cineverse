@@ -1,4 +1,58 @@
-# AnixTV Robots.txt - Optimized for Google Search Console & Web Crawlers
+# AnixTV Robots.txt — Search Engine & Media Crawler Rules
+# Canonical Domain: https://anixtv.buzz
+
+User-agent: Googlebot
+Allow: /
+Allow: /movies
+Allow: /movies/*
+Allow: /tv
+Allow: /tv/*
+Allow: /anime
+Allow: /trending
+Allow: /search
+Allow: /feedback
+Allow: /sitemap.xml
+Allow: /sitemap-*.xml
+Allow: /sitemap.xsl
+Allow: /llms.txt
+Disallow: /profile
+Disallow: /auth
+Disallow: /login
+Disallow: /watch/
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /favicon.png
+Allow: /favicon.svg
+
+User-agent: Bingbot
+Allow: /
+Allow: /movies
+Allow: /movies/*
+Allow: /tv
+Allow: /tv/*
+Allow: /anime
+Allow: /trending
+Allow: /search
+Allow: /feedback
+Allow: /sitemap.xml
+Allow: /sitemap-*.xml
+Allow: /llms.txt
+Disallow: /profile
+Disallow: /auth
+Disallow: /login
+Disallow: /watch/
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /profile
+Disallow: /auth
+Disallow: /login
+Disallow: /watch/
+Disallow: /api/
+
 User-agent: *
 Allow: /
 Allow: /movies
@@ -8,23 +62,24 @@ Allow: /tv/*
 Allow: /anime
 Allow: /trending
 Allow: /search
-Allow: /notifications
 Allow: /feedback
 Allow: /sitemap.xml
 Allow: /sitemap-*.xml
 Allow: /sitemap.xsl
+Allow: /llms.txt
 
-# Disallow private user accounts, authentication flows, and player embed endpoints
+# Private account, authentication, and embed routes
 Disallow: /profile
 Disallow: /auth
 Disallow: /login
 Disallow: /watch/
 Disallow: /api/
 
-# Canonical host & sitemap index
+# Canonical host & full sitemap index
 Host: https://anixtv.buzz
 Sitemap: https://anixtv.buzz/sitemap.xml
 Sitemap: https://anixtv.buzz/sitemap-pages.xml
+Sitemap: https://anixtv.buzz/sitemap-trending.xml
 Sitemap: https://anixtv.buzz/sitemap-movies.xml
 Sitemap: https://anixtv.buzz/sitemap-tv.xml
 Sitemap: https://anixtv.buzz/sitemap-anime.xml

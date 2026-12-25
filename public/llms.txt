@@ -1,0 +1,23 @@
+# AnixTV
+
+> Discover, stream, and track trending movies, TV shows, and anime in HD on AnixTV (https://anixtv.buzz).
+
+## Public Pages
+- [Home](https://anixtv.buzz/): Featured spotlight, trending movies, popular TV shows, and top anime.
+- [Movies](https://anixtv.buzz/movies): Browse popular, top-rated, upcoming, and now-playing movies by genre.
+- [TV Shows](https://anixtv.buzz/tv): Browse popular, trending, airing-today, and top-rated TV series.
+- [Anime](https://anixtv.buzz/anime): Stream popular and top-rated Japanese anime series by genre.
+- [Trending](https://anixtv.buzz/trending): Daily and weekly trending movies, TV shows, and anime.
+- [Search](https://anixtv.buzz/search): Search across movies, TV series, and anime titles.
+- [Feedback & Reviews](https://anixtv.buzz/feedback): Community feedback and ratings for AnixTV.
+
+## Sitemaps
+- [Sitemap Index](https://anixtv.buzz/sitemap.xml)
+- [Core Pages](https://anixtv.buzz/sitemap-pages.xml)
+- [Trending Titles](https://anixtv.buzz/sitemap-trending.xml)
+- [Movies Catalog](https://anixtv.buzz/sitemap-movies.xml)
+- [TV Shows Catalog](https://anixtv.buzz/sitemap-tv.xml)
+- [Anime Catalog](https://anixtv.buzz/sitemap-anime.xml)
+
+## Community
+- [Official Discord](https://discord.gg/AgFTWxj4ds)

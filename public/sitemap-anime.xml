@@ -1,335 +1,2283 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://anixtv.buzz/tv/1429</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg</image:loc>
-      <image:title>Attack on Titan (2013) – Stream on AnixTV</image:title>
-      <image:caption>Stream Attack on Titan (2013) anime series subbed and dubbed in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/85937</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg</image:loc>
-      <image:title>Demon Slayer: Kimetsu no Yaiba (2019) – Stream on AnixTV</image:title>
-      <image:caption>Stream Demon Slayer: Kimetsu no Yaiba (2019) anime series subbed and dubbed in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
   <url>
     <loc>https://anixtv.buzz/tv/65733</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2005-04-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/c2oiRa7V3bQzof4wVGzLXtWJ5QU.jpg</image:loc>
+      <image:title>Doraemon — Anime Series on AnixTV</image:title>
+      <image:caption>Robotic cat Doraemon is sent back in time from the 22nd century to protect 10-year-old Noby, a lazy and uncoordinated boy who is destined to have a tragic future. Doraemon...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/9ZN1P32SHviL3SV51qLivxycvcx.jpg</image:loc>
-      <image:title>Doraemon (2005) – Stream on AnixTV</image:title>
-      <image:caption>Stream Doraemon (2005) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Doraemon Poster — AnixTV</image:title>
+      <image:caption>Robotic cat Doraemon is sent back in time from the 22nd century to protect 10-year-old Noby, a lazy and uncoordinated boy who is destined to have a tragic future. Doraemon...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/57775</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1990-01-07</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/vuajwjep1FxphPhMEWKv4bfrCnf.jpg</image:loc>
+      <image:title>Chibi Maruko-chan — Anime Series on AnixTV</image:title>
+      <image:caption>Meet Maruko, a sweet schoolgirl with a hefty dose of curiosity (and occasional laziness!). She sails through life in a cozy town alongside her loving parents, grandparents,...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/bfn54AAMuh47IFqeoco0jgeVH1a.jpg</image:loc>
-      <image:title>Chibi Maruko-chan (1990) – Stream on AnixTV</image:title>
-      <image:caption>Stream Chibi Maruko-chan (1990) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Chibi Maruko-chan Poster — AnixTV</image:title>
+      <image:caption>Meet Maruko, a sweet schoolgirl with a hefty dose of curiosity (and occasional laziness!). She sails through life in a cozy town alongside her loving parents, grandparents,...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/34860</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1993-04-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/4fVwc77cov2q9i0szzYhlkAaqza.jpg</image:loc>
+      <image:title>Ninja Boy Rantaro — Anime Series on AnixTV</image:title>
+      <image:caption>Rantarō, Shinbei and Kirimaru are ninja apprentices in the Ninja Gakuen, where first grade ones are called "Nintamas". They must learn everything a ninja must know, but as...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/fzNiSp0HhCthOTYu9IYWlPPa7fU.jpg</image:loc>
-      <image:title>Ninja Boy Rantaro (1993) – Stream on AnixTV</image:title>
-      <image:caption>Stream Ninja Boy Rantaro (1993) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Ninja Boy Rantaro Poster — AnixTV</image:title>
+      <image:caption>Rantarō, Shinbei and Kirimaru are ninja apprentices in the Ninja Gakuen, where first grade ones are called "Nintamas". They must learn everything a ninja must know, but as...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/60572</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1997-04-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/yYpQV25I7XB6S0POJOScPjxYWV5.jpg</image:loc>
+      <image:title>Pokémon — Anime Series on AnixTV</image:title>
+      <image:caption>Join Ash accompanied by his partner Pikachu, as he travels through many regions, meets new friends and faces new challenges on his quest to become a Pokémon Master.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/6SltxNQn0MR4PfimSAU07APqgvx.jpg</image:loc>
-      <image:title>Pokémon (1997) – Stream on AnixTV</image:title>
-      <image:caption>Stream Pokémon (1997) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Pokémon Poster — AnixTV</image:title>
+      <image:caption>Join Ash accompanied by his partner Pikachu, as he travels through many regions, meets new friends and faces new challenges on his quest to become a Pokémon Master.</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/30984</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2004-10-05</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/o0NsbcIvsllg6CJX0FBFY8wWbsn.jpg</image:loc>
+      <image:title>Bleach — Anime Series on AnixTV</image:title>
+      <image:caption>For as long as he can remember, Ichigo Kurosaki has been able to see ghosts. But when he meets Rukia, a Soul Reaper who battles evil spirits known as Hollows, he finds his...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/2EewmxXe72ogD0EaWM8gqa0ccIw.jpg</image:loc>
-      <image:title>Bleach (2004) – Stream on AnixTV</image:title>
-      <image:caption>Stream Bleach (2004) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Bleach Poster — AnixTV</image:title>
+      <image:caption>For as long as he can remember, Ichigo Kurosaki has been able to see ghosts. But when he meets Rukia, a Soul Reaper who battles evil spirits known as Hollows, he finds his...</image:caption>
     </image:image>
   </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/220542</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/sJZcy8QsOPuRPiCfoCWVB3r9Ohg.jpg</image:loc>
-      <image:title>The Apothecary Diaries (2023) – Stream on AnixTV</image:title>
-      <image:caption>Stream The Apothecary Diaries (2023) anime series subbed and dubbed in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/30983</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1996-01-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/z67lpMtm8YGykJO4p89meuNMvj8.jpg</image:loc>
+      <image:title>Detective Conan — Anime Series on AnixTV</image:title>
+      <image:caption>The son of a world famous mystery writer, Jimmy Kudo, has achieved his own notoriety by assisting the local police as a student detective. He has always been able to solve...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/iHfA63x7rFaWbP2C832uCe2r0zy.jpg</image:loc>
-      <image:title>Detective Conan (1996) – Stream on AnixTV</image:title>
-      <image:caption>Stream Detective Conan (1996) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Detective Conan Poster — AnixTV</image:title>
+      <image:caption>The son of a world famous mystery writer, Jimmy Kudo, has achieved his own notoriety by assisting the local police as a student detective. He has always been able to solve...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/324301</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1992-04-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ecYulqPoYRFyttKyxaTpSEqDUbo.jpg</image:loc>
+      <image:title>クレヨンしんちゃん — Anime Series on AnixTV</image:title>
+      <image:caption>Watch クレヨンしんちゃん (Anime Series) in HD on AnixTV.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/qTW3lU85NG83hXWtAdC3qwOgeDO.jpg</image:loc>
-      <image:title>クレヨンしんちゃん (1992) – Stream on AnixTV</image:title>
-      <image:caption>Stream クレヨンしんちゃん (1992) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>クレヨンしんちゃん Poster — AnixTV</image:title>
+      <image:caption>Watch クレヨンしんちゃん (Anime Series) in HD on AnixTV.</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/9537</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2002-04-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/j6jHIjnyCT5YwxEKu7c8e7DS57V.jpg</image:loc>
+      <image:title>Atashin'chi — Anime Series on AnixTV</image:title>
+      <image:caption>A light hearted comedy based on the about the daily life of a "normal" Japanese family. The Tachibana family consists of a housewife mom, a salary-man dad, and teenager...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/bQCZvbyTJFWt3majCn37ykJBpIf.jpg</image:loc>
-      <image:title>Atashin&#x27;chi (2002) – Stream on AnixTV</image:title>
-      <image:caption>Stream Atashin&#x27;chi (2002) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Atashin'chi Poster — AnixTV</image:title>
+      <image:caption>A light hearted comedy based on the about the daily life of a "normal" Japanese family. The Tachibana family consists of a housewife mom, a salary-man dad, and teenager...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/95479</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2020-10-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/gmECX1DvFgdUPjtio2zaL8BPYPu.jpg</image:loc>
+      <image:title>JUJUTSU KAISEN — Anime Series on AnixTV</image:title>
+      <image:caption>Yuji Itadori is a boy with tremendous physical strength, though he lives a completely ordinary high school life. One day, to save a classmate who has been attacked by...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/fHpKWq9ayzSk8nSwqRuaAUemRKh.jpg</image:loc>
-      <image:title>JUJUTSU KAISEN (2020) – Stream on AnixTV</image:title>
-      <image:caption>Stream JUJUTSU KAISEN (2020) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>JUJUTSU KAISEN Poster — AnixTV</image:title>
+      <image:caption>Yuji Itadori is a boy with tremendous physical strength, though he lives a completely ordinary high school life. One day, to save a classmate who has been attacked by...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/57911</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1979-04-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/6oVBODwFvbDJczBFlf4J930jKZg.jpg</image:loc>
+      <image:title>Doraemon — Anime Series on AnixTV</image:title>
+      <image:caption>Doraemon is an anime TV series created by Fujiko F. Fujio and based on the manga series of the same name. This anime is the much more successful successor of the 1973 anime.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/bHMqPDsW7Lb71CVHXq4PuEvQ4NY.jpg</image:loc>
-      <image:title>Doraemon (1979) – Stream on AnixTV</image:title>
-      <image:caption>Stream Doraemon (1979) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Doraemon Poster — AnixTV</image:title>
+      <image:caption>Doraemon is an anime TV series created by Fujiko F. Fujio and based on the manga series of the same name. This anime is the much more successful successor of the 1973 anime.</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/45790</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2012-10-06</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg</image:loc>
+      <image:title>JoJo's Bizarre Adventure — Anime Series on AnixTV</image:title>
+      <image:caption>Follow the intergenerational feud between the Joestar Family and various forces of evil, the most prominent of which is Dio Brando and his followers.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg</image:loc>
-      <image:title>JoJo&#x27;s Bizarre Adventure (2012) – Stream on AnixTV</image:title>
-      <image:caption>Stream JoJo&#x27;s Bizarre Adventure (2012) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>JoJo's Bizarre Adventure Poster — AnixTV</image:title>
+      <image:caption>Follow the intergenerational feud between the Joestar Family and various forces of evil, the most prominent of which is Dio Brando and his followers.</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/46260</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2002-10-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/mpsYIytXhDXjI9yYC1Fp1S3PxsS.jpg</image:loc>
+      <image:title>Naruto — Anime Series on AnixTV</image:title>
+      <image:caption>Naruto Uzumaki, a mischievous adolescent ninja, struggles as he searches for recognition and dreams of becoming the Hokage, the village's leader and strongest ninja.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/xppeysfvDKVx775MFuH8Z9BlpMk.jpg</image:loc>
-      <image:title>Naruto (2002) – Stream on AnixTV</image:title>
-      <image:caption>Stream Naruto (2002) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Naruto Poster — AnixTV</image:title>
+      <image:caption>Naruto Uzumaki, a mischievous adolescent ninja, struggles as he searches for recognition and dreams of becoming the Hokage, the village's leader and strongest ninja.</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/31910</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2007-02-15</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/z0YhJvomqedHF85bplUJEotkN5l.jpg</image:loc>
+      <image:title>Naruto Shippūden — Anime Series on AnixTV</image:title>
+      <image:caption>After 2 and a half years Naruto finally returns to his village of Konoha, and sets about putting his ambitions to work. It will not be easy though as he has amassed a few...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/kV27j3Nz4d5z8u6mN3EJw9RiLg2.jpg</image:loc>
-      <image:title>Naruto Shippūden (2007) – Stream on AnixTV</image:title>
-      <image:caption>Stream Naruto Shippūden (2007) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Naruto Shippūden Poster — AnixTV</image:title>
+      <image:caption>After 2 and a half years Naruto finally returns to his village of Konoha, and sets about putting his ambitions to work. It will not be easy though as he has amassed a few...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/30623</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1992-04-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/2vEu810kBAgeyEvIYsCbNpPl4mf.jpg</image:loc>
+      <image:title>Crayon Shin-chan — Anime Series on AnixTV</image:title>
+      <image:caption>Shin-chan, the boy next door, is a walking disaster, creating chaos wherever he goes. With the body of a child and the mind of an adult, Shinchan is wreaking more havoc than...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/zg19Paur3lVVSh8J4LJVO1wgBIg.jpg</image:loc>
-      <image:title>Crayon Shin-chan (1992) – Stream on AnixTV</image:title>
-      <image:caption>Stream Crayon Shin-chan (1992) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Crayon Shin-chan Poster — AnixTV</image:title>
+      <image:caption>Shin-chan, the boy next door, is a walking disaster, creating chaos wherever he goes. With the body of a child and the mind of an adult, Shinchan is wreaking more havoc than...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/209867</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2023-09-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rBOnrVlck7BIlGeWVlzYiZeg4l2.jpg</image:loc>
+      <image:title>Frieren: Beyond Journey's End — Anime Series on AnixTV</image:title>
+      <image:caption>After the party of heroes defeated the Demon King, they restored peace to the land and returned to lives of solitude. Generations pass, and the elven mage Frieren comes face...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/dqZENchTd7lp5zht7BdlqM7RBhD.jpg</image:loc>
-      <image:title>Frieren: Beyond Journey&#x27;s End (2023) – Stream on AnixTV</image:title>
-      <image:caption>Stream Frieren: Beyond Journey&#x27;s End (2023) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Frieren: Beyond Journey's End Poster — AnixTV</image:title>
+      <image:caption>After the party of heroes defeated the Demon King, they restored peace to the land and returned to lives of solitude. Generations pass, and the elven mage Frieren comes face...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/46298</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2011-10-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/bFKKyCI89Xq98Gul8cGox8K3sZa.jpg</image:loc>
+      <image:title>Hunter x Hunter — Anime Series on AnixTV</image:title>
+      <image:caption>Gon, a young boy who lives on Whale Island, dreams of becoming a Hunter like his father, who left when Gon was still young.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/i2EEr2uBvRlAwJ8d8zTG2Y19mIa.jpg</image:loc>
-      <image:title>Hunter x Hunter (2011) – Stream on AnixTV</image:title>
-      <image:caption>Stream Hunter x Hunter (2011) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Hunter x Hunter Poster — AnixTV</image:title>
+      <image:caption>Gon, a young boy who lives on Whale Island, dreams of becoming a Hunter like his father, who left when Gon was still young.</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/12971</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1989-04-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ydf1CeiBLfdxiyNTpskM0802TKl.jpg</image:loc>
+      <image:title>Dragon Ball Z — Anime Series on AnixTV</image:title>
+      <image:caption>Now happily married and with a son, martial arts champion Goku must defend Earth from a series of extraterrestrial invaders bent on destruction.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/tusvRAKTvKseubkfepvYkNHx5xH.jpg</image:loc>
-      <image:title>Dragon Ball Z (1989) – Stream on AnixTV</image:title>
-      <image:caption>Stream Dragon Ball Z (1989) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Dragon Ball Z Poster — AnixTV</image:title>
+      <image:caption>Now happily married and with a son, martial arts champion Goku must defend Earth from a series of extraterrestrial invaders bent on destruction.</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/902</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2000-04-18</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/gJYZBM200Flldo6im3EEdXslR1j.jpg</image:loc>
+      <image:title>Yu-Gi-Oh! Duel Monsters — Anime Series on AnixTV</image:title>
+      <image:caption>Bullies often target someone frail and weak—someone exactly like Yûgi Muto. He treasures his Millennium Puzzle, an ancient Egyptian artifact that was brought into his...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/mM6c5ISlyKWtie2hGiZWo6hmlhU.jpg</image:loc>
-      <image:title>Yu-Gi-Oh! Duel Monsters (2000) – Stream on AnixTV</image:title>
-      <image:caption>Stream Yu-Gi-Oh! Duel Monsters (2000) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Yu-Gi-Oh! Duel Monsters Poster — AnixTV</image:title>
+      <image:caption>Bullies often target someone frail and weak—someone exactly like Yûgi Muto. He treasures his Millennium Puzzle, an ancient Egyptian artifact that was brought into his...</image:caption>
     </image:image>
   </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/323180</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1992-04-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rq6jDvr6VrQbawTk3Bmc2tgujoV.jpg</image:loc>
+      <image:title>クレヨンしんちゃん — Anime Series on AnixTV</image:title>
+      <image:caption>Watch クレヨンしんちゃん (Anime Series) in HD on AnixTV.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/kQo5FG8xSSKybH9vEYgR2aCB2Qa.jpg</image:loc>
-      <image:title>クレヨンしんちゃん (1992) – Stream on AnixTV</image:title>
-      <image:caption>Stream クレヨンしんちゃん (1992) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>クレヨンしんちゃん Poster — AnixTV</image:title>
+      <image:caption>Watch クレヨンしんちゃん (Anime Series) in HD on AnixTV.</image:caption>
     </image:image>
   </url>
+
   <url>
-    <loc>https://anixtv.buzz/tv/37854</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://anixtv.buzz/tv/42912</loc>
+    <lastmod>2008-10-05</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg</image:loc>
-      <image:title>One Piece (1999) – Stream on AnixTV</image:title>
-      <image:caption>Stream One Piece (1999) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zhtEYosjlYtNavbvImxcs36We4i.jpg</image:loc>
+      <image:title>Inazuma Eleven — Anime Series on AnixTV</image:title>
+      <image:caption>Mamoru Endou is a cheerful goalkeeper in Raimon Jr High, with six other players in the team. But there was a day when the team was almost lead to disbandment by Natsumi...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/9kQWvBMPWz1gykKLXuX6JBjC9uQ.jpg</image:loc>
+      <image:title>Inazuma Eleven Poster — AnixTV</image:title>
+      <image:caption>Mamoru Endou is a cheerful goalkeeper in Raimon Jr High, with six other players in the team. But there was a day when the team was almost lead to disbandment by Natsumi...</image:caption>
     </image:image>
   </url>
+
   <url>
-    <loc>https://anixtv.buzz/tv/31911</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://anixtv.buzz/tv/46392</loc>
+    <lastmod>2002-10-21</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
     <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg</image:loc>
-      <image:title>Fullmetal Alchemist: Brotherhood (2009) – Stream on AnixTV</image:title>
-      <image:caption>Stream Fullmetal Alchemist: Brotherhood (2009) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:loc>https://image.tmdb.org/t/p/w1280/1xlpfYGGFXOlYqQSUlFKEv4hqbt.jpg</image:loc>
+      <image:title>Duel Masters — Anime Series on AnixTV</image:title>
+      <image:caption>A mysterious organization is interested in fledging duelist Shobu Kirifuda's ability to bring Duel Master creatures to life. With the support of his friends, Shobu duels...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/t5ijeKzOukACRktUfbjuMIlqwfr.jpg</image:loc>
+      <image:title>Duel Masters Poster — AnixTV</image:title>
+      <image:caption>A mysterious organization is interested in fledging duelist Shobu Kirifuda's ability to bring Duel Master creatures to life. With the support of his friends, Shobu duels...</image:caption>
     </image:image>
   </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/127532</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/geCRueV3ElhRTr0xtJuEWJt6dJ1.jpg</image:loc>
-      <image:title>Solo Leveling (2024) – Stream on AnixTV</image:title>
-      <image:caption>Stream Solo Leveling (2024) anime series subbed and dubbed in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/42705</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/fEYVJu08En9A7n0e5TTpeoSjtIm.jpg</image:loc>
-      <image:title>Fighting Spirit (2000) – Stream on AnixTV</image:title>
-      <image:caption>Stream Fighting Spirit (2000) anime series subbed and dubbed in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/42573</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/nmmOKeydeeO4TKucpvyMA2o6gdD.jpg</image:loc>
-      <image:title>Slam Dunk (1993) – Stream on AnixTV</image:title>
-      <image:caption>Stream Slam Dunk (1993) anime series subbed and dubbed in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://anixtv.buzz/tv/62741</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://image.tmdb.org/t/p/w780/cRama3S1CMYXFu1LmUkMMPoC99O.jpg</image:loc>
-      <image:title>Kamisama Kiss (2012) – Stream on AnixTV</image:title>
-      <image:caption>Stream Kamisama Kiss (2012) anime series subbed and dubbed in HD on AnixTV.</image:caption>
-    </image:image>
-  </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/57706</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1989-04-15</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/dI2O0d5Dkk8tpuTvCkUKQw3LNMv.jpg</image:loc>
+      <image:title>Ranma ½ — Anime Series on AnixTV</image:title>
+      <image:caption>Ranma Saotome, a teenage martial artist, and his father Genma travel to the 'cursed training ground' of Jusenkyo in China. There, despite the warnings of the Chinese guard,...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/qb1R5iLZcjIgdDIfXFQXmJadQPI.jpg</image:loc>
-      <image:title>Ranma ½ (1989) – Stream on AnixTV</image:title>
-      <image:caption>Stream Ranma ½ (1989) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Ranma ½ Poster — AnixTV</image:title>
+      <image:caption>Ranma Saotome, a teenage martial artist, and his father Genma travel to the 'cursed training ground' of Jusenkyo in China. There, despite the warnings of the Chinese guard,...</image:caption>
     </image:image>
   </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65942</loc>
+    <lastmod>2016-04-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/7ZruEnSnHD6Jx5mF0hBt1E306Vt.jpg</image:loc>
+      <image:title>Re:ZERO -Starting Life in Another World- — Anime Series on AnixTV</image:title>
+      <image:caption>Natsuki Subaru, an ordinary high school student, is on his way home from the convenience store when he finds himself transported to another world. As he's lost and confused...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/oHqYrPAsIiTD5m4DuxumV4er8BU.jpg</image:loc>
+      <image:title>Re:ZERO -Starting Life in Another World- Poster — AnixTV</image:title>
+      <image:caption>Natsuki Subaru, an ordinary high school student, is on his way home from the convenience store when he finds himself transported to another world. As he's lost and confused...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/120089</loc>
+    <lastmod>2022-04-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/lysUnU6V0VfcthDbviuVlIqgHOR.jpg</image:loc>
+      <image:title>SPY x FAMILY — Anime Series on AnixTV</image:title>
+      <image:caption>A spy, an assassin and a telepath come together to pose as a family, each for their own reasons, while hiding their true identities from each other.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/7NAvPYPAu7MeHwP8E9sn81PqsRh.jpg</image:loc>
+      <image:title>SPY x FAMILY Poster — AnixTV</image:title>
+      <image:caption>A spy, an assassin and a telepath come together to pose as a family, each for their own reasons, while hiding their true identities from each other.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/125525</loc>
+    <lastmod>1975-01-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tcwBfLxzh9ZppxWaBvnmKgmD4cK.jpg</image:loc>
+      <image:title>Japanese Folklore Tales — Anime Series on AnixTV</image:title>
+      <image:caption>"Manga Nippon Mukashibanashi" was a series running from 1975 to 1994 (with a short stop) in japanese tv. Each episode contained 1 to 3 short folk tales from the rich...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/zVN6kwwmqHCA1rQNrzzSasus2lc.jpg</image:loc>
+      <image:title>Japanese Folklore Tales Poster — AnixTV</image:title>
+      <image:caption>"Manga Nippon Mukashibanashi" was a series running from 1975 to 1994 (with a short stop) in japanese tv. Each episode contained 1 to 3 short folk tales from the rich...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/220150</loc>
+    <lastmod>2023-04-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/d0axpGojOqDag5lDa0eNSEtw11l.jpg</image:loc>
+      <image:title>Pokémon Horizons — Anime Series on AnixTV</image:title>
+      <image:caption>Follow Liko and Roy as they unravel the mysteries that surround them and encounter Friede, Captain Pikachu, Amethio, and others during their exciting adventures!</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/amemXW39lMbNBJFRMJ5W7q9mLP2.jpg</image:loc>
+      <image:title>Pokémon Horizons Poster — AnixTV</image:title>
+      <image:caption>Follow Liko and Roy as they unravel the mysteries that surround them and encounter Friede, Captain Pikachu, Amethio, and others during their exciting adventures!</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/31572</loc>
+    <lastmod>1971-10-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/961SQWKlq6EQKN5lvXLR04YxSkw.jpg</image:loc>
+      <image:title>Lupin the 3rd — Anime Series on AnixTV</image:title>
+      <image:caption>Follow the exciting adventures of Arsene Lupin III, the grandson of the world's greatest thief, Arsene Lupin. Together with Daisuke Jigen, Goemon Ishikawa and his love...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/khfsxY7EyQsdEHzlnkn42CIjZI.jpg</image:loc>
+      <image:title>Lupin the 3rd Poster — AnixTV</image:title>
+      <image:caption>Follow the exciting adventures of Arsene Lupin III, the grandson of the world's greatest thief, Arsene Lupin. Together with Daisuke Jigen, Goemon Ishikawa and his love...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/94664</loc>
+    <lastmod>2021-01-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/4n254E5RVKprQbJNV86Kr5WuZaI.jpg</image:loc>
+      <image:title>Mushoku Tensei: Jobless Reincarnation — Anime Series on AnixTV</image:title>
+      <image:caption>When a 34-year-old underachiever gets run over by a truck, his story doesn't end there. Reincarnated in a new world as an infant, Rudy will seize every opportunity to live...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lDS7WuWrq6i1XC1AaKlf9qvJBVi.jpg</image:loc>
+      <image:title>Mushoku Tensei: Jobless Reincarnation Poster — AnixTV</image:title>
+      <image:caption>When a 34-year-old underachiever gets run over by a truck, his story doesn't end there. Reincarnated in a new world as an infant, Rudy will seize every opportunity to live...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/30991</loc>
+    <lastmod>1998-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/A4PHx94G7mvM3b8vsDJ5HEaQ6uv.jpg</image:loc>
+      <image:title>Cowboy Bebop — Anime Series on AnixTV</image:title>
+      <image:caption>In 2071, roughly fifty years after an accident with a hyperspace gateway made the Earth almost uninhabitable, humanity has colonized most of the rocky planets and moons of...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg</image:loc>
+      <image:title>Cowboy Bebop Poster — AnixTV</image:title>
+      <image:caption>In 2071, roughly fifty years after an accident with a hyperspace gateway made the Earth almost uninhabitable, humanity has colonized most of the rocky planets and moons of...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/80885</loc>
+    <lastmod>1981-09-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tJF9M5niAnb4fm881PGc2GwS0e1.jpg</image:loc>
+      <image:title>Ninja Hattori-kun — Anime Series on AnixTV</image:title>
+      <image:caption>11-year-old Kenichi Mitsuba is an average kid who goes to secondary school and struggles with his studies, he is very stubborn and is very lazy and therefore always ends up...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/zVSx7lXxRKqXiQMgN6QNGgNyF5R.jpg</image:loc>
+      <image:title>Ninja Hattori-kun Poster — AnixTV</image:title>
+      <image:caption>11-year-old Kenichi Mitsuba is an average kid who goes to secondary school and struggles with his studies, he is very stubborn and is very lazy and therefore always ends up...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/45247</loc>
+    <lastmod>2011-10-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/e1R4kNrWvSfb8AVViMp0okVJfuk.jpg</image:loc>
+      <image:title>Chihayafuru — Anime Series on AnixTV</image:title>
+      <image:caption>Chihaya Ayase has spent most of her life supporting her sister’s model career. When she meets a boy named Arata Wataya, he thinks Chihaya has potential to become a great...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/nUfL7xK5DjViiQAwHiRYlb6VMTE.jpg</image:loc>
+      <image:title>Chihayafuru Poster — AnixTV</image:title>
+      <image:caption>Chihaya Ayase has spent most of her life supporting her sister’s model career. When she meets a boy named Arata Wataya, he thinks Chihaya has potential to become a great...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/46195</loc>
+    <lastmod>2009-07-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/cHII6sQ91q8H5EMONKCwCQMauCP.jpg</image:loc>
+      <image:title>Monogatari — Anime Series on AnixTV</image:title>
+      <image:caption>Koyomi Araragi, a high school student, finds himself constantly encountering girls afflicted by supernatural "oddities." He dedicates himself to helping them, often with the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/zCEjjb1NH3LLsWeZx47wOeqkezf.jpg</image:loc>
+      <image:title>Monogatari Poster — AnixTV</image:title>
+      <image:caption>Koyomi Araragi, a high school student, finds himself constantly encountering girls afflicted by supernatural "oddities." He dedicates himself to helping them, often with the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/56426</loc>
+    <lastmod>1996-06-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/wFsroklBbearTJxmP63GsN0CbET.jpg</image:loc>
+      <image:title>KochiKame — Anime Series on AnixTV</image:title>
+      <image:caption>Ryotsu Kankichi, or Ryo-san for short, is an unconventional cop working at the local police station who loves money. Together with famous celebrities like Nakagawa and...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/ujltFuzCZ9FLe07kTRLZ2gpIJVY.jpg</image:loc>
+      <image:title>KochiKame Poster — AnixTV</image:title>
+      <image:caption>Ryotsu Kankichi, or Ryo-san for short, is an unconventional cop working at the local police station who loves money. Together with famous celebrities like Nakagawa and...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/69500</loc>
+    <lastmod>2008-07-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/xHjRfQIRlxug491JrKiEYl9vHM1.jpg</image:loc>
+      <image:title>Natsume's Book of Friends — Anime Series on AnixTV</image:title>
+      <image:caption>Natsume Takashi has the ability to see spirits, which he has long kept secret. However, once he inherits a strange book that belonged to his deceased grandmother, Reiko, he...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/6iIoK9LEM92hBEZD3aVQVCWeaRC.jpg</image:loc>
+      <image:title>Natsume's Book of Friends Poster — AnixTV</image:title>
+      <image:caption>Natsume Takashi has the ability to see spirits, which he has long kept secret. However, once he inherits a strange book that belonged to his deceased grandmother, Reiko, he...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/3570</loc>
+    <lastmod>1992-03-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/sNCpbcCcRadDBMTh6An1dBMakqr.jpg</image:loc>
+      <image:title>Sailor Moon — Anime Series on AnixTV</image:title>
+      <image:caption>One day, Usagi Tsukino, clumsy 2nd-year middle school student, stumbles upon a talking cat named Luna. Luna tells her that she is destined to be Sailor Moon, "champion of...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3cIE7XXtV9ADjvYNZNBBvWpsigR.jpg</image:loc>
+      <image:title>Sailor Moon Poster — AnixTV</image:title>
+      <image:caption>One day, Usagi Tsukino, clumsy 2nd-year middle school student, stumbles upon a talking cat named Luna. Luna tells her that she is destined to be Sailor Moon, "champion of...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/153485</loc>
+    <lastmod>1969-10-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tsCAhbrs3RIsHz5sdURsWxqTNAK.jpg</image:loc>
+      <image:title>Sazae-san — Anime Series on AnixTV</image:title>
+      <image:caption>The adventures of Sazae Fuguta and her family and friends in their Tokyo suburb.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/ovOdOiGr0xHxB8rCwLSXAchCrta.jpg</image:loc>
+      <image:title>Sazae-san Poster — AnixTV</image:title>
+      <image:caption>The adventures of Sazae Fuguta and her family and friends in their Tokyo suburb.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/128055</loc>
+    <lastmod>2010-03-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/o8indrE2OtMNOVszJqoChOJA4fV.jpg</image:loc>
+      <image:title>HANAKAPPA — Anime Series on AnixTV</image:title>
+      <image:caption>In the lush Yamabiko Village lives a family of Kappas who grow unique flowers on their heads. While the adults have permanent blossoms, a young kappa sprouts a different...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/9R4aWUq6t8QdAzVJPQqYwIvke9f.jpg</image:loc>
+      <image:title>HANAKAPPA Poster — AnixTV</image:title>
+      <image:caption>In the lush Yamabiko Village lives a family of Kappas who grow unique flowers on their heads. While the adults have permanent blossoms, a young kappa sprouts a different...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/80559</loc>
+    <lastmod>2018-04-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/f1OoogO23fHdm7NzCsCxjFPoQit.jpg</image:loc>
+      <image:title>Puzzle &amp; Dragons — Anime Series on AnixTV</image:title>
+      <image:caption>The story is set in modern day Japan following the growth of the protagonist Taiga Akashi, an elementary school kid who wants to be a professional gamer someday.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/oW9rE2Zo38eTBcCcnDl5tZijYHq.jpg</image:loc>
+      <image:title>Puzzle &amp; Dragons Poster — AnixTV</image:title>
+      <image:caption>The story is set in modern day Japan following the growth of the protagonist Taiga Akashi, an elementary school kid who wants to be a professional gamer someday.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/132791</loc>
+    <lastmod>1983-04-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/vaNcnuLNiNRPt9bbeTmdBXFw31W.jpg</image:loc>
+      <image:title>SUPERKID — Anime Series on AnixTV</image:title>
+      <image:caption>Mitsuo encountered Superman, an alien who is a part of a federation that tries to maintain peace in the galaxy. He then received a helmet (that also serves as a mask) that...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/1b79jRiod7H8P6L4hDU5i3ROBOb.jpg</image:loc>
+      <image:title>SUPERKID Poster — AnixTV</image:title>
+      <image:caption>Mitsuo encountered Superman, an alien who is a part of a federation that tries to maintain peace in the galaxy. He then received a helmet (that also serves as a mask) that...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/34163</loc>
+    <lastmod>1981-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/v9ODt8XqxhdlGsImgVi7NBKeMDX.jpg</image:loc>
+      <image:title>Urusei Yatsura — Anime Series on AnixTV</image:title>
+      <image:caption>The invasion of an alien race known as the Oni begins a new life for Ataru Moroboshi, a lecherous trouble-making tenth grader in the small town of Tomobiki. After...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/bs0Q5TMYVUTNXCPbuPBNylzqrxk.jpg</image:loc>
+      <image:title>Urusei Yatsura Poster — AnixTV</image:title>
+      <image:caption>The invasion of an alien race known as the Oni begins a new life for Ataru Moroboshi, a lecherous trouble-making tenth grader in the small town of Tomobiki. After...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/46437</loc>
+    <lastmod>2012-06-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/5CGM0vQpq0QBcslUXqoo0unlGPZ.jpg</image:loc>
+      <image:title>Kingdom — Anime Series on AnixTV</image:title>
+      <image:caption>In the Warring States period, young orphan Xin vows to aid King Zheng of Qin in his quest to unify China by becoming a general himself.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/dehuJJkKo50nYvCYppigrWejqLe.jpg</image:loc>
+      <image:title>Kingdom Poster — AnixTV</image:title>
+      <image:caption>In the Warring States period, young orphan Xin vows to aid King Zheng of Qin in his quest to unify China by becoming a general himself.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/112527</loc>
+    <lastmod>1985-04-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/xIYUHL2KEYNMAsjFuUCQQZsH7D1.jpg</image:loc>
+      <image:title>Obake no Q-tarō — Anime Series on AnixTV</image:title>
+      <image:caption>Q-taro, a monster, is living with the Ohara family. He can fly and make his body transparent, but he cannot turn his body into other things like other monsters do. He is a...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/acb9g0rlsFhy3LBPDvMF7Tso9Q0.jpg</image:loc>
+      <image:title>Obake no Q-tarō Poster — AnixTV</image:title>
+      <image:caption>Q-taro, a monster, is living with the Ohara family. He can fly and make his body transparent, but he cannot turn his body into other things like other monsters do. He is a...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/31911</loc>
+    <lastmod>2009-04-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/2UG177tWHy7xRmMKWJHB7nAUmKd.jpg</image:loc>
+      <image:title>Fullmetal Alchemist: Brotherhood — Anime Series on AnixTV</image:title>
+      <image:caption>Disregard for alchemy’s laws ripped half of Edward Elric’s limbs from his body and left his brother Alphonse’s soul clinging to a suit of armor. To restore what was lost,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg</image:loc>
+      <image:title>Fullmetal Alchemist: Brotherhood Poster — AnixTV</image:title>
+      <image:caption>Disregard for alchemy’s laws ripped half of Edward Elric’s limbs from his body and left his brother Alphonse’s soul clinging to a suit of armor. To restore what was lost,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/60761</loc>
+    <lastmod>2013-10-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/wq5ZykCAFrboIpz36O8pbrJG2dF.jpg</image:loc>
+      <image:title>Ace of the Diamond — Anime Series on AnixTV</image:title>
+      <image:caption>Scouted for his potential, brash left-handed pitcher Eijun Sawamura joins baseball powerhouse Seido High to become the undisputed ace of the team.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/wh9dA4w0iUMVpY7htFSiLDhLTYJ.jpg</image:loc>
+      <image:title>Ace of the Diamond Poster — AnixTV</image:title>
+      <image:caption>Scouted for his potential, brash left-handed pitcher Eijun Sawamura joins baseball powerhouse Seido High to become the undisputed ace of the team.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/35442</loc>
+    <lastmod>2011-01-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/3oJOO1vYBsXqkTbWtt8RFXLTfx3.jpg</image:loc>
+      <image:title>Cardfight!! Vanguard — Anime Series on AnixTV</image:title>
+      <image:caption>Aichi Sendou is a timid third-year middle school student who has always lived his life looking backwards rather than forward. However, he has a card called "Blaster Blade"...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/mm0ULBbs9XrHq4OAE8VUa84wvgi.jpg</image:loc>
+      <image:title>Cardfight!! Vanguard Poster — AnixTV</image:title>
+      <image:caption>Aichi Sendou is a timid third-year middle school student who has always lived his life looking backwards rather than forward. However, he has a card called "Blaster Blade"...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/60863</loc>
+    <lastmod>2014-04-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zr1MDQCPVB5uJEHxiO6Tukn4OjH.jpg</image:loc>
+      <image:title>Haikyu!! — Anime Series on AnixTV</image:title>
+      <image:caption>Inspired by a small-statured pro volleyball player, Hinata creates a volleyball team in his last year of middle school. Unfortunately the team is matched up against the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/8WEr48swcqe89Zsy5sdrGCASlIg.jpg</image:loc>
+      <image:title>Haikyu!! Poster — AnixTV</image:title>
+      <image:caption>Inspired by a small-statured pro volleyball player, Hinata creates a volleyball team in his last year of middle school. Unfortunately the team is matched up against the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/30981</loc>
+    <lastmod>2004-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/6T19aRp9zLMghZo1dTEwoNyreNZ.jpg</image:loc>
+      <image:title>Monster — Anime Series on AnixTV</image:title>
+      <image:caption>Kenzou Tenma, a Japanese brain surgeon in Germany, finds his life in utter turmoil after getting involved with a psychopath that was once a former patient.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/n5XNKXnoXpoXyfiCtXHOf8q8PFM.jpg</image:loc>
+      <image:title>Monster Poster — AnixTV</image:title>
+      <image:caption>Kenzou Tenma, a Japanese brain surgeon in Germany, finds his life in utter turmoil after getting involved with a psychopath that was once a former patient.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/30669</loc>
+    <lastmod>1992-10-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/uNM5dbnPJXJJs1eggepRWjSvdIR.jpg</image:loc>
+      <image:title>Yu Yu Hakusho — Anime Series on AnixTV</image:title>
+      <image:caption>After dying to save a boy, delinquent tough guy Yusuke Urameshi is granted another chance at life by redeeming himself as a "Spirit Detective."</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5OnjguJwkujo3R23w95EEX8eAEN.jpg</image:loc>
+      <image:title>Yu Yu Hakusho Poster — AnixTV</image:title>
+      <image:caption>After dying to save a boy, delinquent tough guy Yusuke Urameshi is granted another chance at life by redeeming himself as a "Spirit Detective."</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/194916</loc>
+    <lastmod>2022-04-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/wbgkqOVHzYnh1OyLPi2tIUd1dcp.jpg</image:loc>
+      <image:title>Chiikawa — Anime Series on AnixTV</image:title>
+      <image:caption>The story follows the sometimes happy, sometimes sad, and a tad stressful daily life of "some sort of small, cute creature" (Nanka Chiisakute Kawaii Yatsu) known as...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/t3chlG59sTIXNRYqbuBN7g5kX5o.jpg</image:loc>
+      <image:title>Chiikawa Poster — AnixTV</image:title>
+      <image:caption>The story follows the sometimes happy, sometimes sad, and a tad stressful daily life of "some sort of small, cute creature" (Nanka Chiisakute Kawaii Yatsu) known as...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/35610</loc>
+    <lastmod>2000-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/mVE1ULmLaYhCkBQPt3JC5xZC6T6.jpg</image:loc>
+      <image:title>InuYasha — Anime Series on AnixTV</image:title>
+      <image:caption>Kagome Higurashi is a modern day young girl who lives with her family by the old Higure shrine. Unbeknownst to Kagome, she is the reincarnation of priestess Kikyo and...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/rQHTNaynedeKurm0sNOsbAZg2oe.jpg</image:loc>
+      <image:title>InuYasha Poster — AnixTV</image:title>
+      <image:caption>Kagome Higurashi is a modern day young girl who lives with her family by the old Higure shrine. Unbeknownst to Kagome, she is the reincarnation of priestess Kikyo and...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/63164</loc>
+    <lastmod>2004-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/A5uC0yDFpZPEWqWcZ6SxJnPhZOb.jpg</image:loc>
+      <image:title>Sgt. Frog — Anime Series on AnixTV</image:title>
+      <image:caption>Alien frogs come to take over the planet &amp; get into all kinds of trouble while living under the roof of a small family.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/moJbMMEEBHFxqAfPVCnomnLiW23.jpg</image:loc>
+      <image:title>Sgt. Frog Poster — AnixTV</image:title>
+      <image:caption>Alien frogs come to take over the planet &amp; get into all kinds of trouble while living under the roof of a small family.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/45783</loc>
+    <lastmod>2012-04-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/fOyOP702oDeGyM2H4I8mQ5pdKne.jpg</image:loc>
+      <image:title>Kuroko's Basketball — Anime Series on AnixTV</image:title>
+      <image:caption>In the story, Kagami Taiga has just enrolled into Seirin High School when he meets Kuroko Tetsuya of the school's basketball team. Kuroko happens to be the shadowy sixth...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/qi8dlAgQEeahpEn1AOb5BJEOcVB.jpg</image:loc>
+      <image:title>Kuroko's Basketball Poster — AnixTV</image:title>
+      <image:caption>In the story, Kagami Taiga has just enrolled into Seirin High School when he meets Kuroko Tetsuya of the school's basketball team. Kuroko happens to be the shadowy sixth...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/45782</loc>
+    <lastmod>2012-07-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/wJi7fRmHw0wRMldUY28sSzXpp4G.jpg</image:loc>
+      <image:title>Sword Art Online — Anime Series on AnixTV</image:title>
+      <image:caption>In the near future, a Virtual Reality Massive Multiplayer Online Role-Playing Game (VRMMORPG) called Sword Art Online has been released where players control their avatars...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/9m8bFIXPg26taNrFSXGwEORVACD.jpg</image:loc>
+      <image:title>Sword Art Online Poster — AnixTV</image:title>
+      <image:caption>In the near future, a Virtual Reality Massive Multiplayer Online Role-Playing Game (VRMMORPG) called Sword Art Online has been released where players control their avatars...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/5622</loc>
+    <lastmod>2000-07-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/stA5GUrX734b4pmYHay4Rd6hOxU.jpg</image:loc>
+      <image:title>Hamtaro — Anime Series on AnixTV</image:title>
+      <image:caption>The cute and cuddly pet of 10-year-old Laura, Hamtaro is a small hamster with a big sense of adventure! Join Hamtaro and the adorable rodent rascals who captured the hearts...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/heeMIthcPavUaNJJl0YPARva2ua.jpg</image:loc>
+      <image:title>Hamtaro Poster — AnixTV</image:title>
+      <image:caption>The cute and cuddly pet of 10-year-old Laura, Hamtaro is a small hamster with a big sense of adventure! Join Hamtaro and the adorable rodent rascals who captured the hearts...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/34109</loc>
+    <lastmod>2007-04-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/fI3m5UjTMyigglkFeQWkPJgFLSC.jpg</image:loc>
+      <image:title>Bakugan Battle Brawlers — Anime Series on AnixTV</image:title>
+      <image:caption>Centers on the lives of creatures called Bakugan and the battle brawlers who possess them.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/tYSZCSW6wbHoS9aEijTv4xHgGbZ.jpg</image:loc>
+      <image:title>Bakugan Battle Brawlers Poster — AnixTV</image:title>
+      <image:caption>Centers on the lives of creatures called Bakugan and the battle brawlers who possess them.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/96316</loc>
+    <lastmod>2020-07-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ullfy98STkno11rDGi44SK6llwx.jpg</image:loc>
+      <image:title>Rent-a-Girlfriend — Anime Series on AnixTV</image:title>
+      <image:caption>Kinoshita Kazuya is a 20-year-old failure of a college student. He managed to kiss his girlfriend once, but was dumped after a month. Completely spiteful, Kazuya uses a...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/6ZpDPUNtVw6UdJoStvVlRZ62yAi.jpg</image:loc>
+      <image:title>Rent-a-Girlfriend Poster — AnixTV</image:title>
+      <image:caption>Kinoshita Kazuya is a 20-year-old failure of a college student. He managed to kiss his girlfriend once, but was dumped after a month. Completely spiteful, Kazuya uses a...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/40424</loc>
+    <lastmod>1998-04-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zBIIyH8yfdlfvvpEiG9PLwoVXc6.jpg</image:loc>
+      <image:title>Initial D — Anime Series on AnixTV</image:title>
+      <image:caption>Takumi’s job as a tofu delivery boy has turned him into one of the most formidable drivers around. Behind the wheel of his Eight-Six, he’s one with the road—and his life...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/2D8hJw0pYMulLgPw9sbRCI6Ox5I.jpg</image:loc>
+      <image:title>Initial D Poster — AnixTV</image:title>
+      <image:caption>Takumi’s job as a tofu delivery boy has turned him into one of the most formidable drivers around. Behind the wheel of his Eight-Six, he’s one with the road—and his life...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/73833</loc>
+    <lastmod>2017-10-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/KI2sFvqJHzc95WM7dcX9kM8tY1.jpg</image:loc>
+      <image:title>The Ancient Magus' Bride — Anime Series on AnixTV</image:title>
+      <image:caption>Hatori Chise has lived a life full of neglect and abuse, devoid of anything resembling love. Far from the warmth of family, she has had her share of troubles and pitfalls....</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xXGAFMGiG55oS8uzuVz7V5JxFb2.jpg</image:loc>
+      <image:title>The Ancient Magus' Bride Poster — AnixTV</image:title>
+      <image:caption>Hatori Chise has lived a life full of neglect and abuse, devoid of anything resembling love. Far from the warmth of family, she has had her share of troubles and pitfalls....</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/45950</loc>
+    <lastmod>2012-01-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/oF8PNdntjZ7DUrAvnhNPPNRi0q6.jpg</image:loc>
+      <image:title>High School DxD — Anime Series on AnixTV</image:title>
+      <image:caption>Issei Hyodo is your average perverted high school student whose one wish in life is to have his own harem, but he's got to be one of the unluckiest guys around. He goes on...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5a9vaaLDAZTYjgfWIw7ZYhL1m1A.jpg</image:loc>
+      <image:title>High School DxD Poster — AnixTV</image:title>
+      <image:caption>Issei Hyodo is your average perverted high school student whose one wish in life is to have his own harem, but he's got to be one of the unluckiest guys around. He goes on...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/20353</loc>
+    <lastmod>1999-02-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zJi8eaweBRbCjQU5C1HxucUCW6i.jpg</image:loc>
+      <image:title>Magical DoReMi — Anime Series on AnixTV</image:title>
+      <image:caption>Ojamajo Doremi, known as Magical DoReMi internationally, is a magical girl anime television series created by Toei Animation in 1999. It focuses on elementary school...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/iCINo8JNXswWelsEycO1frahHS1.jpg</image:loc>
+      <image:title>Magical DoReMi Poster — AnixTV</image:title>
+      <image:caption>Ojamajo Doremi, known as Magical DoReMi internationally, is a magical girl anime television series created by Toei Animation in 1999. It focuses on elementary school...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/56387</loc>
+    <lastmod>1984-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/hGRQM3wpjo3zrXN04wBEhWRK3ep.jpg</image:loc>
+      <image:title>Fist of the North Star — Anime Series on AnixTV</image:title>
+      <image:caption>It's the year 199x, and Earth burns with the fires of a nuclear holocaust. On the charred remains of the planet's surface, humans struggle desperately to survive a fearful...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/yypGXmBPvyJiD7pOeD2R3q84FlA.jpg</image:loc>
+      <image:title>Fist of the North Star Poster — AnixTV</image:title>
+      <image:caption>It's the year 199x, and Earth burns with the fires of a nuclear holocaust. On the charred remains of the planet's surface, humans struggle desperately to survive a fearful...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/76757</loc>
+    <lastmod>2018-04-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rT7DcPq4Fee6uStrl4t9Jv4iOnj.jpg</image:loc>
+      <image:title>Golden Kamuy — Anime Series on AnixTV</image:title>
+      <image:caption>A Russo-Japanese War veteran partners with an Ainu girl to find a treasure stolen from her people, but they’re not the only ones pursuing the gold.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/Ab1QIcwCAQUgs8Z8pTJnVPkKS0m.jpg</image:loc>
+      <image:title>Golden Kamuy Poster — AnixTV</image:title>
+      <image:caption>A Russo-Japanese War veteran partners with an Ainu girl to find a treasure stolen from her people, but they’re not the only ones pursuing the gold.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65931</loc>
+    <lastmod>2016-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/79lc4Rocfnn9RIv1YlHC0jeBsqf.jpg</image:loc>
+      <image:title>Bungo Stray Dogs — Anime Series on AnixTV</image:title>
+      <image:caption>Stalked by a beastly white tiger, Atsushi Nakajima has no idea that the menace lives inside him—a power that catches the attention of the Armed Detective Agency. Using...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/6AQmGhkYwAqW2OevjXbsh7tZnNO.jpg</image:loc>
+      <image:title>Bungo Stray Dogs Poster — AnixTV</image:title>
+      <image:caption>Stalked by a beastly white tiger, Atsushi Nakajima has no idea that the menace lives inside him—a power that catches the attention of the Armed Detective Agency. Using...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65503</loc>
+    <lastmod>2012-10-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/7uFbgLPpWRSBlbC96EjNaaRHg2Y.jpg</image:loc>
+      <image:title>Aikatsu! — Anime Series on AnixTV</image:title>
+      <image:caption>Ichigo Hoshimiya is a regular, ordinary middle school girl. But when her best friend Aoi invites her to join the idol training academy, Starlight Academy, her whole world is...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/tRALkRAPfXlDsJ8XPx9Shz4mvsC.jpg</image:loc>
+      <image:title>Aikatsu! Poster — AnixTV</image:title>
+      <image:caption>Ichigo Hoshimiya is a regular, ordinary middle school girl. But when her best friend Aoi invites her to join the idol training academy, Starlight Academy, her whole world is...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/67667</loc>
+    <lastmod>2016-04-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/w7PYFLVjf19azUbkJmFxid0sIt3.jpg</image:loc>
+      <image:title>Beyblade Burst — Anime Series on AnixTV</image:title>
+      <image:caption>Middle schooler Valt Aoi, with his Beyblade Valkyrie (Valtryek), faces off against friends, classmates, and rivals to become the world's number one Blader.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/fG7BHxDlntPyB57UuNo9sXmAmLV.jpg</image:loc>
+      <image:title>Beyblade Burst Poster — AnixTV</image:title>
+      <image:caption>Middle schooler Valt Aoi, with his Beyblade Valkyrie (Valtryek), faces off against friends, classmates, and rivals to become the world's number one Blader.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/34660</loc>
+    <lastmod>2000-04-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ypxQFuwYXa0yDBvl3zjwh8dY7Ie.jpg</image:loc>
+      <image:title>Saiyuki — Anime Series on AnixTV</image:title>
+      <image:caption>Many years ago, humans and demons lived in harmony. But that unity ended when demons started attacking humans and plotted a mission to unleash Gyumao - an evil demon...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xwvt1GANKwCELIXSeDdhZ2rEItQ.jpg</image:loc>
+      <image:title>Saiyuki Poster — AnixTV</image:title>
+      <image:caption>Many years ago, humans and demons lived in harmony. But that unity ended when demons started attacking humans and plotted a mission to unleash Gyumao - an evil demon...</image:caption>
+    </image:image>
+  </url>
+
   <url>
     <loc>https://anixtv.buzz/tv/35790</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>1998-04-07</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/w6a3S1E5p3UfFcP3jkieXlAY5mz.jpg</image:loc>
+      <image:title>Cardcaptor Sakura — Anime Series on AnixTV</image:title>
+      <image:caption>Sakura Kinomoto, an elementary school student who discovers that she possesses magical powers after accidentally freeing a set of magical cards from the book they had been...</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://image.tmdb.org/t/p/w780/dj0uI34MOkZMTE233tfRebs0YYx.jpg</image:loc>
-      <image:title>Cardcaptor Sakura (1998) – Stream on AnixTV</image:title>
-      <image:caption>Stream Cardcaptor Sakura (1998) anime series subbed and dubbed in HD on AnixTV.</image:caption>
+      <image:title>Cardcaptor Sakura Poster — AnixTV</image:title>
+      <image:caption>Sakura Kinomoto, an elementary school student who discovers that she possesses magical powers after accidentally freeing a set of magical cards from the book they had been...</image:caption>
     </image:image>
   </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/45857</loc>
+    <lastmod>2006-10-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/3wztM15Bq7TX3Kc8IzApqsOQQjK.jpg</image:loc>
+      <image:title>REBORN! — Anime Series on AnixTV</image:title>
+      <image:caption>Tsuna, a timid junior high student, is a failure at school, sports, and social life. But everything around Tsuna has been completely changed when a baby called Reborn, who...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/ewYjHmmyxIaM3heRO0eZaOA6xo2.jpg</image:loc>
+      <image:title>REBORN! Poster — AnixTV</image:title>
+      <image:caption>Tsuna, a timid junior high student, is a failure at school, sports, and social life. But everything around Tsuna has been completely changed when a baby called Reborn, who...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/83121</loc>
+    <lastmod>2019-01-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/dJ8yrSokdTMnhKJw06MllSfCegb.jpg</image:loc>
+      <image:title>Kaguya-sama: Love Is War — Anime Series on AnixTV</image:title>
+      <image:caption>Considered a genius due to having the highest grades in the country, Miyuki Shirogane leads the prestigious Shuchiin Academy's student council as its president, working...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5khbC6AuNgnvnoDbjIMKCOhEtIc.jpg</image:loc>
+      <image:title>Kaguya-sama: Love Is War Poster — AnixTV</image:title>
+      <image:caption>Considered a genius due to having the highest grades in the country, Miyuki Shirogane leads the prestigious Shuchiin Academy's student council as its president, working...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/42705</loc>
+    <lastmod>2000-10-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/uvCkSZwCTKnBtBOvDpcOvQA6xBg.jpg</image:loc>
+      <image:title>Fighting Spirit — Anime Series on AnixTV</image:title>
+      <image:caption>Makunouchi Ippo is an ordinary high school student in Japan. Since he spends most of his time away from school helping his mother run the family business, he doesn't get to...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/fEYVJu08En9A7n0e5TTpeoSjtIm.jpg</image:loc>
+      <image:title>Fighting Spirit Poster — AnixTV</image:title>
+      <image:caption>Makunouchi Ippo is an ordinary high school student in Japan. Since he spends most of his time away from school helping his mother run the family business, he doesn't get to...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/61374</loc>
+    <lastmod>2014-07-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/jnwRlthXIgJB75Mt9GEl93Dczki.jpg</image:loc>
+      <image:title>Tokyo Ghoul — Anime Series on AnixTV</image:title>
+      <image:caption>Ken Kaneki, a bookworm college student, meets Rize, a girl his own age with whom he shares many interests.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/1m4RlC9BTCbyY549TOdVQ5NRPcR.jpg</image:loc>
+      <image:title>Tokyo Ghoul Poster — AnixTV</image:title>
+      <image:caption>Ken Kaneki, a bookworm college student, meets Rize, a girl his own age with whom he shares many interests.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/30980</loc>
+    <lastmod>2008-10-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/73uQJImy9J9w93zFEh8JtdQVOQR.jpg</image:loc>
+      <image:title>A Certain Magical Index — Anime Series on AnixTV</image:title>
+      <image:caption>Touma Kamijou is a student living in Academy City, a highly advanced place in terms of technology. Despite being gauged as a level zero esper (no powers), he possesses on...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/v3Ka0J3iMte50oiH4cmXPISM3rm.jpg</image:loc>
+      <image:title>A Certain Magical Index Poster — AnixTV</image:title>
+      <image:caption>Touma Kamijou is a student living in Academy City, a highly advanced place in terms of technology. Despite being gauged as a level zero esper (no powers), he possesses on...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/889</loc>
+    <lastmod>2005-04-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/nSsfjnb6DePlWuNiygxfkGUMWIL.jpg</image:loc>
+      <image:title>Eureka Seven — Anime Series on AnixTV</image:title>
+      <image:caption>Renton Thurston desires to leave his home behind and join the mercenary group known as Gekkostate, hoping to find some adventure. When a robot crashes through Renton's...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/5Hq9bEoRasVUmIOmtY8HJHqB6FH.jpg</image:loc>
+      <image:title>Eureka Seven Poster — AnixTV</image:title>
+      <image:caption>Renton Thurston desires to leave his home behind and join the mercenary group known as Gekkostate, hoping to find some adventure. When a robot crashes through Renton's...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/25117</loc>
+    <lastmod>1970-04-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/l68oaI0Si0N8i0wFUm78tUSWVtq.jpg</image:loc>
+      <image:title>Tomorrow's Joe — Anime Series on AnixTV</image:title>
+      <image:caption>A young drifter named Joe Yabuki wanders through the slums of Tokyo, but when the local ruffians try to give him a hard time he teaches them a rough lesson with his fists....</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/r4Md98JillwZrjnuu1ehaZjynv0.jpg</image:loc>
+      <image:title>Tomorrow's Joe Poster — AnixTV</image:title>
+      <image:caption>A young drifter named Joe Yabuki wanders through the slums of Tokyo, but when the local ruffians try to give him a hard time he teaches them a rough lesson with his fists....</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/30977</loc>
+    <lastmod>2009-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/cGgqLzBGUY0dxsE5i3W7SXBGRbe.jpg</image:loc>
+      <image:title>A Certain Scientific Railgun — Anime Series on AnixTV</image:title>
+      <image:caption>Misaka's electro-manipulation skills - and her delightfully destructive railgun projectile movement - make her a rock star in Academy City. The techno-metropolis is filled...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/dZt1dqw0K4JGhwcqTh8yExHYK9w.jpg</image:loc>
+      <image:title>A Certain Scientific Railgun Poster — AnixTV</image:title>
+      <image:caption>Misaka's electro-manipulation skills - and her delightfully destructive railgun projectile movement - make her a rock star in Academy City. The techno-metropolis is filled...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/1429</loc>
+    <lastmod>2013-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rqbCbjB19amtOtFQbb3K2lgm2zv.jpg</image:loc>
+      <image:title>Attack on Titan — Anime Series on AnixTV</image:title>
+      <image:caption>100 years ago, the last remnants of humanity were forced to retreat behind the towering walls of a fortified city to escape the massive, man-eating Titans that roamed the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg</image:loc>
+      <image:title>Attack on Titan Poster — AnixTV</image:title>
+      <image:caption>100 years ago, the last remnants of humanity were forced to retreat behind the towering walls of a fortified city to escape the massive, man-eating Titans that roamed the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/85991</loc>
+    <lastmod>2019-04-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/2vIjTPITEoHeetz1jU4UxyHL9tg.jpg</image:loc>
+      <image:title>Fruits Basket — Anime Series on AnixTV</image:title>
+      <image:caption>After a family tragedy turns her life upside down, 16-year-old high school student Tohru Honda takes matters into her own hands and moves out… into a tent! Unfortunately for...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/9TGNcvMm91QXmnnCCYYqnYK0bK7.jpg</image:loc>
+      <image:title>Fruits Basket Poster — AnixTV</image:title>
+      <image:caption>After a family tragedy turns her life upside down, 16-year-old high school student Tohru Honda takes matters into her own hands and moves out… into a tent! Unfortunately for...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/37807</loc>
+    <lastmod>2009-04-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/dHQ6u5nRMCHGHLCl220iCah6jX0.jpg</image:loc>
+      <image:title>Beyblade: Metal Fight Beyblade — Anime Series on AnixTV</image:title>
+      <image:caption>A new cast of characters take on the continued battle between good and evil. Gingka, our hero, and his group of loyal friends take on a dangerous group called the Dark...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/AvzR1LroQFPs8mtvW761BZX92qx.jpg</image:loc>
+      <image:title>Beyblade: Metal Fight Beyblade Poster — AnixTV</image:title>
+      <image:caption>A new cast of characters take on the continued battle between good and evil. Gingka, our hero, and his group of loyal friends take on a dangerous group called the Dark...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/37567</loc>
+    <lastmod>1981-04-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/4K9mqtNbipQI7qfmLN4xCNitLL4.jpg</image:loc>
+      <image:title>Dr. Slump — Anime Series on AnixTV</image:title>
+      <image:caption>Senbei Norimaki, known by his nickname Dr. Slump, a genius yet under-respected inventor and roboticist, creates an android by the name of Arale, and poses her as his little...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/q19uWJMNLcyQ0I14DaH4XVwW8TQ.jpg</image:loc>
+      <image:title>Dr. Slump Poster — AnixTV</image:title>
+      <image:caption>Senbei Norimaki, known by his nickname Dr. Slump, a genius yet under-respected inventor and roboticist, creates an android by the name of Arale, and poses her as his little...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/71785</loc>
+    <lastmod>2015-10-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/kdTRIa25We8UDRNuBC9fhXRlHGY.jpg</image:loc>
+      <image:title>Mr. Osomatsu — Anime Series on AnixTV</image:title>
+      <image:caption>The lives of the now 20-something NEET Matsuno sextuplets and the bizarre adventures they find themselves into in the modern day.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/vEsmh6m9fUhJzGfLxUpliT3vqdh.jpg</image:loc>
+      <image:title>Mr. Osomatsu Poster — AnixTV</image:title>
+      <image:caption>The lives of the now 20-something NEET Matsuno sextuplets and the bizarre adventures they find themselves into in the modern day.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/64196</loc>
+    <lastmod>2015-07-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/q5WJxYTXNNJdEHxFCqd3S8pO4VA.jpg</image:loc>
+      <image:title>Overlord — Anime Series on AnixTV</image:title>
+      <image:caption>In the year 2138, virtual reality gaming is booming. Yggdrasil, a popular online game is quietly shut down one day. However, one player named Momonga decides to not log out....</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/K8ZUjxaj9F0t3AwJDz8ypzBynM.jpg</image:loc>
+      <image:title>Overlord Poster — AnixTV</image:title>
+      <image:caption>In the year 2138, virtual reality gaming is booming. Yggdrasil, a popular online game is quietly shut down one day. However, one player named Momonga decides to not log out....</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/13916</loc>
+    <lastmod>2006-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/z8IPicmEKXUO4I2UDdMEqw7RqOE.jpg</image:loc>
+      <image:title>Death Note — Anime Series on AnixTV</image:title>
+      <image:caption>Light Yagami is an ace student with great prospects—and he’s bored out of his mind. But all that changes when he finds the Death Note, a notebook dropped by a rogue...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/tCZFfYTIwrR7n94J6G14Y4hAFU6.jpg</image:loc>
+      <image:title>Death Note Poster — AnixTV</image:title>
+      <image:caption>Light Yagami is an ace student with great prospects—and he’s bored out of his mind. But all that changes when he finds the Death Note, a notebook dropped by a rogue...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/44317</loc>
+    <lastmod>2012-04-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/anrVGmcs2fn8cn8WNZ7Low6NkSQ.jpg</image:loc>
+      <image:title>Saint Seiya Omega — Anime Series on AnixTV</image:title>
+      <image:caption>The god of war and guardian of his namesake planet, Mars, was once sealed away by Seiya, but time has passed and his revival is at hand. Meanwhile, Saori Kido is raising the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/rgPgae8BIu4wsTNzXsI4wtt30pn.jpg</image:loc>
+      <image:title>Saint Seiya Omega Poster — AnixTV</image:title>
+      <image:caption>The god of war and guardian of his namesake planet, Mars, was once sealed away by Seiya, but time has passed and his revival is at hand. Meanwhile, Saori Kido is raising the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/105009</loc>
+    <lastmod>2021-04-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zYIFOocMfsKAEysBjhZ8akfXFdB.jpg</image:loc>
+      <image:title>Tokyo Revengers — Anime Series on AnixTV</image:title>
+      <image:caption>Takemichi Hanagaki is a freelancer that’s reached the absolute pits of despair in his life. He finds out that the only girlfriend he ever had, in middle school, Hinata...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/arB3L9pZZBSzUPSC8BEv8c3X0bF.jpg</image:loc>
+      <image:title>Tokyo Revengers Poster — AnixTV</image:title>
+      <image:caption>Takemichi Hanagaki is a freelancer that’s reached the absolute pits of despair in his life. He finds out that the only girlfriend he ever had, in middle school, Hinata...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/97525</loc>
+    <lastmod>2021-04-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/fBWZQOPl5CuYxdXRb0uNVX8mgcG.jpg</image:loc>
+      <image:title>To Your Eternity — Anime Series on AnixTV</image:title>
+      <image:caption>An immortal being takes on the form of a human boy, wandering the earth and experiencing the pains and joys of life throughout his story without end.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lA2jRBubr2OLOlbkJXuBXYqv4A9.jpg</image:loc>
+      <image:title>To Your Eternity Poster — AnixTV</image:title>
+      <image:caption>An immortal being takes on the form of a human boy, wandering the earth and experiencing the pains and joys of life throughout his story without end.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/72517</loc>
+    <lastmod>2017-07-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/d3yNn379emGP8xztqeOsB9oLNG2.jpg</image:loc>
+      <image:title>Classroom of the Elite — Anime Series on AnixTV</image:title>
+      <image:caption>Kiyotaka Ayanokouji enrolls at the prestigious Tokyo Koudo Ikusei Academy, but is assigned to Class 1-D, where students with behavioral problems are housed. The school...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/ejzwSIch2VEoQL5pyUWfEJ8vh8R.jpg</image:loc>
+      <image:title>Classroom of the Elite Poster — AnixTV</image:title>
+      <image:caption>Kiyotaka Ayanokouji enrolls at the prestigious Tokyo Koudo Ikusei Academy, but is assigned to Class 1-D, where students with behavioral problems are housed. The school...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/890</loc>
+    <lastmod>1995-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/awR8ZpAmieF0Pnc1AXxcCbEUjug.jpg</image:loc>
+      <image:title>Neon Genesis Evangelion — Anime Series on AnixTV</image:title>
+      <image:caption>At the turn of the century, the Angels returned to Earth, seeking to wipe out humanity in an apocalyptic fury. Devastated, mankind's last remnants moved underground to wait...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/y2ah9t0navXyIvoHg1uIbIHO3tt.jpg</image:loc>
+      <image:title>Neon Genesis Evangelion Poster — AnixTV</image:title>
+      <image:caption>At the turn of the century, the Angels returned to Earth, seeking to wipe out humanity in an apocalyptic fury. Devastated, mankind's last remnants moved underground to wait...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/35894</loc>
+    <lastmod>2003-04-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/n4MfPSRk5PzHeVrm43NHam8oH5d.jpg</image:loc>
+      <image:title>Zatch Bell! — Anime Series on AnixTV</image:title>
+      <image:caption>Takamine Kiyomaro, a depressed don't-care-about-the-world guy, was suddenly given a little demon named Zatch Bell to take care of. Little does he know that Zatch is...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/cBcHLTG8UgtKi1i1iN0XVcRAB78.jpg</image:loc>
+      <image:title>Zatch Bell! Poster — AnixTV</image:title>
+      <image:caption>Takamine Kiyomaro, a depressed don't-care-about-the-world guy, was suddenly given a little demon named Zatch Bell to take care of. Little does he know that Zatch is...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/117465</loc>
+    <lastmod>2023-04-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zlXW7Y5LvqTQBlhalMKc0gUrYYE.jpg</image:loc>
+      <image:title>Hell's Paradise — Anime Series on AnixTV</image:title>
+      <image:caption>For a chance at a pardon, a ninja assassin joins other condemned criminals on a journey to a mysterious island to retrieve an elixir of immortality.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/1V9I7SvZbYoMbSvdtnlkkq9SB1k.jpg</image:loc>
+      <image:title>Hell's Paradise Poster — AnixTV</image:title>
+      <image:caption>For a chance at a pardon, a ninja assassin joins other condemned criminals on a journey to a mysterious island to retrieve an elixir of immortality.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/27845</loc>
+    <lastmod>2001-10-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/7apk7MDXON2zZ2ntXgaIusHrUNa.jpg</image:loc>
+      <image:title>The Prince of Tennis — Anime Series on AnixTV</image:title>
+      <image:caption>Tennis prodigiy Ryoma Echizen enters the tennis powerhouse Seishun Academy. Once he fights his way onto the team, the game will never be the same.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/atwLUO5yHwMteP9TcW1LQSbWyqA.jpg</image:loc>
+      <image:title>The Prince of Tennis Poster — AnixTV</image:title>
+      <image:caption>Tennis prodigiy Ryoma Echizen enters the tennis powerhouse Seishun Academy. Once he fights his way onto the team, the game will never be the same.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/32377</loc>
+    <lastmod>1983-04-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/1YTo2OpO7GP6k5cq9A0pR6hAWZP.jpg</image:loc>
+      <image:title>Armored Trooper VOTOMS — Anime Series on AnixTV</image:title>
+      <image:caption>The story of stoic Armored Trooper pilot Chirico Cuvie and his quest for answers after a sudden betrayal leaves him on the run from his own military.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/hYv6w515vwe3IowcvbPrk4R6ckl.jpg</image:loc>
+      <image:title>Armored Trooper VOTOMS Poster — AnixTV</image:title>
+      <image:caption>The story of stoic Armored Trooper pilot Chirico Cuvie and his quest for answers after a sudden betrayal leaves him on the run from his own military.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/38251</loc>
+    <lastmod>2011-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/j6u5ekbEjavBLUYBPfoXZh4G4Jg.jpg</image:loc>
+      <image:title>Toriko — Anime Series on AnixTV</image:title>
+      <image:caption>In a world where gastronomy reigns, Gourmet Hunter Toriko hunts rare ingredients and animals to create his ultimate full-course meal.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/hXOIPTWn8XoODLBxiatYUAqyS1t.jpg</image:loc>
+      <image:title>Toriko Poster — AnixTV</image:title>
+      <image:caption>In a world where gastronomy reigns, Gourmet Hunter Toriko hunts rare ingredients and animals to create his ultimate full-course meal.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/31724</loc>
+    <lastmod>2006-10-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/5hS2OIuZSKGkR8R5l3bY5zh04Ce.jpg</image:loc>
+      <image:title>Code Geass: Lelouch of the Rebellion — Anime Series on AnixTV</image:title>
+      <image:caption>Japan has been invaded and conquered by the Britannian Empire. Japan is now known as Area 11 and its citizens known as Elevens. The Britannian Empire takes away Japan's...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/1cFqtyKUbdo1IurdpkK4tDthUJO.jpg</image:loc>
+      <image:title>Code Geass: Lelouch of the Rebellion Poster — AnixTV</image:title>
+      <image:caption>Japan has been invaded and conquered by the Britannian Empire. Japan is now known as Area 11 and its citizens known as Elevens. The Britannian Empire takes away Japan's...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65336</loc>
+    <lastmod>2016-10-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/mLzJpP9YRexGbvgiqunirAM5HAA.jpg</image:loc>
+      <image:title>March Comes In Like a Lion — Anime Series on AnixTV</image:title>
+      <image:caption>This is a gentle tale about people trying to regain something. And it is a tale of battle. Rei Kiriyama had lost his family in an accident when he was young. Now he is a...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/sokReNdjEwG2TkdUzJcVnD6sChT.jpg</image:loc>
+      <image:title>March Comes In Like a Lion Poster — AnixTV</image:title>
+      <image:caption>This is a gentle tale about people trying to regain something. And it is a tale of battle. Rei Kiriyama had lost his family in an accident when he was young. Now he is a...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/80609</loc>
+    <lastmod>1988-03-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/39bnzUkZTfekyz1HVXN4eHxiCaX.jpg</image:loc>
+      <image:title>Kiteretsu Daihyakka — Anime Series on AnixTV</image:title>
+      <image:caption>The main character is a scientific genius boy named Kiteretsu, who has built a companion robot named Korosuke. He frequently travels in time with his friends and Korosuke in...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3UoNmOT7E7o7FcGmzTMmcw1WGGU.jpg</image:loc>
+      <image:title>Kiteretsu Daihyakka Poster — AnixTV</image:title>
+      <image:caption>The main character is a scientific genius boy named Kiteretsu, who has built a companion robot named Korosuke. He frequently travels in time with his friends and Korosuke in...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/5653</loc>
+    <lastmod>2002-03-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/evF4Go6zuLKmL1yHsLILFxPVYbm.jpg</image:loc>
+      <image:title>MegaMan NT Warrior — Anime Series on AnixTV</image:title>
+      <image:caption>In the year 20XX, a young boy named Netto Hikari receives a very special gift as he enters the 5th grade: his very own customized Net Navi, Rockman.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/roZllkX4mOoDAKljFtpYJzD41Kn.jpg</image:loc>
+      <image:title>MegaMan NT Warrior Poster — AnixTV</image:title>
+      <image:caption>In the year 20XX, a young boy named Netto Hikari receives a very special gift as he enters the 5th grade: his very own customized Net Navi, Rockman.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/127532</loc>
+    <lastmod>2024-01-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/xMNH87maNLt9n2bMDYeI6db5VFm.jpg</image:loc>
+      <image:title>Solo Leveling — Anime Series on AnixTV</image:title>
+      <image:caption>They say whatever doesn’t kill you makes you stronger, but that’s not the case for the world’s weakest hunter Sung Jinwoo. After being brutally slaughtered by monsters in a...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/geCRueV3ElhRTr0xtJuEWJt6dJ1.jpg</image:loc>
+      <image:title>Solo Leveling Poster — AnixTV</image:title>
+      <image:caption>They say whatever doesn’t kill you makes you stronger, but that’s not the case for the world’s weakest hunter Sung Jinwoo. After being brutally slaughtered by monsters in a...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/312359</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/kIDWT8gOEu6AufLKvT3Zq0gRodh.jpg</image:loc>
+      <image:title>Dragon Ball Super: Beerus — Anime Series on AnixTV</image:title>
+      <image:caption>When Beerus, the God of Destruction, awakens in search of a worthy rival, Goku and his friends face an epic battle to stop him from destroying Earth. Remastered and...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3brrJ6mSESdGh1uo2YON9tDVXXB.jpg</image:loc>
+      <image:title>Dragon Ball Super: Beerus Poster — AnixTV</image:title>
+      <image:caption>When Beerus, the God of Destruction, awakens in search of a worthy rival, Goku and his friends face an epic battle to stop him from destroying Earth. Remastered and...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/284445</loc>
+    <lastmod>2025-06-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/6omimfVty4JD3LXzI5LHEGhXjwn.jpg</image:loc>
+      <image:title>Takopi's Original Sin — Anime Series on AnixTV</image:title>
+      <image:caption>A Happy alien, Takopi, lands on Earth with one mission: to spread happiness! When he meets Shizuka, a lonely fourth grader, he vows to bring back her smile using his magical...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xPXDVhVKt0XM34ihoUVMHtLYTw8.jpg</image:loc>
+      <image:title>Takopi's Original Sin Poster — AnixTV</image:title>
+      <image:caption>A Happy alien, Takopi, lands on Earth with one mission: to spread happiness! When he meets Shizuka, a lonely fourth grader, he vows to bring back her smile using his magical...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/271607</loc>
+    <lastmod>2025-07-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/lxVEmUsZscXk3xyCg4V5FCbvliF.jpg</image:loc>
+      <image:title>The Fragrant Flower Blooms with Dignity — Anime Series on AnixTV</image:title>
+      <image:caption>When the intimidating Rintaro meets the open-minded Kaoruko, the unlikely duo grows closer. The issue? Their neighboring high schools hate each other.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/g1sYAQt0OeCxzyfagSEqxUlsLnt.jpg</image:loc>
+      <image:title>The Fragrant Flower Blooms with Dignity Poster — AnixTV</image:title>
+      <image:caption>When the intimidating Rintaro meets the open-minded Kaoruko, the unlikely duo grows closer. The issue? Their neighboring high schools hate each other.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/196950</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/7zSko8MBo8UxJi2fPwglXFz7gV.jpg</image:loc>
+      <image:title>Witch Hat Atelier — Anime Series on AnixTV</image:title>
+      <image:caption>In a world where only witches can cast magic, they must avoid being seen by ordinary people while casting. While Coco does her chores, she daydreams of becoming a witch....</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/78m1Tv3suHmUryTI9VNPwKLKjHZ.jpg</image:loc>
+      <image:title>Witch Hat Atelier Poster — AnixTV</image:title>
+      <image:caption>In a world where only witches can cast magic, they must avoid being seen by ordinary people while casting. While Coco does her chores, she daydreams of becoming a witch....</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/42573</loc>
+    <lastmod>1993-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/eklM8HZeGKB5KMKRqkuff0yW0Oq.jpg</image:loc>
+      <image:title>Slam Dunk — Anime Series on AnixTV</image:title>
+      <image:caption>Sakuragi Hanamichi is a junior high punk used to getting into fights and being rejected by girls but upon entering high school he meets the girl of his dreams, Haruko Akagi....</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/nmmOKeydeeO4TKucpvyMA2o6gdD.jpg</image:loc>
+      <image:title>Slam Dunk Poster — AnixTV</image:title>
+      <image:caption>Sakuragi Hanamichi is a junior high punk used to getting into fights and being rejected by girls but upon entering high school he meets the girl of his dreams, Haruko Akagi....</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/85937</loc>
+    <lastmod>2019-04-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/nTvM4mhqNlHIvUkI1gVnW6XP7GG.jpg</image:loc>
+      <image:title>Demon Slayer: Kimetsu no Yaiba — Anime Series on AnixTV</image:title>
+      <image:caption>After a demon attack leaves his family slain and his sister cursed, Tanjiro embarks upon a perilous journey to find a cure and avenge those he's lost.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg</image:loc>
+      <image:title>Demon Slayer: Kimetsu no Yaiba Poster — AnixTV</image:title>
+      <image:caption>After a demon attack leaves his family slain and his sister cursed, Tanjiro embarks upon a perilous journey to find a cure and avenge those he's lost.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/62741</loc>
+    <lastmod>2012-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/cttisz5q4LHwyRYlIj9S7oQa27v.jpg</image:loc>
+      <image:title>Kamisama Kiss — Anime Series on AnixTV</image:title>
+      <image:caption>Nanami was just a normal high school girl down on her luck until a stranger’s lips marked her as the new Land God and turned her world upside down. Now, she’s figuring out...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/cRama3S1CMYXFu1LmUkMMPoC99O.jpg</image:loc>
+      <image:title>Kamisama Kiss Poster — AnixTV</image:title>
+      <image:caption>Nanami was just a normal high school girl down on her luck until a stranger’s lips marked her as the new Land God and turned her world upside down. Now, she’s figuring out...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/207250</loc>
+    <lastmod>2023-04-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/31VJnwcy3VOhoqETJEFIO58ZVfF.jpg</image:loc>
+      <image:title>The Dangers in My Heart — Anime Series on AnixTV</image:title>
+      <image:caption>Kyotaro Ichikawa, a boy barely clinging to the bottom rung of his school's social ladder, secretly believes he’s the tortured lead in some psychological thriller. He spends...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/bC8Bx0VHLZzvPCXzuDnvTIbzVIU.jpg</image:loc>
+      <image:title>The Dangers in My Heart Poster — AnixTV</image:title>
+      <image:caption>Kyotaro Ichikawa, a boy barely clinging to the bottom rung of his school's social ladder, secretly believes he’s the tortured lead in some psychological thriller. He spends...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65930</loc>
+    <lastmod>2016-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/3ILMlmC30QUnYkY3XEBOyJ82Dqu.jpg</image:loc>
+      <image:title>My Hero Academia — Anime Series on AnixTV</image:title>
+      <image:caption>Izuku has dreamt of being a hero all his life—a lofty goal for anyone, but especially challenging for a kid with no superpowers. That’s right, in a world where eighty...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg</image:loc>
+      <image:title>My Hero Academia Poster — AnixTV</image:title>
+      <image:caption>Izuku has dreamt of being a hero all his life—a lofty goal for anyone, but especially challenging for a kid with no superpowers. That’s right, in a world where eighty...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/37419</loc>
+    <lastmod>1999-09-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/zCJkiqMFoxcpYPKqhIhStEeVF2c.jpg</image:loc>
+      <image:title>Zoids: Chaotic Century — Anime Series on AnixTV</image:title>
+      <image:caption>Set on the distant planet Zi, the story unfolds in a world where biomechanical creatures called Zoids serve as powerful weapons in the long-standing conflict between the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/aVGuBvoBr9ujme4uUkAIRYk5vlt.jpg</image:loc>
+      <image:title>Zoids: Chaotic Century Poster — AnixTV</image:title>
+      <image:caption>Set on the distant planet Zi, the story unfolds in a world where biomechanical creatures called Zoids serve as powerful weapons in the long-standing conflict between the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/95269</loc>
+    <lastmod>2020-01-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/hhRhddxhSInMAuIqcx2rP61FmlS.jpg</image:loc>
+      <image:title>Toilet-Bound Hanako-kun — Anime Series on AnixTV</image:title>
+      <image:caption>To be united with her crush, a hopeless romantic summons the ghost in the girls' bathroom at her school. But she's shocked when the ghost is a boy!</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/h1X1G8Q9Ba9Vy1YIgXHduenP8nv.jpg</image:loc>
+      <image:title>Toilet-Bound Hanako-kun Poster — AnixTV</image:title>
+      <image:caption>To be united with her crush, a hopeless romantic summons the ghost in the girls' bathroom at her school. But she's shocked when the ghost is a boy!</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/61663</loc>
+    <lastmod>2014-10-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/x6jWDL4H9TaBLGEvyej0qKiirBU.jpg</image:loc>
+      <image:title>Your Lie in April — Anime Series on AnixTV</image:title>
+      <image:caption>Kousei Arima was a genius pianist until his mother's sudden death took away his ability to play. Each day was dull for Kousei. But, then he meets a violinist named Kaori...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/rRjfH3ckTYz8z8aSkJshFL4VyK9.jpg</image:loc>
+      <image:title>Your Lie in April Poster — AnixTV</image:title>
+      <image:caption>Kousei Arima was a genius pianist until his mother's sudden death took away his ability to play. Each day was dull for Kousei. But, then he meets a violinist named Kaori...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/9302</loc>
+    <lastmod>2001-04-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rRoqRhFoUGUoCXSdxDjplML2SSK.jpg</image:loc>
+      <image:title>Digimon Tamers — Anime Series on AnixTV</image:title>
+      <image:caption>Takato, Ruki, and Lee are children who have, by fate, received real Digimon, unlike the imaginary ones in the card game they play. Each of the children, or Digimon Tamers,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/r8MYNECZkwprDATctOc8rDFQ8at.jpg</image:loc>
+      <image:title>Digimon Tamers Poster — AnixTV</image:title>
+      <image:caption>Takato, Ruki, and Lee are children who have, by fate, received real Digimon, unlike the imaginary ones in the card game they play. Each of the children, or Digimon Tamers,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/80564</loc>
+    <lastmod>2018-07-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/kzxoIVHMSwOq7Pry11vSq4ujLwz.jpg</image:loc>
+      <image:title>Banana Fish — Anime Series on AnixTV</image:title>
+      <image:caption>A teenaged gang leader in New York City faces his abuser and rival gangs alongside a photojournalist from Japan as they investigate a deadly new drug.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/d2TW5Rtd0uCasHlQygsDfWCROl2.jpg</image:loc>
+      <image:title>Banana Fish Poster — AnixTV</image:title>
+      <image:caption>A teenaged gang leader in New York City faces his abuser and rival gangs alongside a photojournalist from Japan as they investigate a deadly new drug.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/86031</loc>
+    <lastmod>2019-07-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/lN13BPAEnc5iXmoxxBQHOZ1ScfZ.jpg</image:loc>
+      <image:title>Dr. STONE — Anime Series on AnixTV</image:title>
+      <image:caption>One fateful day, all of humanity was petrified by a blinding flash of light. After several millennia, high schooler Taiju awakens and finds himself lost in a world of...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xbZQ3fDl0y5mt0ARwfeyrgQ4JTw.jpg</image:loc>
+      <image:title>Dr. STONE Poster — AnixTV</image:title>
+      <image:caption>One fateful day, all of humanity was petrified by a blinding flash of light. After several millennia, high schooler Taiju awakens and finds himself lost in a world of...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/9160</loc>
+    <lastmod>1976-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/9A5h3Z1nIZCb3zUXQIOlAe9NSjm.jpg</image:loc>
+      <image:title>Candy Candy — Anime Series on AnixTV</image:title>
+      <image:caption>This story is about a girl, Candy, who is a orphan. She is a nice and optimistic girl and she has a warm heart. When she was a child, she lived in an orphanage called Pony's...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/uO9V1FkqLTJdAodHn9Sdg3Nwy1.jpg</image:loc>
+      <image:title>Candy Candy Poster — AnixTV</image:title>
+      <image:caption>This story is about a girl, Candy, who is a orphan. She is a nice and optimistic girl and she has a warm heart. When she was a child, she lived in an orphanage called Pony's...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/65844</loc>
+    <lastmod>2016-01-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rvZJxD36tKoglL8fXoMMWKGQfM.jpg</image:loc>
+      <image:title>KONOSUBA - God's blessing on this wonderful world! — Anime Series on AnixTV</image:title>
+      <image:caption>After a traffic accident, Kazuma Sato’s disappointingly brief life was supposed to be over, but he wakes up to see a beautiful girl before him. She claims to be a goddess,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/oRaOeQlwktbGSd2T31FYAcgHZlh.jpg</image:loc>
+      <image:title>KONOSUBA - God's blessing on this wonderful world! Poster — AnixTV</image:title>
+      <image:caption>After a traffic accident, Kazuma Sato’s disappointingly brief life was supposed to be over, but he wakes up to see a beautiful girl before him. She claims to be a goddess,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/28136</loc>
+    <lastmod>1996-01-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/xogL7RDFo7c21nrGDabYT9FFzTH.jpg</image:loc>
+      <image:title>Rurouni Kenshin — Anime Series on AnixTV</image:title>
+      <image:caption>The Meiji Era was one of great renewal for Japan, where swords and killing were outlawed. However, many survivors from the time of Revolution still live, lurking in the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lQ4p6OF9KjagTfs8otZt0VTe3Al.jpg</image:loc>
+      <image:title>Rurouni Kenshin Poster — AnixTV</image:title>
+      <image:caption>The Meiji Era was one of great renewal for Japan, where swords and killing were outlawed. However, many survivors from the time of Revolution still live, lurking in the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/82739</loc>
+    <lastmod>2018-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/4i7jjgEXSZbp5e2eOM7OeMKP1NU.jpg</image:loc>
+      <image:title>Rascal Does Not Dream of Bunny Girl Senpai — Anime Series on AnixTV</image:title>
+      <image:caption>Puberty Syndrome—a rumored, mysterious syndrome that only affects those in their puberty. For example, a bunny girl suddenly appeared in front of Sakuta Azusagawa. The bunny...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/bZ7ih7sC7VJ7Lmm6177lqwXt5PI.jpg</image:loc>
+      <image:title>Rascal Does Not Dream of Bunny Girl Senpai Poster — AnixTV</image:title>
+      <image:caption>Puberty Syndrome—a rumored, mysterious syndrome that only affects those in their puberty. For example, a bunny girl suddenly appeared in front of Sakuta Azusagawa. The bunny...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/114410</loc>
+    <lastmod>2022-10-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/5DUMPBSnHOZsbBv81GFXZXvDpo6.jpg</image:loc>
+      <image:title>Chainsaw Man — Anime Series on AnixTV</image:title>
+      <image:caption>Denji has a simple dream—to live a happy and peaceful life, spending time with a girl he likes. This is a far cry from reality, however, as Denji is forced by the yakuza...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/npdB6eFzizki0WaZ1OvKcJrWe97.jpg</image:loc>
+      <image:title>Chainsaw Man Poster — AnixTV</image:title>
+      <image:caption>Denji has a simple dream—to live a happy and peaceful life, spending time with a girl he likes. This is a far cry from reality, however, as Denji is forced by the yakuza...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/88040</loc>
+    <lastmod>2019-07-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/k76NuWGNLInN9WjhH7zhAcXBxvX.jpg</image:loc>
+      <image:title>given — Anime Series on AnixTV</image:title>
+      <image:caption>Ritsuka’s lost his spark for music—until he hears Mafuyu sing. One voice pulls him back in, and suddenly, everything starts to change between them.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/lTP5yFKt2wzv8vM4EheNgIejEVu.jpg</image:loc>
+      <image:title>given Poster — AnixTV</image:title>
+      <image:caption>Ritsuka’s lost his spark for music—until he hears Mafuyu sing. One voice pulls him back in, and suddenly, everything starts to change between them.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/240411</loc>
+    <lastmod>2024-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/uNTrRKIOyKYISthoeizghtXPEOK.jpg</image:loc>
+      <image:title>Dan Da Dan — Anime Series on AnixTV</image:title>
+      <image:caption>In a bet to prove whether ghosts or aliens exist, two high schoolers face terrifying paranormal threats, gain superpowers and maybe even fall in love?!</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/6qfZAOEUFIrbUH3JvePclx1nXzz.jpg</image:loc>
+      <image:title>Dan Da Dan Poster — AnixTV</image:title>
+      <image:caption>In a bet to prove whether ghosts or aliens exist, two high schoolers face terrifying paranormal threats, gain superpowers and maybe even fall in love?!</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/110070</loc>
+    <lastmod>2021-01-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/ldUbhEbyI28M6PiAkL0hZ2o8bOT.jpg</image:loc>
+      <image:title>Horimiya — Anime Series on AnixTV</image:title>
+      <image:caption>A secret life is the one thing they have in common. At school, Hori is a prim and perfect social butterfly, but the truth is she's a brash homebody. Meanwhile, under a...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/iSOKGl5KIeOCAtigUDCfFZe2cOi.jpg</image:loc>
+      <image:title>Horimiya Poster — AnixTV</image:title>
+      <image:caption>A secret life is the one thing they have in common. At school, Hori is a prim and perfect social butterfly, but the truth is she's a brash homebody. Meanwhile, under a...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/83100</loc>
+    <lastmod>2019-01-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/lLjIOxGIVnUVBHQFCBYzo7OAMHt.jpg</image:loc>
+      <image:title>Dororo — Anime Series on AnixTV</image:title>
+      <image:caption>During the Warring States period, the young thief Dororo encounters Hyakkimaru, a strange, sightless boy who wields fearsome prosthetics in place of his missing limbs. Parts...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/mLSJO9lj2RMHdzHJMNMoksmwlbv.jpg</image:loc>
+      <image:title>Dororo Poster — AnixTV</image:title>
+      <image:caption>During the Warring States period, the young thief Dororo encounters Hyakkimaru, a strange, sightless boy who wields fearsome prosthetics in place of his missing limbs. Parts...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/75214</loc>
+    <lastmod>2018-01-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/2e2AEk7Jmn8CztM62hoUyEEWw0B.jpg</image:loc>
+      <image:title>Violet Evergarden — Anime Series on AnixTV</image:title>
+      <image:caption>The war is over, and Violet Evergarden needs a job. Scarred and emotionless, she takes a job as a letter writer to understand herself and her past.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/61EwFPqc0r1uJo6la49J55F8bQ8.jpg</image:loc>
+      <image:title>Violet Evergarden Poster — AnixTV</image:title>
+      <image:caption>The war is over, and Violet Evergarden needs a job. Scarred and emotionless, she takes a job as a letter writer to understand herself and her past.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/77721</loc>
+    <lastmod>2018-04-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/jwAUfgwFEzMYUh3lUht8VBB1SU7.jpg</image:loc>
+      <image:title>Real Girl — Anime Series on AnixTV</image:title>
+      <image:caption>Tsutsui Hikari (a.k.a "Tsuttsun") is a high school student who is content with his virtual life of anime and video games. One day, he gets stuck cleaning the pool with...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/3UmNynM1YXkYylyontGXPHncjOC.jpg</image:loc>
+      <image:title>Real Girl Poster — AnixTV</image:title>
+      <image:caption>Tsutsui Hikari (a.k.a "Tsuttsun") is a high school student who is content with his virtual life of anime and video games. One day, he gets stuck cleaning the pool with...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/88803</loc>
+    <lastmod>2019-07-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/sPN7Ylc7swmyukJeQBNcRAl9usS.jpg</image:loc>
+      <image:title>Vinland Saga — Anime Series on AnixTV</image:title>
+      <image:caption>For a thousand years, the Vikings have made quite a name and reputation for themselves as the strongest families with a thirst for violence. Thorfinn, the son of one of the...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/vUHlpA5c1NXkds59reY3HMb4Abs.jpg</image:loc>
+      <image:title>Vinland Saga Poster — AnixTV</image:title>
+      <image:caption>For a thousand years, the Vikings have made quite a name and reputation for themselves as the strongest families with a thirst for violence. Thorfinn, the son of one of the...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/35935</loc>
+    <lastmod>1997-10-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/bXi8lEPppxvtNFDkgIw7nj19psC.jpg</image:loc>
+      <image:title>Berserk — Anime Series on AnixTV</image:title>
+      <image:caption>Guts, a wandering mercenary, joins the Band of the Hawk after being defeated in a duel by Griffith, the group's leader and founder. Together, they dominate every battle, but...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/xctRBSZzvoHDHz38ZZUGxRYetvG.jpg</image:loc>
+      <image:title>Berserk Poster — AnixTV</image:title>
+      <image:caption>Guts, a wandering mercenary, joins the Band of the Hawk after being defeated in a duel by Griffith, the group's leader and founder. Together, they dominate every battle, but...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/76121</loc>
+    <lastmod>2018-01-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/tKh3pc5MEjCIGV7hSJX76qi8aGA.jpg</image:loc>
+      <image:title>DARLING in the FRANXX — Anime Series on AnixTV</image:title>
+      <image:caption>The distant future: Humanity established the mobile fort city, Plantation, upon the ruined wasteland. Within the city were pilot quarters, Mistilteinn, otherwise known as...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/m6R8gI3brohD6izeVCXFmuGeV2m.jpg</image:loc>
+      <image:title>DARLING in the FRANXX Poster — AnixTV</image:title>
+      <image:caption>The distant future: Humanity established the mobile fort city, Plantation, upon the ruined wasteland. Within the city were pilot quarters, Mistilteinn, otherwise known as...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/256721</loc>
+    <lastmod>2025-07-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/vlFoUig0nHKH0cH0OY1tk2uxGRL.jpg</image:loc>
+      <image:title>Gachiakuta — Anime Series on AnixTV</image:title>
+      <image:caption>Accused of murder and thrown into the Pit, a young orphan joins a group of monster fighters with special powers to uncover the truth and seek vengeance.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jH78nLFrTU6aP7hY7KO6DZHFLoX.jpg</image:loc>
+      <image:title>Gachiakuta Poster — AnixTV</image:title>
+      <image:caption>Accused of murder and thrown into the Pit, a young orphan joins a group of monster fighters with special powers to uncover the truth and seek vengeance.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/56568</loc>
+    <lastmod>2006-04-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/oDjjcXWIWBbeb6hDE28y4LpTaJd.jpg</image:loc>
+      <image:title>NANA — Anime Series on AnixTV</image:title>
+      <image:caption>Nana Osaki and Nana Komatsu meet while traveling to Tokyo in pursuit of their respective dreams, and decide to be roommates. Although drastically different people, the two...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/egEROVWFVUupRhK03Bj5IVGAEGu.jpg</image:loc>
+      <image:title>NANA Poster — AnixTV</image:title>
+      <image:caption>Nana Osaki and Nana Komatsu meet while traveling to Tokyo in pursuit of their respective dreams, and decide to be roommates. Although drastically different people, the two...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/42444</loc>
+    <lastmod>1986-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/xqi7xzgzed2TyVuoXBmm6neYGee.jpg</image:loc>
+      <image:title>Saint Seiya — Anime Series on AnixTV</image:title>
+      <image:caption>Ages ago, the goddess Athena was served by fighters called Saints who channeled the power of the Cosmos within them. Now a youth named Seiya has trained to become a Saint...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/dhtiYYbob8saEUFWle3aWgVY28M.jpg</image:loc>
+      <image:title>Saint Seiya Poster — AnixTV</image:title>
+      <image:caption>Ages ago, the goddess Athena was served by fighters called Saints who channeled the power of the Cosmos within them. Now a youth named Seiya has trained to become a Saint...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/68129</loc>
+    <lastmod>2016-10-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/mWwWhDiQWONiSS4Go12TTjNw0E5.jpg</image:loc>
+      <image:title>Yuri!!! on Ice — Anime Series on AnixTV</image:title>
+      <image:caption>While on the verge of retirement, skater Yuri Katsuki meets Yuri Plisetsky and Victor Nikiforov, two skaters who rekindle his competitive fire.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/oxenakJNCj06JrWHENjvwaWGcSz.jpg</image:loc>
+      <image:title>Yuri!!! on Ice Poster — AnixTV</image:title>
+      <image:caption>While on the verge of retirement, skater Yuri Katsuki meets Yuri Plisetsky and Victor Nikiforov, two skaters who rekindle his competitive fire.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/67389</loc>
+    <lastmod>2013-10-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/pLXzjzd5fKNHBHUldvkKgptHpmJ.jpg</image:loc>
+      <image:title>Golden Time — Anime Series on AnixTV</image:title>
+      <image:caption>Banri Tada is a freshman at a Tokyo law school. After an accident, he suffers severe memory loss. Despite the incident, he befriends fellow freshman, Mitsuo Yanagisawa,...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/8HfxpBAOTNbWRemKwaLKNRjzaiy.jpg</image:loc>
+      <image:title>Golden Time Poster — AnixTV</image:title>
+      <image:caption>Banri Tada is a freshman at a Tokyo law school. After an accident, he suffers severe memory loss. Despite the incident, he befriends fellow freshman, Mitsuo Yanagisawa,...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/100049</loc>
+    <lastmod>2020-10-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/rnf2BDKeF1sxPEPhAcdvL0auuxr.jpg</image:loc>
+      <image:title>TONIKAWA: Over the Moon for You — Anime Series on AnixTV</image:title>
+      <image:caption>Nasa Yuzaki falls in love at first sight after an encounter with the mysterious Tsukasa. When Nasa earnestly confesses his feelings, she replies, "I'll date you, but only if...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/jJKTrIfZKoFV66HGMzSa4tkObK0.jpg</image:loc>
+      <image:title>TONIKAWA: Over the Moon for You Poster — AnixTV</image:title>
+      <image:caption>Nasa Yuzaki falls in love at first sight after an encounter with the mysterious Tsukasa. When Nasa earnestly confesses his feelings, she replies, "I'll date you, but only if...</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/40143</loc>
+    <lastmod>2001-07-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/f7DC5Qu0MJBtbAK9zCOU2rzz6NG.jpg</image:loc>
+      <image:title>Shaman King — Anime Series on AnixTV</image:title>
+      <image:caption>Asakura Yoh is a shaman, a person who communicates with ghosts. He enters the Shaman Fight, for whoever wins the tournament gets to commune with the Great Spirit, God......</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/35KDiG56R1CRqGsq2aVvasdSBdG.jpg</image:loc>
+      <image:title>Shaman King Poster — AnixTV</image:title>
+      <image:caption>Asakura Yoh is a shaman, a person who communicates with ghosts. He enters the Shaman Fight, for whoever wins the tournament gets to commune with the Great Spirit, God......</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv/67075</loc>
+    <lastmod>2016-07-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w1280/kP5duNJEbTfXpBs6CITsaZ88pQi.jpg</image:loc>
+      <image:title>Mob Psycho 100 — Anime Series on AnixTV</image:title>
+      <image:caption>Shigeo Kageyama, a.k.a. "Mob," is a boy who has trouble expressing himself, but who happens to be a powerful esper. Mob is determined to live a normal life and keeps his ESP...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.tmdb.org/t/p/w780/vR7hwaGQ0ySRoq1WobiNRaPs4WO.jpg</image:loc>
+      <image:title>Mob Psycho 100 Poster — AnixTV</image:title>
+      <image:caption>Shigeo Kageyama, a.k.a. "Mob," is a boy who has trouble expressing himself, but who happens to be a powerful esper. Mob is determined to live a normal life and keeps his ESP...</image:caption>
+    </image:image>
+  </url>
+
 </urlset>
