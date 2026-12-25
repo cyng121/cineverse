@@ -18,9 +18,93 @@ export interface RemoteProfile {
 
 const BROADCAST_CHANNEL_NAME = 'cineverse_profile_sync_channel'
 
+// VM fallback storage is used ONLY when the primary Supabase Storage upload fails.
+// It lives on the existing AnixTV domain (no extra DNS/domain required).
+const FALLBACK_MEDIA_ORIGIN = (
+  (import.meta.env.VITE_MEDIA_FALLBACK_ORIGIN as string | undefined) || 'https://anixtv.buzz'
+).replace(/\/+$/, '')
+
+/** True when a profile media URL points at this VM's fallback media service. */
+export function isFallbackProfileMediaUrl(url: string | undefined, userId?: string): boolean {
+  if (!url || !url.startsWith(`${FALLBACK_MEDIA_ORIGIN}/media/`)) return false
+  if (userId) return url.startsWith(`${FALLBACK_MEDIA_ORIGIN}/media/${userId}/`)
+  return true
+}
+
+async function getSupabaseAccessToken(): Promise<string | null> {
+  if (!supabase) return null
+  try {
+    const { data } = await supabase.auth.getSession()
+    return data.session?.access_token || null
+  } catch {
+    return null
+  }
+}
+
+async function uploadToFallbackStorage(file: File, type: 'avatar' | 'banner'): Promise<string> {
+  const token = await getSupabaseAccessToken()
+  if (!token) throw new Error('Please sign in again and retry the upload.')
+
+  const controller = new AbortController()
+  const timer = window.setTimeout(() => controller.abort(), 90_000)
+  try {
+    const form = new FormData()
+    form.append('file', file, file.name || `${type}.${file.type.split('/').pop() || 'bin'}`)
+    const res = await fetch(`${FALLBACK_MEDIA_ORIGIN}/api/media/upload?type=${type}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: form,
+      signal: controller.signal,
+    })
+    const data = (await res.json().catch(() => null)) as { url?: string; message?: string; error?: string } | null
+    if (!res.ok || !data?.url) {
+      if (res.status === 507) throw new Error('Fallback media storage is full. Please try again later or paste a direct URL.')
+      if (res.status === 413) throw new Error(data?.message || 'File is too large for fallback storage (10 MB images/GIFs, 25 MB videos).')
+      if (res.status === 415) throw new Error('Unsupported file type. Use JPG, PNG, WebP, AVIF, GIF, MP4, WebM, MOV, or OGG.')
+      if (res.status === 429) throw new Error('Too many uploads. Please wait a minute and try again.')
+      if (res.status === 401) throw new Error('Session expired. Please sign in again and retry the upload.')
+      throw new Error(data?.message || 'Fallback upload failed. Please try again.')
+    }
+    return data.url
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw new Error('Fallback upload timed out. Please check your connection and try again.')
+    }
+    throw err instanceof Error ? err : new Error('Fallback upload failed. Please try again.')
+  } finally {
+    window.clearTimeout(timer)
+  }
+}
+
+/**
+ * Best-effort cleanup of the VM fallback copy for a slot. Called when a user
+ * resets their media or successfully switches back to Supabase Storage.
+ */
+export async function deleteFallbackProfileMedia(type: 'avatar' | 'banner'): Promise<void> {
+  try {
+    const token = await getSupabaseAccessToken()
+    if (!token) return
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => controller.abort(), 15_000)
+    try {
+      await fetch(`${FALLBACK_MEDIA_ORIGIN}/api/media?type=${type}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+        signal: controller.signal,
+      })
+    } finally {
+      window.clearTimeout(timer)
+    }
+  } catch (err) {
+    console.warn('Fallback media cleanup notice:', err)
+  }
+}
+
 /**
  * Upload a local avatar or banner media (static images, GIFs, animated WebP, or MP4/WebM videos)
  * to Supabase Storage in the 'profiles' bucket.
+ * If Supabase Storage fails (quota, network error, timeout), falls back to the
+ * AnixTV VM media service and returns its public cache-busted URL.
  * Generates an account-scoped storage path: `${userId}/${type}-${timestamp}.${ext}`
  * Sets appropriate MIME headers for smooth video streaming and animated playback.
  */
@@ -28,6 +112,7 @@ export async function uploadProfileMedia(
   userId: string,
   file: File,
   type: 'avatar' | 'banner',
+  previousUrl?: string,
 ): Promise<string> {
   const mimeMap: Record<string, string> = {
     'video/mp4': 'mp4',
@@ -86,6 +171,10 @@ export async function uploadProfileMedia(
           .getPublicUrl(filePath)
 
         if (publicUrlData?.publicUrl) {
+          // Successfully back on primary storage: remove an older VM fallback copy for this slot.
+          if (previousUrl && isFallbackProfileMediaUrl(previousUrl, userId)) {
+            await deleteFallbackProfileMedia(type)
+          }
           return publicUrlData.publicUrl
         }
       } else {
@@ -96,13 +185,8 @@ export async function uploadProfileMedia(
     }
   }
 
-  // Fallback: convert file to data URL for immediate persistence
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(reader.result as string)
-    reader.onerror = () => reject(new Error('Failed to read media file'))
-    reader.readAsDataURL(file)
-  })
+  // Fallback: upload to the VM fallback media service (HTTPS, per-user, quota guarded).
+  return uploadToFallbackStorage(file, type)
 }
 
 /**

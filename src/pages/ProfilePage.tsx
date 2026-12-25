@@ -24,6 +24,8 @@ import {
 import {
   uploadProfileMedia,
   fetchRemoteProfile,
+  isFallbackProfileMediaUrl,
+  deleteFallbackProfileMedia,
 } from '@/services/database/profileService'
 import {
   getWatchHistory,
@@ -230,16 +232,19 @@ export default function ProfilePage() {
   const handleSaveProfileChanges = async () => {
     setIsSaving(true)
     try {
+      const previousUrl = modalMode === 'avatar' ? user?.avatarUrl : user?.bannerUrl
       let finalMediaUrl = imageUrlInput.trim()
 
       if (selectedFile && user?.id) {
         try {
-          const storageUrl = await uploadProfileMedia(user.id, selectedFile, modalMode)
+          const storageUrl = await uploadProfileMedia(user.id, selectedFile, modalMode, previousUrl)
           if (storageUrl) {
             finalMediaUrl = storageUrl
           }
         } catch (uploadErr) {
-          console.warn('Storage upload error, using local buffer:', uploadErr)
+          console.warn('Storage upload error:', uploadErr)
+          alert(uploadErr instanceof Error ? uploadErr.message : 'Upload failed. Please try again.')
+          return
         }
       }
 
@@ -254,6 +259,18 @@ export default function ProfilePage() {
         })
       }
 
+      // Replacing/clearing a VM fallback URL with a pasted URL or empty value:
+      // remove the old fallback file once the profile update is saved.
+      if (
+        !selectedFile &&
+        user?.id &&
+        previousUrl &&
+        isFallbackProfileMediaUrl(previousUrl, user.id) &&
+        !isFallbackProfileMediaUrl(finalMediaUrl, user.id)
+      ) {
+        await deleteFallbackProfileMedia(modalMode)
+      }
+
       setEditModalOpen(false)
       setSelectedFile(null)
     } finally {
@@ -264,10 +281,14 @@ export default function ProfilePage() {
   const handleRemoveCustomImage = async () => {
     setIsSaving(true)
     try {
+      const previousUrl = modalMode === 'avatar' ? user?.avatarUrl : user?.bannerUrl
       if (modalMode === 'avatar') {
         await updateUserProfileAsync({ avatarUrl: undefined })
       } else {
         await updateUserProfileAsync({ bannerUrl: undefined })
+      }
+      if (user?.id && previousUrl && isFallbackProfileMediaUrl(previousUrl, user.id)) {
+        await deleteFallbackProfileMedia(modalMode)
       }
       setImageUrlInput('')
       setSelectedFile(null)
@@ -1070,7 +1091,7 @@ export default function ProfilePage() {
                 <span>Choose file</span>
               </button>
               <p className="text-xs text-neutral-500 mt-1.5">
-                JPG, PNG, GIF, WebP, MP4, or WebM.
+                JPG, PNG, GIF, WebP, AVIF, MP4, WebM, MOV, or OGG. If backup storage is used: images/GIFs up to 10 MB, videos up to 25 MB.
               </p>
             </div>
 
