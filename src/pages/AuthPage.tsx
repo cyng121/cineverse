@@ -467,8 +467,8 @@ export default function AuthPage() {
             {!santaFailed ? (
               <div className="relative w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border border-white/25 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
                 <img
-                  src="/assets/aistudio/image_0b30b38d.png"
-                  alt="Holiday anime character wearing a Santa hat"
+                  src="/assets/aistudio/image_f52502a6.png"
+                  alt="Holiday anime character holding a Merry Christmas book"
                   onError={() => setSantaFailed(true)}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center"
