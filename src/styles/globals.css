@@ -235,6 +235,35 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* ─── Tilted Login Backdrop Marquee ───────────────────── */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft var(--marquee-duration, 44s) linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight var(--marquee-duration, 48s) linear infinite;
+  will-change: transform;
+}
+
 /* ─── Accessibility: Reduced motion ───────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,

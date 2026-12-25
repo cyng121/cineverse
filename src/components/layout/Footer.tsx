@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
 import DiscordIcon from '@/components/common/DiscordIcon'
 import { BarSnowCap } from '@/components/common/SnowDriftCap'
+import NewYearBanner from '@/components/common/NewYearBanner'
+import { BrandLogo } from '@/components/common/BrandLogo'
 
 const CURRENT_YEAR = new Date().getFullYear()
 const DISCORD_INVITE_URL = 'https://discord.gg/AgFTWxj4ds'
@@ -16,6 +18,13 @@ export default function Footer() {
         <BarSnowCap className="absolute -top-2 left-0 right-0 h-3 opacity-65" />
       )}
       <div className="max-w-5xl mx-auto space-y-6">
+        {/* Brand Logo */}
+        <div>
+          <Link to="/" className="inline-flex items-center" aria-label="AnixTV Home">
+            <BrandLogo size="md" />
+          </Link>
+        </div>
+
         {/* Navigational Links */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-gray-400">
           <Link to="/" className="hover:text-white transition-colors">Home</Link>
@@ -47,6 +56,9 @@ export default function Footer() {
             comprehensive metadata, ratings, and trailers powered by the TMDB API.
           </p>
         </div>
+
+        {/* New Year 2027 Countdown */}
+        <NewYearBanner />
 
         {/* Clean Disclaimer */}
         <div className="rounded-lg bg-white/[0.02] border border-white/[0.06] p-4">

@@ -59,6 +59,12 @@ export function toggleChristmasTheme() {
   listeners.forEach((l) => l())
 }
 
+export function triggerNewYearFireworkBurst() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('cineverse:firework-burst'))
+  }
+}
+
 export function useChristmasTheme() {
   const isChristmas = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
@@ -68,7 +74,11 @@ export function useChristmasTheme() {
     }
   }, [isChristmas])
 
-  return { isChristmas, toggleChristmas: toggleChristmasTheme }
+  return {
+    isChristmas,
+    toggleChristmas: toggleChristmasTheme,
+    triggerFireworkBurst: triggerNewYearFireworkBurst,
+  }
 }
 
 export default useChristmasTheme

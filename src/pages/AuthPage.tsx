@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef, type FormEvent } from 'react'
+import { useState, useEffect, useRef, useMemo, type FormEvent, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowLeft, CheckCircle2, UserPlus, LogIn, Compass, HelpCircle } from 'lucide-react'
-import SpiderWebBackground from '@/components/auth/SpiderWebBackground'
+import { Eye, EyeOff, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { useSEO } from '@/hooks/useSEO'
 import {
   signInWithEmailPassword,
@@ -13,12 +12,56 @@ import {
   exchangeAuthCode,
 } from '@/services/auth/authService'
 import { supabase } from '@/utils/supabase/client'
+import { tmdbBackdrop } from '@/services/api/client'
+import { MOCK_MOVIES, MOCK_TV_SHOWS, MOCK_HOLIDAY_MOVIES } from '@/services/api/mockData'
+import { getTrendingMovies } from '@/services/movies/movieService'
+import { getTrendingTVShows } from '@/services/tv/tvService'
+import SnowfallCanvas from '@/components/common/SnowfallCanvas'
+import NewYearCanvas from '@/components/common/NewYearCanvas'
+import SantaHat from '@/components/common/SantaHat'
+import { LogoSnowCap } from '@/components/common/SnowDriftCap'
+import { ChristmasTreeIcon } from '@/components/common/ChristmasIcons'
+import { NewYearStarburstIcon } from '@/components/common/NewYearIcons'
+import useChristmasTheme from '@/hooks/useChristmasTheme'
+
+function getNewYearRemaining() {
+  const diff = new Date(2027, 0, 1, 0, 0, 0).getTime() - Date.now()
+  if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0, isPast: true }
+  return {
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff / 3600000) % 24),
+    minutes: Math.floor((diff / 60000) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+    isPast: false,
+  }
+}
+
+function pad2(n: number) {
+  return String(n).padStart(2, '0')
+}
+
+function buildFallbackCollage(): string[] {
+  const paths = [
+    ...MOCK_MOVIES.map((m) => m.backdrop_path),
+    ...MOCK_TV_SHOWS.map((t) => t.backdrop_path),
+    ...MOCK_HOLIDAY_MOVIES.map((m) => m.backdrop_path),
+  ].filter((p): p is string => Boolean(p))
+
+  const unique = Array.from(new Set(paths))
+  if (unique.length === 0) return []
+  const filled: string[] = []
+  while (filled.length < 25) {
+    filled.push(...unique)
+  }
+  return filled.slice(0, 25)
+}
 
 export default function AuthPage() {
   const navigate = useNavigate()
+  const { isChristmas, triggerFireworkBurst } = useChristmasTheme()
 
   useSEO({
-    title: 'Account Authentication | AnixTV',
+    title: 'Sign In | AnixTV',
     noindex: true,
   })
 
@@ -30,7 +73,55 @@ export default function AuthPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
+  const [santaFailed, setSantaFailed] = useState(false)
+  const [nyCountdown, setNyCountdown] = useState(() => getNewYearRemaining())
   const activePopupRef = useRef<Window | null>(null)
+
+  const initialBackdrops = useMemo(() => buildFallbackCollage(), [])
+  const [collageBackdrops, setCollageBackdrops] = useState<string[]>(initialBackdrops)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNyCountdown(getNewYearRemaining())
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  // Optionally enrich the diagonal collage wall with live trending TMDB backdrops
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadCollage() {
+      try {
+        const [moviesRes, tvRes] = await Promise.all([
+          getTrendingMovies('week'),
+          getTrendingTVShows('week'),
+        ])
+        if (cancelled) return
+
+        const livePaths = [
+          ...moviesRes.results.map((m) => m.backdrop_path),
+          ...tvRes.results.map((t) => t.backdrop_path),
+        ].filter((p): p is string => Boolean(p))
+
+        const merged = Array.from(new Set([...livePaths, ...initialBackdrops]))
+        if (merged.length > 0) {
+          const filled: string[] = []
+          while (filled.length < 25) {
+            filled.push(...merged)
+          }
+          setCollageBackdrops(filled.slice(0, 25))
+        }
+      } catch {
+        // Silently keep bundled fallback backdrops
+      }
+    }
+
+    loadCollage()
+    return () => {
+      cancelled = true
+    }
+  }, [initialBackdrops])
 
   // Handle OAuth callback, URL error parameters, and popup communication
   useEffect(() => {
@@ -75,12 +166,10 @@ export default function AuthPage() {
 
         // If running inside a popup callback window:
         if (window.opener) {
-          // Immediately post the authorization code to opener in case opener holds PKCE verifier
           try {
             window.opener.postMessage({ type: 'CINEVERSE_GOOGLE_AUTH_CODE', code: authCode }, '*')
           } catch {}
 
-          // Also attempt to exchange code directly in this window
           exchangeAuthCode(authCode).then((res) => {
             if (res.success) {
               try {
@@ -88,7 +177,6 @@ export default function AuthPage() {
               } catch {}
               window.close()
             } else if (supabase) {
-              // Check if session is already active via detectSessionInUrl
               supabase.auth.getSession().then(({ data: { session } }) => {
                 if (session?.user) {
                   try {
@@ -107,28 +195,24 @@ export default function AuthPage() {
               setSuccess('Signed in successfully! Redirecting...')
               setIsLoading(false)
               navigate('/profile', { replace: true })
+            } else if (supabase) {
+              supabase.auth.getSession().then(({ data: { session } }) => {
+                if (session?.user) {
+                  setSuccess('Signed in successfully! Redirecting...')
+                  setIsLoading(false)
+                  navigate('/profile', { replace: true })
+                } else {
+                  setError(res.error || 'Unable to complete sign-in. Please try again.')
+                  setIsLoading(false)
+                }
+              })
             } else {
-              // Check fallback session
-              if (supabase) {
-                supabase.auth.getSession().then(({ data: { session } }) => {
-                  if (session?.user) {
-                    setSuccess('Signed in successfully! Redirecting...')
-                    setIsLoading(false)
-                    navigate('/profile', { replace: true })
-                  } else {
-                    setError(res.error || 'Unable to complete sign-in. Please try again.')
-                    setIsLoading(false)
-                  }
-                })
-              } else {
-                setError(res.error || 'Unable to complete sign-in.')
-                setIsLoading(false)
-              }
+              setError(res.error || 'Unable to complete sign-in.')
+              setIsLoading(false)
             }
           })
         }
       } else if (window.opener && supabase) {
-        // In popup with session but no code in URL
         supabase.auth.getSession().then(({ data: { session } }) => {
           if (session?.user) {
             try {
@@ -225,8 +309,6 @@ export default function AuthPage() {
     }
   }
 
-  const [showConfigHelp, setShowConfigHelp] = useState(false)
-
   const handleGuestAccess = () => {
     setIsLoading(true)
     setError(null)
@@ -252,7 +334,6 @@ export default function AuthPage() {
 
       if (res.popup) {
         activePopupRef.current = res.popup
-        // Poll popup closure: if closed by user or after redirect, check if session was established
         const pollTimer = setInterval(() => {
           if (res.popup?.closed) {
             clearInterval(pollTimer)
@@ -286,132 +367,234 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#111215] text-white relative overflow-x-hidden selection:bg-[#E50914] selection:text-white flex flex-col justify-center">
-      {/* ─── Back to Browse Link ─── */}
-      <div className="absolute top-4 left-4 sm:top-5 sm:left-6 md:top-6 md:left-8 lg:top-7 lg:left-12 z-40">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white transition-all px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/10 shadow-lg active:scale-95 cursor-pointer"
-          aria-label="Back to browse"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Browse</span>
-        </Link>
-      </div>
+    <div className="min-h-screen w-full bg-[#111] text-white relative overflow-hidden flex flex-col selection:bg-[#E50914] selection:text-white">
+      {/* Ambient Christmas Snowfall & On-Demand Fireworks */}
+      <SnowfallCanvas />
+      <NewYearCanvas />
 
-      {/* ─── Main Shell: Centered with Generous Spacing ─── */}
-      <main className="w-full max-w-7xl mx-auto min-h-screen flex flex-col md:flex-row items-center justify-between px-6 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-16 md:py-8 gap-8 md:gap-10 lg:gap-16">
-        {/* ─── Left Column: Vivid White Spider Web + Spider-Man Hero ─── */}
-        <div className="relative flex-1 w-full md:w-1/2 flex items-center justify-center min-h-[260px] xs:min-h-[300px] sm:min-h-[360px] md:min-h-[460px] lg:min-h-[560px]">
-          {/* Prominent White Spider Web Centered Behind Spider-Man */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-visible">
-            <SpiderWebBackground
-              centerX={500}
-              centerY={500}
-              className="w-[165%] h-[165%] sm:w-[155%] sm:h-[155%] md:w-[170%] md:h-[170%] max-w-none opacity-100 drop-shadow-[0_0_20px_rgba(255,255,255,0.22)]"
-            />
-          </div>
+      {/* ─── Brighter Tilted Moving Movie & Series Marquee Background ─── */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden bg-[#111]"
+      >
+        <div className="absolute -inset-x-[25%] -inset-y-[22%] flex flex-col justify-center gap-3.5 sm:gap-4 -rotate-6 scale-110 opacity-95 brightness-110 saturate-110">
+          {[0, 1, 2, 3, 4].map((rowIndex) => {
+            const perRow = 6
+            const offset = (rowIndex * 4) % Math.max(1, collageBackdrops.length)
+            const rowItems = Array.from(
+              { length: perRow },
+              (_, i) => collageBackdrops[(offset + i) % collageBackdrops.length],
+            ).filter(Boolean)
+            const loopItems = [...rowItems, ...rowItems]
+            const isReverse = rowIndex % 2 === 1
+            const duration = 38 + rowIndex * 5
 
-          {/* Ambient Web Corner Glow Accents */}
-          <div className="absolute top-0 left-0 w-48 h-48 sm:w-72 sm:h-72 bg-radial from-red-600/15 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-radial from-blue-900/15 via-transparent to-transparent pointer-events-none" />
-
-          {/* Spider-Man Foreground Hero Image */}
-          <div className="relative z-10 w-full flex items-center justify-center">
-            <img
-              src="/images/spiderman.png"
-              alt="Spider-Man"
-              className="w-full max-w-[260px] xs:max-w-[300px] sm:max-w-[360px] md:max-w-[380px] lg:max-w-[460px] xl:max-w-[540px] object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.95)] select-none pointer-events-none transition-transform duration-500 ease-out hover:scale-[1.02]"
-              loading="eager"
-              decoding="async"
-            />
-          </div>
+            return (
+              <div key={rowIndex} className="overflow-hidden w-full">
+                <div
+                  className={`flex w-max gap-3.5 sm:gap-4 ${
+                    isReverse ? 'animate-marquee-right' : 'animate-marquee-left'
+                  }`}
+                  style={{ '--marquee-duration': `${duration}s` } as CSSProperties}
+                >
+                  {loopItems.map((path, idx) => (
+                    <div
+                      key={`${rowIndex}-${idx}-${path}`}
+                      className="relative w-[220px] sm:w-[270px] lg:w-[320px] aspect-[16/10] shrink-0 overflow-hidden rounded-lg bg-[#1c1c1c] shadow-2xl"
+                    >
+                      <img
+                        src={tmdbBackdrop(path, 'w780')}
+                        alt=""
+                        loading={rowIndex < 2 && idx < 4 ? 'eager' : 'lazy'}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
         </div>
 
-        {/* ─── Right Column: Welcome & Independent Authentication Form ─── */}
-        <div className="w-full md:w-[360px] lg:w-[420px] xl:w-[460px] shrink-0 relative z-20">
-          <div className="w-full">
-            {/* Header */}
-            <div className="mb-5 sm:mb-6 text-left">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-1.5 sm:mb-2">
-                {authMode === 'signin' ? 'Welcome back' : 'Create an account'}
-              </h1>
-              <p className="text-xs sm:text-sm text-neutral-400">
-                {authMode === 'signin'
-                  ? 'Sign in to access your synchronized profile, watchlist, and ratings'
-                  : 'Register your independent account for cross-device profile synchronization'}
+        {/* Lighter balanced scrim so the moving posters shine vividly while text stays crisp */}
+        <div className="absolute inset-0 bg-black/28" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/55" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.58)_0%,rgba(0,0,0,0.34)_48%,rgba(0,0,0,0.62)_100%)]" />
+      </div>
+
+      {/* ─── Top-Left Wordmark Header with Festive Santa Hat & Snow Cap ─── */}
+      <header className="relative z-20 w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-6 sm:pt-8 flex items-center justify-between gap-4">
+        <Link
+          to="/"
+          className="inline-flex items-center shrink-0 relative group"
+          aria-label="AnixTV Home"
+        >
+          {isChristmas && (
+            <>
+              <span className="absolute -top-3.5 -left-2.5 z-20 transition-transform group-hover:rotate-6 pointer-events-none">
+                <SantaHat className="w-6 h-6 sm:w-7 sm:h-7" />
+              </span>
+              <LogoSnowCap className="absolute -top-2.5 -left-0.5 w-[108%] h-5 sm:h-6 z-10" />
+            </>
+          )}
+          <span className="font-[family-name:var(--font-logo)] text-3xl sm:text-4xl md:text-[42px] tracking-wider text-[#E50914] leading-none select-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            ANIXTV
+          </span>
+        </Link>
+
+        {/* Quiet New Year 2027 countdown + fireworks trigger in top-right */}
+        <button
+          type="button"
+          onClick={triggerFireworkBurst}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#FEF3C7] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
+          title="Launch New Year fireworks"
+        >
+          <NewYearStarburstIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+          <span className="tabular-nums font-medium">
+            {nyCountdown.isPast
+              ? 'Happy New Year 2027'
+              : `2027 in ${pad2(nyCountdown.days)}d · ${pad2(nyCountdown.hours)}h · ${pad2(nyCountdown.minutes)}m · ${pad2(nyCountdown.seconds)}s`}
+          </span>
+        </button>
+      </header>
+
+      {/* ─── Centered Santa Portrait + Boxless Sign In Form ─── */}
+      <main className="relative z-20 flex-1 flex items-center justify-center px-5 py-8 sm:py-10">
+        <div className="w-full max-w-4xl flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 lg:gap-16">
+          {/* Festive Holiday Character Portrait */}
+          <div className="flex flex-col items-center shrink-0">
+            {!santaFailed ? (
+              <div className="relative w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border border-white/25 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+                <img
+                  src="/assets/aistudio/image_0b30b38d.png"
+                  alt="Holiday anime character wearing a Santa hat"
+                  onError={() => setSantaFailed(true)}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
+                <div className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-1.5 text-center">
+                  <NewYearStarburstIcon className="w-4 h-4 shrink-0" />
+                  <span className="text-[11px] sm:text-xs font-semibold text-[#FEF3C7] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                    Happy Holidays &amp; 2027
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className="w-60 h-60 rounded-2xl bg-[#1b1512]/80 border border-[#F5C451]/30 flex flex-col items-center justify-center gap-2 p-6 text-center shadow-2xl">
+                <NewYearStarburstIcon className="w-10 h-10" />
+                <p className="text-sm font-semibold text-[#FEF3C7]">Merry Christmas &amp; Happy 2027</p>
+              </div>
+            )}
+          </div>
+
+          {/* Boxless Sign In Form */}
+          <div className="w-full max-w-[380px]">
+            <div className="mb-5 sm:mb-6">
+              <div className="flex items-center gap-2.5">
+                <h1 className="text-[32px] sm:text-[36px] font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                  {authMode === 'signin' ? 'Sign In' : 'Sign Up'}
+                </h1>
+                <ChristmasTreeIcon className="w-6 h-6 sm:w-7 sm:h-7" />
+              </div>
+              <p className="text-xs sm:text-sm text-[#FEF3C7]/85 mt-1 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]">
+                Merry Christmas &amp; welcome to the 2027 season on AnixTV.
               </p>
             </div>
 
-            {/* Auth Mode Toggle Tabs (Sign In vs Sign Up) */}
-            <div className="grid grid-cols-2 p-1 mb-5 rounded-lg bg-white/5 border border-white/10">
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('signin')
-                  setError(null)
-                  setSuccess(null)
-                }}
-                className={`py-2 text-xs sm:text-sm font-semibold rounded-md transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                  authMode === 'signin'
-                    ? 'bg-[#E50914] text-white shadow-md'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                <span>Sign In</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('signup')
-                  setError(null)
-                  setSuccess(null)
-                }}
-                className={`py-2 text-xs sm:text-sm font-semibold rounded-md transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                  authMode === 'signup'
-                    ? 'bg-[#E50914] text-white shadow-md'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                <UserPlus className="w-3.5 h-3.5" />
-                <span>Register</span>
-              </button>
-            </div>
-
-            {/* Success Banner */}
+            {/* Success Message */}
             {success && (
-              <div className="mb-5 p-3 sm:p-3.5 rounded-lg bg-emerald-950/40 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm flex items-center gap-2.5 animate-fade-in">
+              <div
+                role="status"
+                className="mb-4 px-3.5 py-3 rounded bg-emerald-950/85 border border-emerald-500/50 text-emerald-100 text-xs sm:text-sm flex items-center gap-2.5 shadow-lg"
+              >
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>{success}</span>
               </div>
             )}
 
-            {/* Error Banner */}
+            {/* Error Message */}
             {error && (
-              <div className="mb-5 p-3 sm:p-3.5 rounded-lg bg-[#2a1215] border border-red-500/40 text-red-200 text-xs sm:text-sm space-y-1.5 animate-shake">
-                <div className="flex items-center gap-2.5">
-                  <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
-                  <span className="font-medium">{error}</span>
-                </div>
-                {(error.toLowerCase().includes('redirect') ||
-                  error.toLowerCase().includes('uri') ||
-                  error.toLowerCase().includes('url')) && (
-                  <p className="text-[11px] text-red-300/80 pl-6.5">
-                    Tip: In your Supabase Dashboard under <strong>Authentication &gt; URL Configuration</strong>, ensure your current app domain is added to <strong>Redirect URLs</strong>.
-                  </p>
-                )}
+              <div
+                role="alert"
+                className="mb-4 px-3.5 py-3 rounded bg-[#3a1f04]/90 border border-[#e87c03]/60 text-[#fde6c4] text-xs sm:text-sm flex items-start gap-2.5 shadow-lg"
+              >
+                <AlertCircle className="w-4 h-4 text-[#e87c03] shrink-0 mt-0.5" />
+                <span>{error}</span>
               </div>
             )}
 
-            {/* Google Sign In Button (Independent Individual OAuth) */}
+            {/* Email & Password Form */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label htmlFor="email-input" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="email-input"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email address"
+                  className="w-full h-12 sm:h-[52px] px-4 rounded bg-black/55 backdrop-blur-sm text-white placeholder-white/70 border border-white/40 focus:border-white focus:outline-none transition-colors text-sm sm:text-base shadow-md"
+                />
+              </div>
+
+              <div className="relative">
+                <label htmlFor="password-input" className="sr-only">
+                  Password
+                </label>
+                <input
+                  id="password-input"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={authMode === 'signin' ? 'Password' : 'Create password (min. 6 chars)'}
+                  className="w-full h-12 sm:h-[52px] px-4 pr-11 rounded bg-black/55 backdrop-blur-sm text-white placeholder-white/70 border border-white/40 focus:border-white focus:outline-none transition-colors text-sm sm:text-base shadow-md"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full h-10 sm:h-11 rounded bg-[#E50914] hover:bg-[#c11119] active:bg-[#a60e15] text-white font-semibold text-sm sm:text-[15px] transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60 shadow-lg"
+              >
+                {isLoading ? (
+                  <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                ) : (
+                  <span>{authMode === 'signin' ? 'Sign In' : 'Sign Up'}</span>
+                )}
+              </button>
+            </form>
+
+            {/* Centered OR Separator */}
+            <p className="my-3.5 text-center text-sm font-medium text-white/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] select-none">
+              OR
+            </p>
+
+            {/* Secondary Translucent Button: Continue with Google */}
             <button
               type="button"
               onClick={handleContinueWithGoogle}
               disabled={isLoading}
-              className="w-full h-11 sm:h-12 min-h-[44px] rounded-lg bg-white hover:bg-neutral-100 active:bg-neutral-200 text-neutral-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-3 transition-all cursor-pointer shadow-md mb-4 sm:mb-5 active:scale-[0.99] disabled:opacity-60"
+              className="w-full h-10 sm:h-11 rounded bg-white/25 hover:bg-white/35 active:bg-white/20 backdrop-blur-sm text-white font-semibold text-sm sm:text-[15px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-60 shadow-lg"
             >
-              <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
                   d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
@@ -432,108 +615,23 @@ export default function AuthPage() {
               <span>{authMode === 'signin' ? 'Continue with Google' : 'Sign up with Google'}</span>
             </button>
 
-            {/* OR Divider */}
-            <div className="relative my-4 sm:my-6 flex items-center justify-center">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-white/10" />
-              </div>
-              <span className="relative px-3 bg-[#111215] text-[11px] font-semibold text-neutral-500 tracking-wider">
-                OR WITH EMAIL
-              </span>
+            {/* Centered Guest Access Link */}
+            <div className="mt-4 text-center">
+              <button
+                type="button"
+                onClick={handleGuestAccess}
+                disabled={isLoading}
+                className="text-sm font-medium text-white hover:text-[#FEF3C7] underline underline-offset-4 transition-colors cursor-pointer disabled:opacity-60 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]"
+              >
+                Continue as Guest
+              </button>
             </div>
 
-            {/* Standard Email & Password Form */}
-            <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
-              {/* Email Address - Starts completely empty */}
-              <div>
-                <label
-                  htmlFor="email-input"
-                  className="block text-xs sm:text-sm font-medium text-neutral-300 mb-1 sm:mb-1.5"
-                >
-                  Email Address
-                </label>
-                <div className="relative">
-                  <input
-                    id="email-input"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    className="w-full h-11 sm:h-12 min-h-[44px] px-3.5 sm:px-4 pr-11 rounded-lg bg-[#1a1a1a] focus:bg-[#202020] text-white placeholder-neutral-500 border border-white/10 focus:border-red-500 focus:ring-1 focus:ring-red-500 focus:outline-none transition-colors text-base sm:text-sm"
-                  />
-                  <Mail className="w-4 h-4 text-neutral-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
-              </div>
-
-              {/* Password - Starts completely empty */}
-              <div>
-                <label
-                  htmlFor="password-input"
-                  className="block text-xs sm:text-sm font-medium text-neutral-300 mb-1 sm:mb-1.5"
-                >
-                  Password
-                </label>
-                <div className="relative">
-                  <input
-                    id="password-input"
-                    name="password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={authMode === 'signin' ? 'Enter your password' : 'Create a secure password (min. 6 chars)'}
-                    className="w-full h-11 sm:h-12 min-h-[44px] px-3.5 sm:px-4 pr-11 rounded-lg bg-[#1a1a1a] focus:bg-[#202020] text-white placeholder-neutral-500 border border-white/10 focus:border-red-500 focus:ring-1 focus:ring-red-500 focus:outline-none transition-colors text-base sm:text-sm"
-                  />
-                  <div className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center">
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="w-9 h-9 flex items-center justify-center text-neutral-500 hover:text-neutral-300 transition-colors cursor-pointer"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                    <Lock className="w-4 h-4 text-neutral-500 mr-2 pointer-events-none" />
-                  </div>
-                </div>
-
-                {authMode === 'signin' && (
-                  <div className="flex justify-end mt-1.5 sm:mt-2">
-                    <a
-                      href="https://accounts.google.com/signin/recovery"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-neutral-400 hover:text-white transition-colors py-0.5"
-                    >
-                      Forgot password?
-                    </a>
-                  </div>
-                )}
-              </div>
-
-              {/* Action Button */}
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full h-11 sm:h-12 min-h-[44px] rounded-lg bg-[#E50914] hover:bg-[#d00812] active:bg-[#b80710] text-white font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-red-950/40 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-60"
-              >
-                {isLoading ? (
-                  <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                ) : (
-                  <span>{authMode === 'signin' ? 'Sign In to AnixTV' : 'Create Your Account'}</span>
-                )}
-              </button>
-            </form>
-
-            {/* Switch Mode Footer */}
-            <div className="mt-6 sm:mt-8 text-center text-xs sm:text-sm text-neutral-400">
+            {/* Switch Mode Row */}
+            <p className="mt-6 text-sm text-white/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]">
               {authMode === 'signin' ? (
-                <span>
-                  Don't have an account?{' '}
+                <>
+                  New to AnixTV?{' '}
                   <button
                     type="button"
                     onClick={() => {
@@ -541,13 +639,13 @@ export default function AuthPage() {
                       setError(null)
                       setSuccess(null)
                     }}
-                    className="text-[#E50914] hover:underline font-semibold transition-colors cursor-pointer"
+                    className="text-white font-semibold hover:underline cursor-pointer"
                   >
-                    Register now
+                    Sign up now.
                   </button>
-                </span>
+                </>
               ) : (
-                <span>
+                <>
                   Already have an account?{' '}
                   <button
                     type="button"
@@ -556,71 +654,18 @@ export default function AuthPage() {
                       setError(null)
                       setSuccess(null)
                     }}
-                    className="text-[#E50914] hover:underline font-semibold transition-colors cursor-pointer"
+                    className="text-white font-semibold hover:underline cursor-pointer"
                   >
-                    Sign in here
+                    Sign in now.
                   </button>
-                </span>
+                </>
               )}
-            </div>
+            </p>
 
-            {/* Quick Guest Explorer Option */}
-            <div className="mt-5 pt-4 border-t border-white/10 text-center">
-              <button
-                type="button"
-                onClick={handleGuestAccess}
-                disabled={isLoading}
-                className="w-full h-11 min-h-[44px] rounded-lg bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/15 text-neutral-200 hover:text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
-              >
-                <Compass className="w-4 h-4 text-red-500" />
-                <span>Explore as Guest (Instant Access)</span>
-              </button>
-              <p className="text-[11px] text-neutral-400 mt-2">
-                Browse movies, TV shows, anime, watch trailers, and rate titles without signing in.
-              </p>
-            </div>
-
-            {/* Supabase URL Configuration Help for Mobile/Custom Domains */}
-            <div className="mt-4 text-center">
-              <button
-                type="button"
-                onClick={() => setShowConfigHelp(!showConfigHelp)}
-                className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400 hover:text-neutral-200 transition-colors cursor-pointer py-1"
-              >
-                <HelpCircle className="w-3.5 h-3.5 text-neutral-500" />
-                <span>Redirecting to localhost:3000 on mobile? Quick fix</span>
-              </button>
-
-              {showConfigHelp && (
-                <div className="mt-2.5 p-3.5 rounded-lg bg-neutral-900/95 border border-white/15 text-left text-xs text-neutral-300 space-y-2 animate-fade-in shadow-2xl">
-                  <p className="font-semibold text-white text-[12px] flex items-center gap-1.5">
-                    <span>Why did localhost:3000 refuse to connect?</span>
-                  </p>
-                  <p className="text-[11px] text-neutral-400 leading-relaxed">
-                    By default, new Supabase projects set their redirect callback to <code className="text-red-400 bg-black/60 px-1 py-0.5 rounded">http://localhost:3000</code>. On a mobile phone or live deployment, <code className="text-red-400 bg-black/60 px-1 py-0.5 rounded">localhost</code> does not exist, causing <strong className="text-white">ERR_CONNECTION_REFUSED</strong>.
-                  </p>
-                  <div className="pt-1 border-t border-white/10 text-[11px] space-y-1.5">
-                    <p className="font-medium text-white">How to fix in your Supabase Dashboard:</p>
-                    <ol className="list-decimal list-inside space-y-1 text-neutral-300 pl-1">
-                      <li>Open <span className="text-white font-medium">Supabase Dashboard &gt; Authentication &gt; URL Configuration</span>.</li>
-                      <li>
-                        Set <span className="text-white font-medium">Site URL</span> to your live app URL:
-                        <div className="mt-1 p-1.5 bg-black/60 rounded text-[10px] font-mono text-emerald-400 break-all select-all">
-                          {typeof window !== 'undefined' ? window.location.origin : 'https://...'}
-                        </div>
-                      </li>
-                      <li>
-                        Under <span className="text-white font-medium">Redirect URLs</span>, add wildcard:
-                        <div className="mt-1 p-1.5 bg-black/60 rounded text-[10px] font-mono text-emerald-400 break-all select-all">
-                          {typeof window !== 'undefined' ? `${window.location.origin}/**` : 'https://.../**'}
-                        </div>
-                      </li>
-                      <li>Click <span className="text-white font-medium">Save</span>. Google OAuth & Email verification will now redirect back to your live app!</li>
-                    </ol>
-                  </div>
-                </div>
-              )}
-            </div>
+            {/* Quiet Footer Note */}
+            <p className="mt-3 text-xs leading-relaxed text-white/75 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]">
+              Sign in to sync your watchlist, ratings, and viewing progress across devices on AnixTV.
+            </p>
           </div>
         </div>
       </main>
