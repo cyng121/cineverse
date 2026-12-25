@@ -104,8 +104,8 @@ async function syncAndAttachProfile(authUser: AuthUser): Promise<void> {
 
     const updated: AuthUser = {
       ...current,
-      avatarUrl: updates.avatarUrl !== undefined ? updates.avatarUrl : current.avatarUrl,
-      bannerUrl: updates.bannerUrl !== undefined ? updates.bannerUrl : current.bannerUrl,
+      avatarUrl: 'avatarUrl' in updates ? updates.avatarUrl : current.avatarUrl,
+      bannerUrl: 'bannerUrl' in updates ? updates.bannerUrl : current.bannerUrl,
       name: updates.name !== undefined ? updates.name : current.name,
       username: updates.username !== undefined ? updates.username : current.username,
     }
@@ -505,13 +505,23 @@ export function updateUserProfile(updates: Partial<AuthUser>): AuthUser | null {
 /**
  * Asynchronous profile update helper that awaits cloud synchronization
  */
-export async function updateUserProfileAsync(updates: Partial<AuthUser>): Promise<AuthUser | null> {
+export async function updateUserProfileAsync(
+  updates: Partial<Omit<AuthUser, 'avatarUrl' | 'bannerUrl'>> & {
+    avatarUrl?: string | null
+    bannerUrl?: string | null
+  },
+): Promise<AuthUser | null> {
   const current = getCurrentUser()
   if (!current) return null
 
   const updated: AuthUser = {
     ...current,
-    ...updates,
+    ...(updates.username !== undefined ? { username: updates.username } : {}),
+    ...(updates.name !== undefined ? { name: updates.name } : {}),
+    ...(updates.email !== undefined ? { email: updates.email } : {}),
+    ...(updates.sessionId !== undefined ? { sessionId: updates.sessionId } : {}),
+    ...(updates.avatarUrl !== undefined ? { avatarUrl: updates.avatarUrl || undefined } : {}),
+    ...(updates.bannerUrl !== undefined ? { bannerUrl: updates.bannerUrl || undefined } : {}),
   }
 
   cachedUser = updated

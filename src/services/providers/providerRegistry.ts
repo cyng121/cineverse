@@ -9,6 +9,8 @@ export interface ProviderOptions {
   mediaType: MediaType
   season?: number
   episode?: number
+  /** Optional resume position in seconds (used by providers supporting ?t=) */
+  startTime?: number
 }
 
 export interface StreamProvider {
@@ -20,8 +22,44 @@ export interface StreamProvider {
   buildUrl: (options: ProviderOptions) => string
 }
 
+export type ActiveWatchProviderId = 'vidrift' | 'vidly'
+export type ProviderAvailability = 'checking' | 'available' | 'unavailable' | 'unknown'
+
 const PREFERRED_PROVIDER_KEY = 'cineverse_preferred_provider'
 const PROVIDER_EVENT = 'cineverse:provider-changed'
+
+export const ACTIVE_WATCH_PROVIDER_IDS: readonly ActiveWatchProviderId[] = [
+  'vidrift',
+  'vidly',
+] as const
+
+const VIDLY_ORIGIN = 'https://vidly.pro'
+const vidlyAvailabilityCache = new Map<string, 'available' | 'unavailable'>()
+
+function buildVidlyUrl({
+  id,
+  mediaType,
+  season = 1,
+  episode = 1,
+  startTime,
+}: ProviderOptions): string {
+  const path =
+    mediaType === 'movie'
+      ? `/movie/${id}`
+      : `/tv/${id}/${season}/${episode}`
+
+  const params = new URLSearchParams({
+    theme: 'aurora',
+    color: 'E50914',
+    autoplay: '1',
+  })
+
+  if (typeof startTime === 'number' && Number.isFinite(startTime) && startTime > 5) {
+    params.set('t', String(Math.floor(startTime)))
+  }
+
+  return `${VIDLY_ORIGIN}${path}?${params.toString()}`
+}
 
 /**
  * Registry of available streaming embed sources ranked by reliability and speed.
@@ -29,11 +67,31 @@ const PROVIDER_EVENT = 'cineverse:provider-changed'
  */
 export const STREAM_PROVIDERS: StreamProvider[] = [
   {
+    id: 'vidrift',
+    name: 'VidRift',
+    tagline: 'Primary Embed • Fast Playback',
+    badge: 'Recommended',
+    rank: 1,
+    buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
+      return mediaType === 'movie'
+        ? `https://embed.vidrift.net/embed/movie/${id}`
+        : `https://embed.vidrift.net/embed/tv/${id}/${season}/${episode}`
+    },
+  },
+  {
+    id: 'vidly',
+    name: 'Vidly',
+    tagline: 'Aurora Player • Synced Progress • Multi-Sub',
+    badge: 'HD',
+    rank: 2,
+    buildUrl: buildVidlyUrl,
+  },
+  {
     id: 'vidlink',
     name: 'VidLink',
     tagline: 'Fastest 1080p • Auto-Play',
-    badge: 'Recommended',
-    rank: 1,
+    badge: 'Fast',
+    rank: 3,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       const baseUrl = 'https://vidlink.pro'
       const params = 'autoplay=true&primaryColor=e50914&secondaryColor=141414&iconColor=ffffff'
@@ -47,7 +105,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     name: 'Vidy',
     tagline: 'High Definition • Multi-Subtitles',
     badge: 'HD',
-    rank: 2,
+    rank: 4,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       const params = 'color=E50914&autoplay=true'
       return mediaType === 'movie'
@@ -60,7 +118,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     name: 'VidBolt',
     tagline: 'Multi-Server Cloud • Multi-Audio',
     badge: 'Multi-Audio',
-    rank: 3,
+    rank: 5,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       return mediaType === 'movie'
         ? `https://vidbolt.pro/movie/${id}?autoplay=1`
@@ -72,7 +130,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     name: 'VidSrc VIP',
     tagline: 'Multi-Subtitles • High Uptime',
     badge: 'VIP',
-    rank: 4,
+    rank: 6,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       return mediaType === 'movie'
         ? `https://vidsrc.cc/v2/embed/movie/${id}?autoPlay=true`
@@ -84,7 +142,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     name: 'AutoEmbed',
     tagline: 'Auto-Balancing Cloud',
     badge: 'Fast',
-    rank: 5,
+    rank: 7,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       return mediaType === 'movie'
         ? `https://player.autoembed.cc/embed/movie/${id}?autoplay=true`
@@ -95,7 +153,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     id: 'zoryva',
     name: 'Zoryva',
     tagline: 'Smooth Stream • Low Latency',
-    rank: 6,
+    rank: 8,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       return mediaType === 'movie'
         ? `https://zoryva.me/embed/movie/${id}?color=%23e50914`
@@ -103,21 +161,10 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     },
   },
   {
-    id: 'vidly',
-    name: 'Vidly',
-    tagline: 'Universal Embed Stream',
-    rank: 7,
-    buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
-      return mediaType === 'movie'
-        ? `https://vidly.pro/embed/movie/${id}`
-        : `https://vidly.pro/embed/tv/${id}/${season}/${episode}`
-    },
-  },
-  {
     id: 'xpass',
     name: 'XPass',
     tagline: 'Direct Stream Mirror',
-    rank: 8,
+    rank: 9,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       return mediaType === 'movie'
         ? `https://play.xpass.top/movie/${id}`
@@ -128,7 +175,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     id: 'vidsrc-to',
     name: 'VidSrc.to',
     tagline: 'Cloud Player Mirror',
-    rank: 9,
+    rank: 10,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       return mediaType === 'movie'
         ? `https://vidsrc.to/embed/movie/${id}`
@@ -139,7 +186,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     id: 'smashystream',
     name: 'SmashyStream',
     tagline: 'Multi-Source Aggregator',
-    rank: 10,
+    rank: 11,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       return mediaType === 'movie'
         ? `https://embed.smashystream.com/playere.php?tmdb=${id}`
@@ -150,7 +197,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     id: 'multiembed',
     name: 'MultiEmbed',
     tagline: 'Global Mirror Balancer',
-    rank: 11,
+    rank: 12,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       return mediaType === 'movie'
         ? `https://multiembed.mov/?video_id=${id}&tmdb=1`
@@ -161,7 +208,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     id: '2embed',
     name: '2Embed',
     tagline: 'Classic Failover Mirror',
-    rank: 12,
+    rank: 13,
     buildUrl: ({ id, mediaType, season = 1, episode = 1 }) => {
       return mediaType === 'movie'
         ? `https://www.2embed.cc/embed/${id}`
@@ -169,6 +216,18 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     },
   },
 ]
+
+/** Check whether a postMessage origin belongs to Vidly. */
+export function isVidlyOrigin(origin: string): boolean {
+  return origin === VIDLY_ORIGIN
+}
+
+/** Get the active watch-page servers (VidRift + Vidly) in ranked order. */
+export function getActiveWatchProviders(): StreamProvider[] {
+  return ACTIVE_WATCH_PROVIDER_IDS.map((id) =>
+    STREAM_PROVIDERS.find((p) => p.id === id),
+  ).filter((p): p is StreamProvider => Boolean(p))
+}
 
 /** Get all registered providers sorted by reliability rank. */
 export function getProviders(): StreamProvider[] {
@@ -180,7 +239,7 @@ export function getProviderById(id: string): StreamProvider | undefined {
   return STREAM_PROVIDERS.find((p) => p.id === id)
 }
 
-/** Get the default most reliable provider (VidLink). */
+/** Get the default primary watch provider (VidRift). */
 export function getDefaultProvider(): StreamProvider {
   return STREAM_PROVIDERS[0]
 }
@@ -195,7 +254,7 @@ export function getNextHealthyProvider(
 ): StreamProvider | null {
   const sorted = getProviders()
   const currentIndex = sorted.findIndex((p) => p.id === currentId)
-  
+
   // First search after current index
   for (let i = currentIndex + 1; i < sorted.length; i++) {
     if (!failedIds.has(sorted[i].id)) {
@@ -213,7 +272,21 @@ export function getNextHealthyProvider(
   return null
 }
 
-/** Get user's preferred provider from localStorage. Defaults to most reliable (VidLink). */
+/** Get user's preferred active watch server (VidRift or Vidly). Defaults to VidRift. */
+export function getPreferredWatchProvider(): ActiveWatchProviderId {
+  if (typeof window === 'undefined') return 'vidrift'
+  try {
+    const saved = localStorage.getItem(PREFERRED_PROVIDER_KEY)
+    if (saved && ACTIVE_WATCH_PROVIDER_IDS.includes(saved as ActiveWatchProviderId)) {
+      return saved as ActiveWatchProviderId
+    }
+  } catch {
+    // ignore
+  }
+  return 'vidrift'
+}
+
+/** Get user's preferred provider from localStorage. Defaults to primary (VidRift). */
 export function getPreferredProviderId(): string {
   if (typeof window === 'undefined') return getDefaultProvider().id
   try {
@@ -225,6 +298,49 @@ export function getPreferredProviderId(): string {
     // ignore
   }
   return getDefaultProvider().id
+}
+
+/**
+ * Query Vidly's public Availability API (no key, CORS open to any origin).
+ * Returns 'unknown' on transient errors (429/502/network) so playback is never blocked.
+ */
+export async function checkVidlyAvailability(
+  options: Pick<ProviderOptions, 'id' | 'mediaType' | 'season' | 'episode'>,
+  signal?: AbortSignal,
+): Promise<'available' | 'unavailable' | 'unknown'> {
+  const { id, mediaType, season = 1, episode = 1 } = options
+  const cacheKey =
+    mediaType === 'movie'
+      ? `movie:${id}`
+      : `tv:${id}:${season}:${episode}`
+
+  const cached = vidlyAvailabilityCache.get(cacheKey)
+  if (cached) return cached
+
+  const params = new URLSearchParams({
+    type: mediaType,
+    tmdbId: String(id),
+  })
+  if (mediaType === 'tv') {
+    params.set('season', String(season))
+    params.set('episode', String(episode))
+  }
+
+  try {
+    const res = await fetch(`${VIDLY_ORIGIN}/api/available?${params.toString()}`, {
+      signal,
+    })
+    if (!res.ok) return 'unknown'
+
+    const data = (await res.json()) as { available?: unknown }
+    if (typeof data.available !== 'boolean') return 'unknown'
+
+    const status = data.available ? 'available' : 'unavailable'
+    vidlyAvailabilityCache.set(cacheKey, status)
+    return status
+  } catch {
+    return 'unknown'
+  }
 }
 
 /** Save preferred provider to localStorage. */

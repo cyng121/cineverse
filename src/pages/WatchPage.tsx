@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Check, Film, ArrowLeft } from 'lucide-react'
@@ -15,7 +15,18 @@ import {
   toggleWatchlist,
   subscribeWatchlist,
 } from '@/services/database/watchlistService'
+import {
+  checkVidlyAvailability,
+  getActiveWatchProviders,
+  getPreferredWatchProvider,
+  getProviderById,
+  isVidlyOrigin,
+  setPreferredProviderId,
+  type ActiveWatchProviderId,
+  type ProviderAvailability,
+} from '@/services/providers/providerRegistry'
 import EmbedVideoPlayer from '@/components/player/EmbedVideoPlayer'
+import ServerSwitcher from '@/components/player/ServerSwitcher'
 import YouTubeEpisodeList from '@/components/player/YouTubeEpisodeList'
 import YouTubeUpNextList from '@/components/player/YouTubeUpNextList'
 import YouTubeVideoDetails from '@/components/player/YouTubeVideoDetails'
@@ -57,6 +68,54 @@ export default function WatchPage() {
   const [isLoadingMedia, setIsLoadingMedia] = useState(true)
   const [isLoadingSeason, setIsLoadingSeason] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  // ─── Multi-Server Provider State (VidRift + Vidly) ───
+  const watchProviders = useMemo(() => getActiveWatchProviders(), [])
+  const [activeProvider, setActiveProvider] = useState<ActiveWatchProviderId>(() =>
+    getPreferredWatchProvider(),
+  )
+  const [reloadKey, setReloadKey] = useState(0)
+  const [availabilityEntry, setAvailabilityEntry] = useState<{
+    key: string
+    status: Exclude<ProviderAvailability, 'checking'>
+  } | null>(null)
+  const hasRealProgressRef = useRef(false)
+  const lastPostMsgSyncRef = useRef(0)
+  const [autoFailoverEntry, setAutoFailoverEntry] = useState<{
+    key: string
+    failedIds: string[]
+  } | null>(null)
+
+  const currentMediaKey =
+    mediaType === 'movie'
+      ? `movie:${mediaId}`
+      : `tv:${mediaId}:${currentSeason}:${currentEpisode}`
+
+  const vidlyAvailability: ProviderAvailability =
+    availabilityEntry?.key === currentMediaKey
+      ? availabilityEntry.status
+      : 'checking'
+
+  // Snapshot resume position only when title, episode, or active server changes
+  const resumeStartTime = useMemo(() => {
+    if (isNaN(mediaId)) return 0
+    const resumeInfo = getResumePosition(
+      mediaId,
+      mediaType,
+      mediaType === 'tv' ? currentSeason : undefined,
+      mediaType === 'tv' ? currentEpisode : undefined,
+    )
+    if (
+      resumeInfo &&
+      resumeInfo.progress > 5 &&
+      resumeInfo.duration > 0 &&
+      resumeInfo.progress / resumeInfo.duration < 0.95
+    ) {
+      return Math.floor(resumeInfo.progress)
+    }
+    return 0
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mediaId, mediaType, currentSeason, currentEpisode, activeProvider])
 
   // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null)
@@ -235,7 +294,122 @@ export default function WatchPage() {
     }
   }, [querySeason, queryEpisode, mediaType, tvShow])
 
-  // ─── Continuous Playback Progress & Session Tracking ───
+  // ─── Check Vidly Availability & Reset Real Progress Tracking ───
+  useEffect(() => {
+    if (isNaN(mediaId)) return
+
+    hasRealProgressRef.current = false
+    lastPostMsgSyncRef.current = 0
+
+    const controller = new AbortController()
+
+    checkVidlyAvailability(
+      {
+        id: mediaId,
+        mediaType,
+        season: mediaType === 'tv' ? currentSeason : undefined,
+        episode: mediaType === 'tv' ? currentEpisode : undefined,
+      },
+      controller.signal,
+    ).then((status) => {
+      if (controller.signal.aborted) return
+      setAvailabilityEntry({ key: currentMediaKey, status })
+      if (status === 'unavailable') {
+        setActiveProvider((prev) => {
+          if (prev === 'vidly') {
+            showToast('Unavailable on Vidly — switched to VidRift')
+            return 'vidrift'
+          }
+          return prev
+        })
+      }
+    })
+
+    return () => controller.abort()
+  }, [mediaId, mediaType, currentSeason, currentEpisode, currentMediaKey, showToast])
+
+  // ─── Vidly postMessage Playback Sync (exact progress & history) ───
+  useEffect(() => {
+    if (activeProvider !== 'vidly' || isNaN(mediaId)) return
+
+    const syncProgress = (progress: number, duration: number, force = false) => {
+      if (!Number.isFinite(progress) || progress < 0) return
+      if (!Number.isFinite(duration) || duration <= 0) return
+
+      hasRealProgressRef.current = true
+      const now = Date.now()
+      if (!force && now - lastPostMsgSyncRef.current < 10000) return
+      lastPostMsgSyncRef.current = now
+
+      updateWatchProgress(mediaId, mediaType, {
+        season: mediaType === 'tv' ? currentSeason : undefined,
+        episode: mediaType === 'tv' ? currentEpisode : undefined,
+        progress: Math.floor(progress),
+        duration: Math.floor(duration),
+        title: movie?.title || tvShow?.name,
+        poster_path: movie?.poster_path || tvShow?.poster_path,
+        backdrop_path: movie?.backdrop_path || tvShow?.backdrop_path,
+        vote_average: movie?.vote_average || tvShow?.vote_average,
+      })
+    }
+
+    const handleMessage = (event: MessageEvent) => {
+      if (!isVidlyOrigin(event.origin)) return
+      const payload = event.data as {
+        type?: string
+        data?: {
+          event?: string
+          currentTime?: number
+          duration?: number
+          tmdbId?: string | null
+          mediaType?: string
+          season?: number | null
+          episode?: number | null
+          media_id?: number | string
+          watched?: number
+        }
+      } | null
+      if (!payload || typeof payload !== 'object') return
+
+      if (payload.type === 'VIDLY_PLAYER_EVENT' && payload.data) {
+        const {
+          event: playerEvent,
+          currentTime,
+          duration,
+          tmdbId,
+          season,
+          episode,
+        } = payload.data
+
+        if (tmdbId && String(tmdbId) !== String(mediaId)) return
+        if (mediaType === 'tv') {
+          if (season !== null && season !== undefined && Number(season) !== currentSeason) {
+            return
+          }
+          if (episode !== null && episode !== undefined && Number(episode) !== currentEpisode) {
+            return
+          }
+        }
+
+        if (typeof currentTime === 'number' && typeof duration === 'number') {
+          const isImportant = playerEvent === 'pause' || playerEvent === 'ended'
+          const finalProgress = playerEvent === 'ended' ? duration : currentTime
+          syncProgress(finalProgress, duration, isImportant)
+        }
+      } else if (payload.type === 'SYNC_HISTORY' && payload.data) {
+        const { media_id, watched, duration } = payload.data
+        if (media_id !== undefined && String(media_id) !== String(mediaId)) return
+        if (typeof watched === 'number' && typeof duration === 'number') {
+          syncProgress(watched, duration, true)
+        }
+      }
+    }
+
+    window.addEventListener('message', handleMessage)
+    return () => window.removeEventListener('message', handleMessage)
+  }, [activeProvider, mediaId, mediaType, currentSeason, currentEpisode, movie, tvShow])
+
+  // ─── Fallback Playback Progress Timer (used when player sends no events) ───
   useEffect(() => {
     if (isNaN(mediaId)) return
 
@@ -252,6 +426,7 @@ export default function WatchPage() {
       (mediaType === 'movie' ? (movie?.runtime ? movie.runtime * 60 : 7200) : 2700)
 
     const interval = setInterval(() => {
+      if (hasRealProgressRef.current) return
       elapsed += 15
       updateWatchProgress(mediaId, mediaType, {
         season: mediaType === 'tv' ? currentSeason : undefined,
@@ -266,6 +441,7 @@ export default function WatchPage() {
     }, 15000)
 
     const flushProgress = () => {
+      if (hasRealProgressRef.current) return
       updateWatchProgress(mediaId, mediaType, {
         season: mediaType === 'tv' ? currentSeason : undefined,
         episode: mediaType === 'tv' ? currentEpisode : undefined,
@@ -287,13 +463,69 @@ export default function WatchPage() {
     }
   }, [mediaId, mediaType, currentSeason, currentEpisode, movie, tvShow])
 
-  // ─── Single Embed URL (VidRift: https://vidrift.net/) ───
+  // ─── Active Embed URL (VidRift or Vidly) ───
   const embedUrl = useMemo(() => {
     if (isNaN(mediaId)) return ''
-    return mediaType === 'movie'
-      ? `https://embed.vidrift.net/embed/movie/${mediaId}`
-      : `https://embed.vidrift.net/embed/tv/${mediaId}/${currentSeason}/${currentEpisode}`
-  }, [mediaId, mediaType, currentSeason, currentEpisode])
+    const provider = getProviderById(activeProvider) || watchProviders[0]
+    if (!provider) return ''
+    return provider.buildUrl({
+      id: mediaId,
+      mediaType,
+      season: currentSeason,
+      episode: currentEpisode,
+      startTime: resumeStartTime,
+    })
+  }, [activeProvider, watchProviders, mediaId, mediaType, currentSeason, currentEpisode, resumeStartTime])
+
+  const handleSelectProvider = useCallback(
+    (providerId: ActiveWatchProviderId) => {
+      if (providerId === activeProvider) return
+      if (providerId === 'vidly' && vidlyAvailability === 'unavailable') return
+
+      hasRealProgressRef.current = false
+      lastPostMsgSyncRef.current = 0
+      setActiveProvider(providerId)
+      setPreferredProviderId(providerId)
+      const selected = getProviderById(providerId)
+      if (selected) {
+        showToast(`Switched to ${selected.name}`)
+      }
+    },
+    [activeProvider, vidlyAvailability, showToast],
+  )
+
+  const handleReloadPlayer = useCallback(() => {
+    setReloadKey((k) => k + 1)
+  }, [])
+
+  const handleAutoFailover = useCallback(() => {
+    const prevFailed =
+      autoFailoverEntry?.key === currentMediaKey ? autoFailoverEntry.failedIds : []
+    if (prevFailed.includes(activeProvider)) return
+
+    const nextProvider: ActiveWatchProviderId | null =
+      activeProvider === 'vidrift'
+        ? vidlyAvailability !== 'unavailable' && !prevFailed.includes('vidly')
+          ? 'vidly'
+          : null
+        : !prevFailed.includes('vidrift')
+          ? 'vidrift'
+          : null
+
+    if (!nextProvider) return
+
+    setAutoFailoverEntry({
+      key: currentMediaKey,
+      failedIds: [...prevFailed, activeProvider],
+    })
+    hasRealProgressRef.current = false
+    lastPostMsgSyncRef.current = 0
+    setActiveProvider(nextProvider)
+
+    const currentName = getProviderById(activeProvider)?.name || activeProvider
+    const nextName = getProviderById(nextProvider)?.name || nextProvider
+    showToast(`${currentName} took too long — switched to ${nextName}`)
+  }, [autoFailoverEntry, currentMediaKey, activeProvider, vidlyAvailability, showToast])
 
   // ─── TV Episode Navigation ───
   const handleSelectEpisode = (season: number, episode: number) => {
@@ -458,13 +690,25 @@ export default function WatchPage() {
         {/* ─── 2-Column Responsive Grid (YouTube Layout) ─── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mt-1">
           {/* ═════════════════════════════════════════════════════════ */}
-          {/* LEFT / MAIN COLUMN (8 cols): Single VidRift Embed Player + Details */}
+          {/* LEFT / MAIN COLUMN (8 cols): Embed Player + Switcher + Details */}
           {/* ═════════════════════════════════════════════════════════ */}
           <div className="lg:col-span-8 xl:col-span-8 space-y-4 sm:space-y-5">
-            {/* Single Pure Embed Player (VidRift: https://vidrift.net/) */}
+            {/* Pure Embed Player (VidRift + Vidly with 20s load timeout failover) */}
             <EmbedVideoPlayer
               embedUrl={embedUrl}
               title={title}
+              reloadKey={reloadKey}
+              loadTimeoutMs={20000}
+              onAutoFailover={handleAutoFailover}
+            />
+
+            {/* Clean Server Switcher directly below player (zero video overlays) */}
+            <ServerSwitcher
+              providers={watchProviders}
+              activeProviderId={activeProvider}
+              vidlyAvailability={vidlyAvailability}
+              onSelectProvider={handleSelectProvider}
+              onReload={handleReloadPlayer}
             />
 
             {/* YouTube Video Details Bar & Expandable Description Card */}
