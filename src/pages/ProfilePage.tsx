@@ -3,18 +3,12 @@ import { Link, useNavigate } from 'react-router-dom'
 import {
   Play,
   Trash2,
-  Clock,
-  Bookmark,
-  Heart,
   Camera,
-  Image as ImageIcon,
   Check,
   X,
   LogOut,
   LogIn,
   Search,
-  ListPlus,
-  Trophy,
   RotateCw,
 } from 'lucide-react'
 import { useSEO } from '@/hooks/useSEO'
@@ -27,7 +21,6 @@ import {
   updateUserProfileAsync,
   type AuthUser,
 } from '@/services/auth/authService'
-
 import {
   uploadProfileMedia,
   fetchRemoteProfile,
@@ -108,7 +101,6 @@ export default function ProfilePage() {
 
   // Subscribe to auth, history, watchlist, favorites & playlists + background sync from Supabase
   useEffect(() => {
-    // Initial sync from remote Supabase tables if user is logged in
     syncHistoryFromSupabase().then((items) => {
       if (items && items.length > 0) setHistoryItems(items)
     })
@@ -221,7 +213,6 @@ export default function ProfilePage() {
     setSelectedFile(file)
 
     if (file.type.startsWith('video/') || file.size > 5 * 1024 * 1024) {
-      // Instant memory-efficient preview for video or large media
       const objectUrl = URL.createObjectURL(file)
       setImageUrlInput(objectUrl)
     } else {
@@ -241,7 +232,6 @@ export default function ProfilePage() {
     try {
       let finalMediaUrl = imageUrlInput.trim()
 
-      // If user selected a new file from device and is logged in, upload to Supabase Storage
       if (selectedFile && user?.id) {
         try {
           const storageUrl = await uploadProfileMedia(user.id, selectedFile, modalMode)
@@ -291,261 +281,228 @@ export default function ProfilePage() {
     item.title.toLowerCase().includes(historySearch.toLowerCase()),
   )
 
+  const displayName = user?.name || user?.username || 'Guest Cinephile'
+  const accountLabel = user
+    ? user.email?.toLowerCase().includes('@gmail')
+      ? 'Google account'
+      : 'AnixTV account'
+    : 'Guest'
+
+  const tabs: { id: ProfileTab; label: string; count?: number }[] = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'history', label: 'History', count: historyItems.length },
+    { id: 'watchlist', label: 'Watchlist', count: watchlistItems.length },
+    { id: 'favorites', label: 'Favorites', count: favoritesItems.length },
+    { id: 'playlists', label: 'Playlists', count: playlists.length },
+  ]
+
   return (
-    <div className="min-h-screen bg-[#141414] text-white pt-20 sm:pt-24 pb-24 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-      <div className="max-w-6xl mx-auto space-y-8">
-        {/* ─── Profile Header with Customizable Banner & Avatar ─── */}
-        <section className="rounded-2xl overflow-hidden bg-[#1a1c22] border border-white/10 shadow-2xl relative">
-          {/* User's Custom Banner */}
-          <div className="h-44 xs:h-52 sm:h-64 md:h-72 w-full relative bg-[#121316] overflow-hidden group">
-            {user?.bannerUrl ? (
-              isVideoMedia(user.bannerUrl) ? (
-                <video
-                  src={user.bannerUrl}
-                  className="w-full h-full object-cover select-none transform-gpu pointer-events-none"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                />
-              ) : (
-                <img
-                  src={user.bannerUrl}
-                  alt="Profile Banner"
-                  className="w-full h-full object-cover select-none"
-                />
-              )
-            ) : (
-              <div className="w-full h-full bg-gradient-to-r from-[#180a0b] via-[#1a121d] to-[#0a1128] relative">
-                <div className="absolute inset-0 bg-radial from-red-600/10 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
+    <div className="min-h-screen bg-[#141414] text-white pb-28">
+      {/* ─── Full-Bleed Cinematic Banner ─── */}
+      <div className="relative w-full h-52 sm:h-64 md:h-72 lg:h-80 bg-[#0d0d0d] overflow-hidden group">
+        {user?.bannerUrl ? (
+          isVideoMedia(user.bannerUrl) ? (
+            <video
+              src={user.bannerUrl}
+              className="w-full h-full object-cover select-none transform-gpu pointer-events-none"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+            />
+          ) : (
+            <img
+              src={user.bannerUrl}
+              alt="Profile banner"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover select-none"
+            />
+          )
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-[#232326] via-[#171719] to-[#0f0f10] relative">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(229,9,20,0.12)_0%,transparent_55%)] pointer-events-none" />
+          </div>
+        )}
+
+        {/* Seamless fade into the #141414 page canvas */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/35 to-black/35 pointer-events-none" />
+
+        <button
+          onClick={() => openEditModal('banner')}
+          className="absolute bottom-5 right-5 sm:right-8 md:right-12 z-20 px-3.5 py-2 rounded-md bg-black/55 hover:bg-black/80 backdrop-blur-sm text-xs font-medium text-white/90 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          aria-label="Change banner image"
+        >
+          <Camera className="w-3.5 h-3.5" />
+          <span>Change banner</span>
+        </button>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+        {/* ─── Profile Identity Row (Directly on Canvas) ─── */}
+        <section className="-mt-12 sm:-mt-16 relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8">
+          <div className="flex items-end gap-5 sm:gap-6 min-w-0">
+            {/* Avatar */}
+            <div className="relative shrink-0 group">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full ring-4 ring-[#141414] bg-[#222] overflow-hidden flex items-center justify-center text-white text-3xl sm:text-4xl font-[family-name:var(--font-display)] font-semibold select-none">
+                {user?.avatarUrl ? (
+                  isVideoMedia(user.avatarUrl) ? (
+                    <video
+                      src={user.avatarUrl}
+                      className="w-full h-full object-cover transform-gpu pointer-events-none"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                    />
+                  ) : (
+                    <img
+                      src={user.avatarUrl}
+                      alt={displayName}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  )
+                ) : (
+                  <div className="w-full h-full bg-[#262629] text-neutral-100 flex items-center justify-center">
+                    {user?.username ? user.username[0].toUpperCase() : displayName[0].toUpperCase()}
+                  </div>
+                )}
               </div>
-            )}
 
-            {/* Dark gradient fade on bottom of banner */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1a1c22] via-transparent to-black/30 pointer-events-none" />
+              <button
+                onClick={() => openEditModal('avatar')}
+                className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 flex items-center justify-center text-white transition-opacity cursor-pointer"
+                aria-label="Change profile avatar"
+                title="Change avatar"
+              >
+                <Camera className="w-5 h-5" />
+              </button>
 
-            {/* "Change Banner" Button */}
-            <button
-              onClick={() => openEditModal('banner')}
-              className="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/15 text-xs font-medium text-white/90 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer shadow-lg active:scale-95"
-              aria-label="Change banner image"
-            >
-              <Camera className="w-3.5 h-3.5 text-neutral-300" />
-              <span>Change Banner</span>
-            </button>
+              <button
+                onClick={() => openEditModal('avatar')}
+                className="sm:hidden absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#262626] ring-2 ring-[#141414] text-white flex items-center justify-center cursor-pointer"
+                aria-label="Edit avatar"
+              >
+                <Camera className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Name & Clean Inline Metadata */}
+            <div className="min-w-0 pb-1">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-[family-name:var(--font-display)] font-semibold tracking-tight text-white truncate">
+                {displayName}
+              </h1>
+              <p className="mt-1 text-sm text-neutral-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                {user?.email ? (
+                  <>
+                    <span className="truncate">{user.email}</span>
+                    <span className="text-neutral-600" aria-hidden="true">·</span>
+                    <span>{accountLabel}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{accountLabel}</span>
+                    <span className="text-neutral-600" aria-hidden="true">·</span>
+                    <span>Sign in to sync across devices</span>
+                  </>
+                )}
+              </p>
+            </div>
           </div>
 
-          {/* User Identity Row (Avatar + Details + Actions) */}
-          <div className="px-5 sm:px-8 pb-6 sm:pb-8 pt-0 relative">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 -mt-14 sm:-mt-16 md:-mt-20">
-              {/* Avatar + Name */}
-              <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-5">
-                {/* Avatar with Custom Image Support */}
-                <div className="relative group shrink-0">
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full border-4 border-[#1a1c22] bg-[#22242b] shadow-2xl overflow-hidden flex items-center justify-center text-white text-3xl sm:text-4xl font-black select-none">
-                    {user?.avatarUrl ? (
-                      isVideoMedia(user.avatarUrl) ? (
-                        <video
-                          src={user.avatarUrl}
-                          className="w-full h-full object-cover transform-gpu pointer-events-none"
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          preload="auto"
-                        />
-                      ) : (
-                        <img
-                          src={user.avatarUrl}
-                          alt="Profile Avatar"
-                          className="w-full h-full object-cover"
-                        />
-                      )
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-[#E50914] via-[#7F1D1D] to-[#1E3A8A] flex items-center justify-center">
-                        {user?.username ? user.username[0].toUpperCase() : 'G'}
-                      </div>
-                    )}
-                  </div>
+          {/* Actions */}
+          <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap shrink-0 pb-1">
+            {user && (
+              <button
+                onClick={handleManualSync}
+                disabled={isSyncing}
+                className="h-9 px-3.5 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-sm font-medium text-neutral-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                title="Sync profile across devices"
+              >
+                <RotateCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
+                <span>{isSyncing ? 'Syncing' : 'Sync'}</span>
+              </button>
+            )}
 
-                  {/* Camera Badge button over Avatar */}
-                  <button
-                    onClick={() => openEditModal('avatar')}
-                    className="absolute bottom-1 right-1 p-2 rounded-full bg-[#E50914] hover:bg-[#d00812] text-white shadow-lg border-2 border-[#1a1c22] transition-transform hover:scale-110 active:scale-95 cursor-pointer"
-                    aria-label="Change profile avatar"
-                    title="Change Avatar"
-                  >
-                    <Camera className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+            <button
+              onClick={() => openEditModal('avatar')}
+              className="h-9 px-4 rounded-md bg-white/[0.08] hover:bg-white/[0.14] text-sm font-medium text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Edit profile
+            </button>
 
-                {/* Name & Credentials */}
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-                      {user?.name || user?.username || 'Guest Cinephile'}
-                    </h1>
-                    {user ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white/90">
-                        {user.email?.toLowerCase().includes('@gmail') ? (
-                          <>
-                            {/* Google G Icon */}
-                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
-                              <path
-                                fill="#4285F4"
-                                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-                              />
-                              <path
-                                fill="#34A853"
-                                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"
-                              />
-                              <path
-                                fill="#FBBC05"
-                                d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
-                              />
-                              <path
-                                fill="#EA4335"
-                                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-                              />
-                            </svg>
-                            <span>Google Account</span>
-                          </>
-                        ) : (
-                          <span>AnixTV Account</span>
-                        )}
-                      </span>
-                    ) : (
-                      <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-medium">
-                        Guest
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs sm:text-sm text-neutral-400">
-                    {user?.email || 'Guest user • Sign in to sync across devices'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-                {user && (
-                  <button
-                    onClick={handleManualSync}
-                    disabled={isSyncing}
-                    className="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-medium text-white transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
-                    title="Synchronize profile across all logged in devices"
-                  >
-                    <RotateCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-red-400' : 'text-neutral-300'}`} />
-                    <span>{isSyncing ? 'Syncing...' : 'Sync Cloud'}</span>
-                  </button>
-                )}
-
-                <button
-                  onClick={() => openEditModal('avatar')}
-                  className="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-medium text-white transition-colors cursor-pointer"
-                >
-                  Edit Profile
-                </button>
-
-                {user ? (
-                  <button
-                    onClick={handleSignOut}
-                    className="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-red-950/40 hover:text-red-300 border border-white/10 text-xs sm:text-sm font-medium text-neutral-300 transition-colors flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    <span>Sign Out</span>
-                  </button>
-                ) : (
-                  <Link
-                    to="/auth"
-                    className="px-4 py-2 rounded-lg bg-[#E50914] hover:bg-[#d00812] text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5 transition-colors shadow-md"
-                  >
-                    <LogIn className="w-3.5 h-3.5" />
-                    <span>Sign In</span>
-                  </Link>
-                )}
-              </div>
-            </div>
-            {syncToast && (
-              <div className="mt-3 px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 text-xs inline-flex items-center gap-2 animate-fade-in">
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                <span>{syncToast}</span>
-              </div>
+            {user ? (
+              <button
+                onClick={handleSignOut}
+                className="h-9 px-3.5 rounded-md text-sm font-medium text-neutral-400 hover:text-white hover:bg-white/[0.06] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign out</span>
+              </button>
+            ) : (
+              <Link
+                to="/auth"
+                className="h-9 px-4 rounded-md bg-[#E50914] hover:bg-[#c80812] text-sm font-medium text-white inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign in</span>
+              </Link>
             )}
           </div>
         </section>
 
-        {/* ─── Clean Navigation Tabs ─── */}
-        <div className="flex items-center gap-2 sm:gap-4 border-b border-white/10 pb-1 overflow-x-auto custom-scrollbar">
-          <button
-            onClick={() => setActiveTab('overview')}
-            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'overview'
-                ? 'border-[#E50914] text-white font-semibold'
-                : 'border-transparent text-neutral-400 hover:text-white'
-            }`}
+        {syncToast && (
+          <div
+            role="status"
+            className="mb-6 text-sm text-neutral-200 inline-flex items-center gap-2"
           >
-            <Trophy className="w-4 h-4 text-amber-400" />
-            <span>Overview & Badges</span>
-          </button>
+            <Check className="w-4 h-4 text-[#46d369]" />
+            <span>{syncToast}</span>
+          </div>
+        )}
 
-          <button
-            onClick={() => setActiveTab('history')}
-            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'history'
-                ? 'border-[#E50914] text-white font-semibold'
-                : 'border-transparent text-neutral-400 hover:text-white'
-            }`}
-          >
-            <Clock className="w-4 h-4" />
-            <span>Watch History ({historyItems.length})</span>
-          </button>
+        {/* ─── Clean Underline Tabs ─── */}
+        <nav
+          aria-label="Profile sections"
+          className="flex items-center gap-6 sm:gap-8 border-b border-white/[0.08] overflow-x-auto scrollbar-hide mb-10"
+        >
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id
+            return (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  setActiveTab(tab.id)
+                  if (tab.id === 'playlists') {
+                    getUserPlaylists().then((lists) => {
+                      if (lists) setPlaylists(lists)
+                    })
+                  }
+                }}
+                className={`relative pb-3.5 pt-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  isActive ? 'text-white' : 'text-neutral-400 hover:text-neutral-200'
+                }`}
+              >
+                <span>{tab.label}</span>
+                {tab.count !== undefined && tab.count > 0 && (
+                  <span className="ml-1.5 text-xs tabular-nums text-neutral-500">
+                    {tab.count}
+                  </span>
+                )}
+                {isActive && (
+                  <span
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#E50914]"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            )
+          })}
+        </nav>
 
-          <button
-            onClick={() => setActiveTab('watchlist')}
-            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'watchlist'
-                ? 'border-[#E50914] text-white font-semibold'
-                : 'border-transparent text-neutral-400 hover:text-white'
-            }`}
-          >
-            <Bookmark className="w-4 h-4" />
-            <span>Watchlist ({watchlistItems.length})</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('favorites')}
-            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'favorites'
-                ? 'border-[#E50914] text-white font-semibold'
-                : 'border-transparent text-neutral-400 hover:text-white'
-            }`}
-          >
-            <Heart className="w-4 h-4" />
-            <span>Favorites ({favoritesItems.length})</span>
-          </button>
-
-          <button
-            onClick={() => {
-              setActiveTab('playlists')
-              getUserPlaylists().then((lists) => {
-                if (lists) setPlaylists(lists)
-              })
-            }}
-            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'playlists'
-                ? 'border-[#E50914] text-white font-semibold'
-                : 'border-transparent text-neutral-400 hover:text-white'
-            }`}
-          >
-            <ListPlus className="w-4 h-4" />
-            <span>Playlists ({playlists.length})</span>
-          </button>
-        </div>
-
-        {/* ─── Overview Tab: Stats, Heatmap, Genre Rings & Badges ─── */}
+        {/* ─── Overview Tab ─── */}
         {activeTab === 'overview' && (
           <ProfileStatsAndBadges
             historyItems={historyItems}
@@ -554,63 +511,62 @@ export default function ProfilePage() {
           />
         )}
 
-        {/* ─── Watch History Tab (ZERO Mock Data) ─── */}
+        {/* ─── Watch History Tab ─── */}
         {activeTab === 'history' && (
           <section className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-white">Your Streaming History</h2>
-                <p className="text-xs text-neutral-400">
-                  Real titles and episodes logged as you stream.
+                <h2 className="text-lg font-[family-name:var(--font-display)] font-semibold text-white">
+                  Watch history
+                </h2>
+                <p className="text-sm text-neutral-400 mt-0.5">
+                  Movies and episodes logged as you stream.
                 </p>
               </div>
 
               {historyItems.length > 0 && (
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   <div className="relative">
                     <input
                       type="text"
                       value={historySearch}
                       onChange={(e) => setHistorySearch(e.target.value)}
-                      placeholder="Search history..."
-                      className="h-9 pl-8 pr-3 rounded-lg bg-[#202020] border border-white/10 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-red-500 w-44 sm:w-56"
+                      placeholder="Filter history"
+                      className="h-9 pl-8 pr-3 bg-transparent border-b border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white w-44 sm:w-56 transition-colors"
                     />
-                    <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-1.5 top-1/2 -translate-y-1/2" />
                   </div>
 
                   <button
                     onClick={handleClearHistory}
-                    className="h-9 px-3 rounded-lg bg-white/5 hover:bg-red-950/40 hover:text-red-400 border border-white/10 text-xs text-neutral-300 transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                    className="h-9 text-sm text-neutral-400 hover:text-red-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Clear All</span>
+                    Clear history
                   </button>
                 </div>
               )}
             </div>
 
             {historyItems.length === 0 ? (
-              <div className="text-center py-20 px-4 rounded-xl bg-white/[0.02] border border-white/5">
-                <Clock className="w-12 h-12 text-neutral-600 mx-auto mb-3" />
-                <h3 className="text-base font-semibold text-white mb-1">No Watch History Yet</h3>
-                <p className="text-xs text-neutral-400 max-w-sm mx-auto mb-5">
-                  Whenever you start streaming a movie or series on AnixTV, it will automatically
-                  be logged here so you can resume anytime.
+              <div className="py-20 text-center">
+                <h3 className="text-base font-medium text-white">No watch history yet</h3>
+                <p className="text-sm text-neutral-400 max-w-sm mx-auto mt-1.5 mb-6">
+                  Start watching any movie or series and it will appear here so you can pick up right where you left off.
                 </p>
                 <Link
                   to="/trending"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E50914] text-white text-xs font-semibold hover:bg-[#d00812] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#E50914] hover:bg-[#c80812] text-sm font-medium text-white transition-colors"
                 >
                   <Play className="w-3.5 h-3.5 fill-white" />
-                  <span>Discover Trending Content</span>
+                  <span>Browse trending</span>
                 </Link>
               </div>
             ) : filteredHistory.length === 0 ? (
-              <p className="text-sm text-neutral-500 py-12 text-center">
-                No items match "{historySearch}".
+              <p className="text-sm text-neutral-500 py-14 text-center">
+                No titles matching &ldquo;{historySearch}&rdquo;.
               </p>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <ul className="divide-y divide-white/[0.07]">
                 {filteredHistory.map((item) => {
                   const watchPath =
                     item.mediaType === 'movie'
@@ -622,14 +578,13 @@ export default function ProfilePage() {
                     : item.watchedAt
 
                   return (
-                    <div
+                    <li
                       key={item.history_key || `${item.mediaType}-${item.id}-${item.season || 0}-${item.episode || 0}`}
-                      className="group p-3 rounded-xl bg-[#1a1a1a] hover:bg-[#202020] border border-white/5 hover:border-white/15 transition-all flex gap-3.5 shadow-md"
+                      className="group py-4 flex items-center gap-4 sm:gap-5"
                     >
-                      {/* Poster Thumbnail with Playback Progress Bar */}
                       <Link
                         to={watchPath}
-                        className="w-16 h-24 sm:w-20 sm:h-28 rounded-lg overflow-hidden bg-[#242424] shrink-0 relative group-hover:shadow-lg"
+                        className="relative w-14 sm:w-16 aspect-[2/3] rounded overflow-hidden bg-[#222] shrink-0"
                       >
                         {item.poster_path ? (
                           <img
@@ -637,21 +592,19 @@ export default function ProfilePage() {
                             alt={item.title}
                             referrerPolicy="no-referrer"
                             onError={handleImageError}
-                            className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                            className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
                             loading="lazy"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center p-2 text-center text-[10px] text-white/40">
+                          <div className="w-full h-full flex items-center justify-center p-1 text-center text-[10px] text-neutral-500">
                             {item.title}
                           </div>
                         )}
-                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                          <Play className="w-6 h-6 text-white fill-white" />
+                        <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                          <Play className="w-4 h-4 text-white fill-white" />
                         </div>
-
-                        {/* Visual Progress Bar on Poster */}
                         {item.progress_percentage !== undefined && item.progress_percentage > 0 && (
-                          <div className="absolute inset-x-0 bottom-0 h-1 bg-black/70">
+                          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-black/70">
                             <div
                               className="h-full bg-[#E50914]"
                               style={{ width: `${Math.min(100, item.progress_percentage)}%` }}
@@ -660,170 +613,161 @@ export default function ProfilePage() {
                         )}
                       </Link>
 
-                      {/* Info & Actions */}
-                      <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-red-400">
-                              {item.mediaType === 'movie' ? 'Movie' : 'TV Series'}
-                            </span>
-                            <span className="text-[11px] text-neutral-500">
-                              {formatTimeAgo(itemTimestamp)}
-                            </span>
-                          </div>
-
-                          <Link
-                            to={watchPath}
-                            className="text-xs sm:text-sm font-semibold text-white/90 hover:text-white transition-colors line-clamp-1 mt-0.5"
-                          >
-                            {item.title}
-                          </Link>
-
+                      <div className="flex-1 min-w-0">
+                        <Link
+                          to={watchPath}
+                          className="text-sm sm:text-base font-medium text-white hover:text-neutral-200 transition-colors line-clamp-1"
+                        >
+                          {item.title}
+                        </Link>
+                        <p className="mt-1 text-xs text-neutral-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
+                          <span>{item.mediaType === 'movie' ? 'Movie' : 'Series'}</span>
                           {item.mediaType === 'tv' && (
-                            <p className="text-[11px] text-neutral-400 line-clamp-1 mt-0.5">
-                              Season {item.season || 1}, Episode {item.episode || 1}
-                              {item.episodeTitle ? ` • ${item.episodeTitle}` : ''}
-                            </p>
+                            <>
+                              <span className="text-neutral-600" aria-hidden="true">·</span>
+                              <span className="truncate max-w-[260px]">
+                                S{item.season || 1} E{item.episode || 1}
+                                {item.episodeTitle ? ` — ${item.episodeTitle}` : ''}
+                              </span>
+                            </>
                           )}
-
+                          <span className="text-neutral-600" aria-hidden="true">·</span>
+                          <span>{formatTimeAgo(itemTimestamp)}</span>
                           {item.progress !== undefined && item.progress > 0 && (
-                            <p className="text-[10px] text-neutral-500 mt-1">
-                              {Math.floor(item.progress / 60)}m watched
-                              {item.progress_percentage ? ` (${item.progress_percentage}%)` : ''}
-                            </p>
+                            <>
+                              <span className="text-neutral-600" aria-hidden="true">·</span>
+                              <span>
+                                {Math.floor(item.progress / 60)}m watched
+                                {item.progress_percentage ? ` (${item.progress_percentage}%)` : ''}
+                              </span>
+                            </>
                           )}
-                        </div>
-
-                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/5">
-                          <Link
-                            to={watchPath}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-400 hover:text-red-300 transition-colors"
-                          >
-                            <Play className="w-3 h-3 fill-red-400" />
-                            <span>
-                              {item.progress && item.progress > 60
-                                ? `Resume (${Math.floor(item.progress / 60)}m)`
-                                : 'Resume'}
-                            </span>
-                          </Link>
-
-                          <button
-                            onClick={() => removeFromHistory(item.id, item.mediaType, item.season, item.episode)}
-                            className="p-1 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
-                            aria-label="Remove from history"
-                            title="Remove this item from history"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
+                        </p>
                       </div>
-                    </div>
+
+                      <div className="flex items-center gap-3 shrink-0">
+                        <Link
+                          to={watchPath}
+                          className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-neutral-200 hover:text-white transition-colors whitespace-nowrap"
+                        >
+                          <Play className="w-3 h-3 fill-current" />
+                          <span>Resume</span>
+                        </Link>
+
+                        <button
+                          onClick={() => removeFromHistory(item.id, item.mediaType, item.season, item.episode)}
+                          className="p-2 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
+                          aria-label="Remove from history"
+                          title="Remove from history"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </li>
                   )
                 })}
-              </div>
+              </ul>
             )}
           </section>
         )}
 
-        {/* ─── Watchlist Tab (ZERO Mock Data) ─── */}
+        {/* ─── Watchlist Tab ─── */}
         {activeTab === 'watchlist' && (
           <section className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-white">Your Saved Watchlist</h2>
-                <p className="text-xs text-neutral-400">
-                  Titles you bookmarked to watch later.
+                <h2 className="text-lg font-[family-name:var(--font-display)] font-semibold text-white">
+                  Watchlist
+                </h2>
+                <p className="text-sm text-neutral-400 mt-0.5">
+                  Titles saved to watch later.
                 </p>
               </div>
 
               {watchlistItems.length > 0 && (
                 <button
                   onClick={handleClearWatchlist}
-                  className="h-9 px-3 rounded-lg bg-white/5 hover:bg-red-950/40 hover:text-red-400 border border-white/10 text-xs text-neutral-300 transition-colors flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+                  className="text-sm text-neutral-400 hover:text-red-400 transition-colors cursor-pointer self-start sm:self-auto"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  <span>Clear All</span>
+                  Clear watchlist
                 </button>
               )}
             </div>
 
             {watchlistItems.length === 0 ? (
-              <div className="text-center py-20 px-4 rounded-xl bg-white/[0.02] border border-white/5">
-                <Bookmark className="w-12 h-12 text-neutral-600 mx-auto mb-3" />
-                <h3 className="text-base font-semibold text-white mb-1">Your Watchlist is Empty</h3>
-                <p className="text-xs text-neutral-400 max-w-sm mx-auto mb-5">
-                  Click the "+ Watchlist" button on any movie or TV series detail page to save it
-                  here.
+              <div className="py-20 text-center">
+                <h3 className="text-base font-medium text-white">Your watchlist is empty</h3>
+                <p className="text-sm text-neutral-400 max-w-sm mx-auto mt-1.5 mb-6">
+                  Save any movie or series from its detail page and it will show up here.
                 </p>
                 <Link
                   to="/movies"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E50914] text-white text-xs font-semibold hover:bg-[#d00812] transition-colors"
+                  className="inline-flex items-center px-5 py-2.5 rounded-md bg-[#E50914] hover:bg-[#c80812] text-sm font-medium text-white transition-colors"
                 >
-                  <span>Browse Movies</span>
+                  Browse movies
                 </Link>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-4 sm:gap-x-5 gap-y-8">
                 {watchlistItems.map((item) => {
                   const path =
                     item.media_type === 'movie' ? `/movies/${item.id}` : `/tv/${item.id}`
                   const playPath = `/watch/${item.media_type}/${item.id}`
 
                   return (
-                    <div
-                      key={`${item.media_type}-${item.id}`}
-                      className="group flex flex-col justify-between rounded-xl bg-[#1a1a1a] p-2 border border-white/5 hover:border-white/15 transition-all shadow-md"
-                    >
-                      <Link
-                        to={path}
-                        className="aspect-[2/3] w-full rounded-lg overflow-hidden bg-[#242424] relative mb-2"
-                      >
-                        {item.poster_path ? (
-                          <img
-                            src={tmdbImage(item.poster_path, 'w342')}
-                            alt={item.title}
-                            referrerPolicy="no-referrer"
-                            onError={handleImageError}
-                            className="w-full h-full object-cover transition-transform group-hover:scale-105"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center p-2 text-center text-xs text-white/40">
-                            {item.title}
-                          </div>
-                        )}
-                      </Link>
+                    <article key={`${item.media_type}-${item.id}`} className="group">
+                      <div className="relative aspect-[2/3] w-full rounded-md overflow-hidden bg-[#222]">
+                        <Link to={path} className="block w-full h-full">
+                          {item.poster_path ? (
+                            <img
+                              src={tmdbImage(item.poster_path, 'w342')}
+                              alt={item.title}
+                              referrerPolicy="no-referrer"
+                              onError={handleImageError}
+                              className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center p-3 text-center text-xs text-neutral-500">
+                              {item.title}
+                            </div>
+                          )}
+                        </Link>
 
-                      <div className="px-1">
+                        <Link
+                          to={playPath}
+                          className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"
+                          aria-label={`Watch ${item.title}`}
+                        >
+                          <span className="w-11 h-11 rounded-full bg-white text-[#141414] flex items-center justify-center shadow-lg">
+                            <Play className="w-4 h-4 fill-[#141414] ml-0.5" />
+                          </span>
+                        </Link>
+
+                        <button
+                          onClick={() => removeFromWatchlist(item.id, item.media_type)}
+                          className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/70 hover:bg-[#E50914] text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 flex items-center justify-center transition-opacity cursor-pointer"
+                          aria-label="Remove from watchlist"
+                          title="Remove from watchlist"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+
+                      <div className="mt-2.5">
                         <Link
                           to={path}
-                          className="text-xs sm:text-sm font-semibold text-white truncate block hover:text-red-400 transition-colors"
+                          className="text-sm font-medium text-white hover:text-neutral-200 truncate block transition-colors"
                         >
                           {item.title}
                         </Link>
-                        <div className="flex items-center justify-between text-[11px] text-neutral-400 mt-1">
-                          <span>{item.media_type.toUpperCase()}</span>
-                          <span>★ {item.vote_average ? item.vote_average.toFixed(1) : '0.0'}</span>
-                        </div>
+                        <p className="mt-0.5 text-xs text-neutral-400 tabular-nums">
+                          {item.media_type === 'movie' ? 'Movie' : 'Series'}
+                          <span className="mx-1.5 text-neutral-600" aria-hidden="true">·</span>
+                          {item.vote_average ? item.vote_average.toFixed(1) : '—'}
+                        </p>
                       </div>
-
-                      <div className="flex items-center justify-between gap-2 pt-2.5 mt-2 border-t border-white/5 px-1">
-                        <Link
-                          to={playPath}
-                          className="text-xs font-semibold text-red-400 hover:text-red-300 flex items-center gap-1"
-                        >
-                          <Play className="w-3 h-3 fill-red-400" />
-                          <span>Watch</span>
-                        </Link>
-                        <button
-                          onClick={() => removeFromWatchlist(item.id, item.media_type)}
-                          className="p-1 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
-                          aria-label="Remove from watchlist"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
+                    </article>
                   )
                 })}
               </div>
@@ -834,103 +778,101 @@ export default function ProfilePage() {
         {/* ─── Favorites Tab ─── */}
         {activeTab === 'favorites' && (
           <section className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-white">Your Favorited Titles</h2>
-                <p className="text-xs text-neutral-400">
-                  Movies and TV series you've marked as personal favorites.
+                <h2 className="text-lg font-[family-name:var(--font-display)] font-semibold text-white">
+                  Favorites
+                </h2>
+                <p className="text-sm text-neutral-400 mt-0.5">
+                  Movies and series you&apos;ve marked as favorites.
                 </p>
               </div>
 
               {favoritesItems.length > 0 && (
                 <button
                   onClick={handleClearFavorites}
-                  className="h-9 px-3 rounded-lg bg-white/5 hover:bg-red-950/40 hover:text-red-400 border border-white/10 text-xs text-neutral-300 transition-colors flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+                  className="text-sm text-neutral-400 hover:text-red-400 transition-colors cursor-pointer self-start sm:self-auto"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  <span>Clear All</span>
+                  Clear favorites
                 </button>
               )}
             </div>
 
             {favoritesItems.length === 0 ? (
-              <div className="text-center py-20 px-4 rounded-xl bg-white/[0.02] border border-white/5">
-                <Heart className="w-12 h-12 text-neutral-600 mx-auto mb-3" />
-                <h3 className="text-base font-semibold text-white mb-1">No Favorites Yet</h3>
-                <p className="text-xs text-neutral-400 max-w-sm mx-auto mb-5">
-                  Click the heart icon on any movie or TV series detail page to add it to your
-                  favorites collection.
+              <div className="py-20 text-center">
+                <h3 className="text-base font-medium text-white">No favorites yet</h3>
+                <p className="text-sm text-neutral-400 max-w-sm mx-auto mt-1.5 mb-6">
+                  Tap the heart on any movie or series detail page to keep your all-time favorites here.
                 </p>
                 <Link
                   to="/trending"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E50914] text-white text-xs font-semibold hover:bg-[#d00812] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#E50914] hover:bg-[#c80812] text-sm font-medium text-white transition-colors"
                 >
                   <Play className="w-3.5 h-3.5 fill-white" />
-                  <span>Browse Trending</span>
+                  <span>Browse trending</span>
                 </Link>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-4 sm:gap-x-5 gap-y-8">
                 {favoritesItems.map((item) => {
                   const path =
                     item.media_type === 'movie' ? `/movies/${item.id}` : `/tv/${item.id}`
                   const playPath = `/watch/${item.media_type}/${item.id}`
 
                   return (
-                    <div
-                      key={`${item.media_type}-${item.id}`}
-                      className="group flex flex-col justify-between rounded-xl bg-[#1a1a1a] p-2 border border-white/5 hover:border-white/15 transition-all shadow-md"
-                    >
-                      <Link
-                        to={path}
-                        className="aspect-[2/3] w-full rounded-lg overflow-hidden bg-[#242424] relative mb-2"
-                      >
-                        {item.poster_path ? (
-                          <img
-                            src={tmdbImage(item.poster_path, 'w342')}
-                            alt={item.title}
-                            referrerPolicy="no-referrer"
-                            onError={handleImageError}
-                            className="w-full h-full object-cover transition-transform group-hover:scale-105"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center p-2 text-center text-xs text-white/40">
-                            {item.title}
-                          </div>
-                        )}
-                      </Link>
+                    <article key={`${item.media_type}-${item.id}`} className="group">
+                      <div className="relative aspect-[2/3] w-full rounded-md overflow-hidden bg-[#222]">
+                        <Link to={path} className="block w-full h-full">
+                          {item.poster_path ? (
+                            <img
+                              src={tmdbImage(item.poster_path, 'w342')}
+                              alt={item.title}
+                              referrerPolicy="no-referrer"
+                              onError={handleImageError}
+                              className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center p-3 text-center text-xs text-neutral-500">
+                              {item.title}
+                            </div>
+                          )}
+                        </Link>
 
-                      <div className="px-1">
+                        <Link
+                          to={playPath}
+                          className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"
+                          aria-label={`Watch ${item.title}`}
+                        >
+                          <span className="w-11 h-11 rounded-full bg-white text-[#141414] flex items-center justify-center shadow-lg">
+                            <Play className="w-4 h-4 fill-[#141414] ml-0.5" />
+                          </span>
+                        </Link>
+
+                        <button
+                          onClick={() => removeFromFavorites(item.id, item.media_type)}
+                          className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/70 hover:bg-[#E50914] text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 flex items-center justify-center transition-opacity cursor-pointer"
+                          aria-label="Remove from favorites"
+                          title="Remove from favorites"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+
+                      <div className="mt-2.5">
                         <Link
                           to={path}
-                          className="text-xs sm:text-sm font-semibold text-white truncate block hover:text-red-400 transition-colors"
+                          className="text-sm font-medium text-white hover:text-neutral-200 truncate block transition-colors"
                         >
                           {item.title}
                         </Link>
-                        <div className="flex items-center justify-between text-[11px] text-neutral-400 mt-1">
-                          <span>{item.media_type.toUpperCase()}</span>
-                          <span>★ {item.vote_average ? item.vote_average.toFixed(1) : '0.0'}</span>
-                        </div>
+                        <p className="mt-0.5 text-xs text-neutral-400 tabular-nums">
+                          {item.media_type === 'movie' ? 'Movie' : 'Series'}
+                          <span className="mx-1.5 text-neutral-600" aria-hidden="true">·</span>
+                          {item.vote_average ? item.vote_average.toFixed(1) : '—'}
+                        </p>
                       </div>
-
-                      <div className="flex items-center justify-between gap-2 pt-2.5 mt-2 border-t border-white/5 px-1">
-                        <Link
-                          to={playPath}
-                          className="text-xs font-semibold text-red-400 hover:text-red-300 flex items-center gap-1"
-                        >
-                          <Play className="w-3 h-3 fill-red-400" />
-                          <span>Watch</span>
-                        </Link>
-                        <button
-                          onClick={() => removeFromFavorites(item.id, item.media_type)}
-                          className="p-1 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
-                          aria-label="Remove from favorites"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
+                    </article>
                   )
                 })}
               </div>
@@ -940,46 +882,44 @@ export default function ProfilePage() {
 
         {/* ─── Playlists Tab ─── */}
         {activeTab === 'playlists' && (
-          <section className="space-y-6">
+          <section className="space-y-8">
             <div>
-              <h2 className="text-lg font-bold text-white">Your Custom Playlists</h2>
-              <p className="text-xs text-neutral-400">
-                Curated collections you've organized to watch or share.
+              <h2 className="text-lg font-[family-name:var(--font-display)] font-semibold text-white">
+                Playlists
+              </h2>
+              <p className="text-sm text-neutral-400 mt-0.5">
+                Custom collections you&apos;ve put together.
               </p>
             </div>
 
             {playlists.length === 0 ? (
-              <div className="text-center py-20 px-4 rounded-xl bg-white/[0.02] border border-white/5">
-                <ListPlus className="w-12 h-12 text-neutral-600 mx-auto mb-3" />
-                <h3 className="text-base font-semibold text-white mb-1">No Custom Playlists Yet</h3>
-                <p className="text-xs text-neutral-400 max-w-sm mx-auto mb-5">
-                  When streaming any movie or series, tap the "+ Playlist" button to create custom playlists like "Horror Marathon" or "Anime Classics".
+              <div className="py-20 text-center">
+                <h3 className="text-base font-medium text-white">No playlists yet</h3>
+                <p className="text-sm text-neutral-400 max-w-sm mx-auto mt-1.5 mb-6">
+                  While watching any title, add it to a new playlist like &ldquo;Weekend Rewatches&rdquo; or &ldquo;Anime Classics&rdquo;.
                 </p>
                 <Link
                   to="/trending"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E50914] text-white text-xs font-semibold hover:bg-[#d00812] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#E50914] hover:bg-[#c80812] text-sm font-medium text-white transition-colors"
                 >
                   <Play className="w-3.5 h-3.5 fill-white" />
-                  <span>Browse Trending</span>
+                  <span>Browse trending</span>
                 </Link>
               </div>
             ) : (
-              <div className="space-y-6">
+              <div className="divide-y divide-white/[0.08]">
                 {playlists.map((pl) => (
-                  <div
-                    key={pl.id}
-                    className="p-5 rounded-2xl bg-[#1a1a1a] border border-white/5 space-y-4 shadow-lg"
-                  >
-                    <div className="flex items-center justify-between gap-4">
+                  <div key={pl.id} className="py-8 first:pt-0 space-y-5">
+                    <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="text-base font-bold text-white flex items-center gap-2">
-                          <span>{pl.title}</span>
-                          <span className="text-xs text-neutral-400 font-normal px-2 py-0.5 rounded-full bg-white/10">
-                            {pl.items?.length || 0} title{pl.items?.length === 1 ? '' : 's'}
+                        <h3 className="text-base font-[family-name:var(--font-display)] font-semibold text-white">
+                          {pl.title}
+                          <span className="ml-2 text-xs font-normal text-neutral-500 tabular-nums">
+                            {pl.items?.length || 0} {pl.items?.length === 1 ? 'title' : 'titles'}
                           </span>
                         </h3>
                         {pl.description && (
-                          <p className="text-xs text-neutral-400 mt-0.5">{pl.description}</p>
+                          <p className="text-sm text-neutral-400 mt-1">{pl.description}</p>
                         )}
                       </div>
 
@@ -990,41 +930,42 @@ export default function ProfilePage() {
                             setPlaylists((prev) => prev.filter((p) => p.id !== pl.id))
                           }
                         }}
-                        className="p-1.5 rounded-lg text-neutral-500 hover:text-red-400 hover:bg-white/5 transition-colors cursor-pointer"
-                        title="Delete Playlist"
+                        className="text-xs text-neutral-400 hover:text-red-400 inline-flex items-center gap-1.5 py-1 transition-colors cursor-pointer shrink-0"
+                        title="Delete playlist"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Delete</span>
                       </button>
                     </div>
 
                     {!pl.items || pl.items.length === 0 ? (
-                      <p className="text-xs text-neutral-500 italic py-3">
-                        This playlist is currently empty. Add titles while watching!
+                      <p className="text-sm text-neutral-500">
+                        This playlist is empty. Add titles while watching.
                       </p>
                     ) : (
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-4">
                         {pl.items.map((item) => (
                           <div
                             key={`${item.media_type}-${item.media_id}`}
-                            className="group relative rounded-lg overflow-hidden bg-[#242424] aspect-[2/3] border border-white/5 shadow-md"
+                            className="group relative rounded-md overflow-hidden bg-[#222] aspect-[2/3]"
                           >
-                            <Link to={`/watch/${item.media_type}/${item.media_id}`}>
+                            <Link to={`/watch/${item.media_type}/${item.media_id}`} className="block w-full h-full">
                               {item.poster_path ? (
                                 <img
                                   src={tmdbImage(item.poster_path, 'w185')}
                                   alt={item.title}
                                   referrerPolicy="no-referrer"
                                   onError={handleImageError}
-                                  className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                                  className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
                                   loading="lazy"
                                 />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center p-2 text-center text-[10px] text-white/50">
+                                <div className="w-full h-full flex items-center justify-center p-2 text-center text-xs text-neutral-500">
                                   {item.title}
                                 </div>
                               )}
-                              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                                <Play className="w-6 h-6 text-white fill-white" />
+                              <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                                <Play className="w-5 h-5 text-white fill-white" />
                               </div>
                             </Link>
 
@@ -1048,8 +989,9 @@ export default function ProfilePage() {
                                   ),
                                 )
                               }}
-                              className="absolute top-1.5 right-1.5 p-1 rounded-md bg-black/70 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow"
+                              className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/70 hover:bg-[#E50914] text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 flex items-center justify-center transition-opacity cursor-pointer"
                               title="Remove from playlist"
+                              aria-label="Remove from playlist"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
@@ -1065,51 +1007,52 @@ export default function ProfilePage() {
         )}
       </div>
 
-      {/* ─── Modal: Customize Avatar & Banner ─── */}
+      {/* ─── Edit Profile / Banner Modal ─── */}
       {editModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md rounded-2xl bg-[#1c1d22] border border-white/10 shadow-2xl p-6 relative space-y-5">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div className="flex items-center gap-2">
-                <ImageIcon className="w-5 h-5 text-red-400" />
-                <h3 className="text-base font-bold text-white">
-                  {modalMode === 'avatar' ? 'Customize Profile Logo / Avatar' : 'Customize Profile Banner'}
-                </h3>
-              </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="edit-profile-modal-title"
+            className="w-full max-w-md rounded-xl bg-[#1c1c1c] border border-white/10 shadow-2xl p-6 space-y-5"
+          >
+            <div className="flex items-center justify-between">
+              <h3
+                id="edit-profile-modal-title"
+                className="text-lg font-[family-name:var(--font-display)] font-semibold text-white"
+              >
+                {modalMode === 'avatar' ? 'Edit profile' : 'Change banner'}
+              </h3>
               <button
                 onClick={() => setEditModalOpen(false)}
-                className="text-neutral-400 hover:text-white p-1 rounded-md"
+                className="text-neutral-400 hover:text-white p-1 transition-colors cursor-pointer"
+                aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Display Name Input (When editing profile/avatar) */}
             {modalMode === 'avatar' && (
               <div>
                 <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                  Display Name
+                  Display name
                 </label>
                 <input
                   type="text"
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
                   placeholder="Your display name"
-                  className="w-full h-10 px-3.5 rounded-lg bg-[#252730] border border-white/10 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-red-500"
+                  className="w-full h-10 px-3.5 rounded-md bg-[#262626] border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/40 transition-colors"
                 />
               </div>
             )}
 
-            {/* Upload File Option */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="text-xs font-medium text-neutral-300">
-                  Upload from Device
+                  Upload image or video
                 </label>
-                <span className="text-[10px] text-red-400 font-semibold">
-                  Max 50MB • HD Static / Animated / Video
-                </span>
+                <span className="text-xs text-neutral-500">Up to 50 MB</span>
               </div>
               <input
                 ref={fileInputRef}
@@ -1121,46 +1064,42 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full h-10 px-4 rounded-lg bg-[#252730] hover:bg-[#2e313d] border border-white/10 text-xs font-medium text-white flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full h-10 px-4 rounded-md bg-[#262626] hover:bg-[#303030] border border-white/10 text-sm text-white flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Camera className="w-4 h-4 text-neutral-400" />
-                <span>Choose File (JPG, PNG, GIF, WebP, MP4, WebM)</span>
+                <span>Choose file</span>
               </button>
-              <p className="text-[10px] text-neutral-400 mt-1">
-                Supports ultra-high-definition avatars & banners, animated GIFs, animated WebP, and looping videos up to 50MB.
+              <p className="text-xs text-neutral-500 mt-1.5">
+                JPG, PNG, GIF, WebP, MP4, or WebM.
               </p>
             </div>
 
-            {/* Image URL Input Option */}
             <div>
               <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                Or Paste Media Link (URL or Video)
+                Or paste a direct URL
               </label>
               <input
                 type="url"
                 value={imageUrlInput}
                 onChange={(e) => setImageUrlInput(e.target.value)}
-                placeholder="https://example.com/media.mp4 or .gif or .png"
-                className="w-full h-10 px-3.5 rounded-lg bg-[#252730] border border-white/10 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-red-500"
+                placeholder="https://example.com/media.png"
+                className="w-full h-10 px-3.5 rounded-md bg-[#262626] border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/40 transition-colors"
               />
             </div>
 
-            {/* Live Preview */}
             {imageUrlInput && (
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-medium text-neutral-400">Live Preview:</span>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs text-neutral-400">
+                  <span>Preview</span>
                   {(isVideoMedia(imageUrlInput) || selectedFile?.type.startsWith('video/')) && (
-                    <span className="text-[10px] bg-red-600/30 text-red-300 border border-red-500/30 px-2 py-0.5 rounded-full font-semibold animate-pulse">
-                      HD Looping Video
-                    </span>
+                    <span>Looping video</span>
                   )}
                 </div>
                 <div
-                  className={`overflow-hidden border border-white/20 bg-black/40 flex items-center justify-center ${
+                  className={`overflow-hidden bg-black/50 flex items-center justify-center ${
                     modalMode === 'avatar'
-                      ? 'w-24 h-24 rounded-full mx-auto shadow-xl ring-2 ring-red-500/40'
-                      : 'w-full h-32 rounded-lg shadow-xl'
+                      ? 'w-20 h-20 rounded-full mx-auto'
+                      : 'w-full h-28 rounded-md'
                   }`}
                 >
                   {isVideoMedia(imageUrlInput) || selectedFile?.type.startsWith('video/') ? (
@@ -1177,6 +1116,7 @@ export default function ProfilePage() {
                     <img
                       src={imageUrlInput}
                       alt="Preview"
+                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         ;(e.target as HTMLImageElement).src = '/images/cineverse-icon.png'
@@ -1187,15 +1127,14 @@ export default function ProfilePage() {
               </div>
             )}
 
-            {/* Actions */}
-            <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <div className="flex items-center justify-between gap-3 pt-4 border-t border-white/[0.08]">
               <button
                 type="button"
                 disabled={isSaving}
                 onClick={handleRemoveCustomImage}
-                className="text-xs text-neutral-400 hover:text-red-400 transition-colors disabled:opacity-50"
+                className="text-sm text-neutral-400 hover:text-red-400 transition-colors disabled:opacity-50 cursor-pointer"
               >
-                Reset to Default
+                Reset to default
               </button>
 
               <div className="flex items-center gap-2">
@@ -1203,7 +1142,7 @@ export default function ProfilePage() {
                   type="button"
                   disabled={isSaving}
                   onClick={() => setEditModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-neutral-300 font-medium disabled:opacity-50"
+                  className="h-9 px-4 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-sm text-neutral-200 font-medium transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1211,18 +1150,15 @@ export default function ProfilePage() {
                   type="button"
                   disabled={isSaving}
                   onClick={handleSaveProfileChanges}
-                  className="px-5 py-2 rounded-lg bg-[#E50914] hover:bg-[#d00812] text-xs text-white font-semibold flex items-center gap-1.5 shadow-md disabled:opacity-50 cursor-pointer"
+                  className="h-9 px-4 rounded-md bg-[#E50914] hover:bg-[#c80812] text-sm text-white font-medium inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isSaving ? (
                     <>
-                      <div className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                      <span>Saving to Cloud...</span>
+                      <span className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                      <span>Saving</span>
                     </>
                   ) : (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Save & Sync</span>
-                    </>
+                    <span>Save changes</span>
                   )}
                 </button>
               </div>

@@ -1,14 +1,5 @@
 import { useMemo } from 'react'
-import {
-  Flame,
-  Calendar,
-  Lock,
-  Check,
-  Film,
-  Bookmark,
-  Heart,
-  Clock,
-} from 'lucide-react'
+import { Check } from 'lucide-react'
 import type { HistoryItem } from '@/services/database/historyService'
 import type { WatchlistItem } from '@/services/database/watchlistService'
 import type { FavoriteItem } from '@/services/database/favoritesService'
@@ -23,7 +14,6 @@ interface MinimalBadge {
   id: string
   title: string
   criteria: string
-  icon: typeof Film
   unlocked: boolean
   progress: number
   progressText: string
@@ -33,7 +23,6 @@ function computeStreakAndHeatmap(historyItems: HistoryItem[]) {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
-  // Map real unique watch dates (YYYY-MM-DD) with actual count
   const watchDayCounts = new Map<string, number>()
   historyItems.forEach((item) => {
     if (item.watchedAt) {
@@ -42,7 +31,7 @@ function computeStreakAndHeatmap(historyItems: HistoryItem[]) {
     }
   })
 
-  // Build exactly the last 70 days (10 weeks)
+  // Last 70 days (10 weeks)
   const days: { date: string; count: number }[] = []
   for (let i = 69; i >= 0; i--) {
     const d = new Date(today)
@@ -54,12 +43,10 @@ function computeStreakAndHeatmap(historyItems: HistoryItem[]) {
     })
   }
 
-  // Calculate real consecutive streak
   let streak = 0
   const cursor = new Date(today)
   const todayKey = cursor.toISOString().split('T')[0]
 
-  // If watched today, count starts from today; otherwise check yesterday
   if (watchDayCounts.has(todayKey)) {
     streak++
     cursor.setDate(cursor.getDate() - 1)
@@ -94,12 +81,10 @@ export default function ProfileStatsAndBadges({
   watchlistItems = [],
   favoritesItems = [],
 }: ProfileStatsAndBadgesProps) {
-  // ─── 1. REAL STREAK & HEATMAP (Derived strictly from real watch_history) ───
   const { currentStreak, activeDaysCount, heatmapDays } = useMemo(() => {
     return computeStreakAndHeatmap(historyItems)
   }, [historyItems])
 
-  // ─── 2. REAL GENRE BREAKDOWN (100% REAL — ZERO FALLBACKS / ZERO FAKE PERCENTAGES) ───
   const realGenres = useMemo(() => {
     const allTitles = [
       ...historyItems.map((h) => ({ title: h.title, type: h.mediaType })),
@@ -115,7 +100,7 @@ export default function ProfileStatsAndBadges({
 
     allTitles.forEach(({ title, type }) => {
       const lower = title.toLowerCase()
-      let category = type === 'tv' ? 'TV Series' : 'Cinema'
+      let category = type === 'tv' ? 'TV Series' : 'Movies'
 
       if (
         lower.includes('anime') ||
@@ -153,7 +138,8 @@ export default function ProfileStatsAndBadges({
     const total = Object.values(counts).reduce((a, b) => a + b, 0)
     if (total === 0) return []
 
-    const palette = ['#E50914', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6']
+    // Restrained monochrome + brand crimson ramp
+    const palette = ['#E50914', '#e5e5e5', '#a3a3a3', '#737373', '#525252']
 
     return Object.entries(counts)
       .map(([name, count], i) => ({
@@ -165,7 +151,6 @@ export default function ProfileStatsAndBadges({
       .sort((a, b) => b.count - a.count)
   }, [historyItems, watchlistItems, favoritesItems])
 
-  // ─── 3. REAL ACHIEVEMENTS (Directly checked against real records) ───
   const badges: MinimalBadge[] = useMemo(() => {
     const historyCount = historyItems.length
     const watchlistCount = watchlistItems.length
@@ -182,7 +167,6 @@ export default function ProfileStatsAndBadges({
         id: 'first_watch',
         title: 'First Stream',
         criteria: 'Stream 1 movie or episode',
-        icon: Film,
         unlocked: historyCount >= 1,
         progress: Math.min(100, historyCount * 100),
         progressText: `${Math.min(1, historyCount)}/1`,
@@ -191,7 +175,6 @@ export default function ProfileStatsAndBadges({
         id: 'binger',
         title: 'Marathon Binger',
         criteria: 'Stream 5 titles',
-        icon: Flame,
         unlocked: historyCount >= 5,
         progress: Math.min(100, (historyCount / 5) * 100),
         progressText: `${Math.min(5, historyCount)}/5`,
@@ -200,7 +183,6 @@ export default function ProfileStatsAndBadges({
         id: 'night_owl',
         title: 'Night Owl',
         criteria: 'Stream between 11 PM and 5 AM',
-        icon: Clock,
         unlocked: hasNightWatch,
         progress: hasNightWatch ? 100 : 0,
         progressText: hasNightWatch ? '1/1' : '0/1',
@@ -208,8 +190,7 @@ export default function ProfileStatsAndBadges({
       {
         id: 'watchlist_collector',
         title: 'Curator',
-        criteria: 'Save 5 titles to Watchlist',
-        icon: Bookmark,
+        criteria: 'Save 5 titles to your watchlist',
         unlocked: watchlistCount >= 5,
         progress: Math.min(100, (watchlistCount / 5) * 100),
         progressText: `${Math.min(5, watchlistCount)}/5`,
@@ -217,8 +198,7 @@ export default function ProfileStatsAndBadges({
       {
         id: 'favorites_fan',
         title: 'Connoisseur',
-        criteria: 'Save 3 Favorites',
-        icon: Heart,
+        criteria: 'Save 3 favorites',
         unlocked: favoritesCount >= 3,
         progress: Math.min(100, (favoritesCount / 3) * 100),
         progressText: `${Math.min(3, favoritesCount)}/3`,
@@ -229,64 +209,67 @@ export default function ProfileStatsAndBadges({
   const unlockedCount = badges.filter((b) => b.unlocked).length
 
   return (
-    <div className="space-y-6 select-none font-sans text-white">
-      {/* ─── Minimal Key Figures ─── */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 rounded-xl bg-[#18181b] border border-white/5">
-          <p className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">Streak</p>
-          <p className="text-xl sm:text-2xl font-bold text-white mt-1">
-            {currentStreak} <span className="text-xs font-normal text-neutral-400">days</span>
-          </p>
-        </div>
-
-        <div className="p-4 rounded-xl bg-[#18181b] border border-white/5">
-          <p className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">Logged</p>
-          <p className="text-xl sm:text-2xl font-bold text-white mt-1">
-            {historyItems.length} <span className="text-xs font-normal text-neutral-400">titles</span>
-          </p>
-        </div>
-
-        <div className="p-4 rounded-xl bg-[#18181b] border border-white/5">
-          <p className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">Active Days</p>
-          <p className="text-xl sm:text-2xl font-bold text-white mt-1">
-            {activeDaysCount} <span className="text-xs font-normal text-neutral-400">days</span>
-          </p>
-        </div>
-
-        <div className="p-4 rounded-xl bg-[#18181b] border border-white/5">
-          <p className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">Badges</p>
-          <p className="text-xl sm:text-2xl font-bold text-white mt-1">
-            {unlockedCount} <span className="text-xs font-normal text-neutral-400">/ {badges.length}</span>
-          </p>
-        </div>
-      </div>
-
-      {/* ─── Real Heatmap & Real Genre Breakdown ─── */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-        {/* Real Activity Heatmap (7 cols) */}
-        <div className="md:col-span-7 p-5 rounded-xl bg-[#18181b] border border-white/5 space-y-3">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-white flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-neutral-400" />
-              Activity Matrix (Last 10 Weeks)
+    <div className="space-y-12 text-white">
+      {/* ─── Open Editorial Stat Strip ─── */}
+      <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-8 pb-8 border-b border-white/[0.08]">
+        <div>
+          <dt className="text-xs text-neutral-400">Current streak</dt>
+          <dd className="mt-1.5 text-2xl sm:text-3xl font-[family-name:var(--font-display)] font-semibold tracking-tight tabular-nums text-white">
+            {currentStreak}
+            <span className="ml-1.5 text-sm font-normal text-neutral-500">
+              {currentStreak === 1 ? 'day' : 'days'}
             </span>
-            <span className="text-neutral-400 text-[11px]">
-              {historyItems.length === 0 ? 'No activity recorded' : `${historyItems.length} total logged`}
+          </dd>
+        </div>
+
+        <div>
+          <dt className="text-xs text-neutral-400">Titles watched</dt>
+          <dd className="mt-1.5 text-2xl sm:text-3xl font-[family-name:var(--font-display)] font-semibold tracking-tight tabular-nums text-white">
+            {historyItems.length}
+          </dd>
+        </div>
+
+        <div>
+          <dt className="text-xs text-neutral-400">Active days</dt>
+          <dd className="mt-1.5 text-2xl sm:text-3xl font-[family-name:var(--font-display)] font-semibold tracking-tight tabular-nums text-white">
+            {activeDaysCount}
+          </dd>
+        </div>
+
+        <div>
+          <dt className="text-xs text-neutral-400">Milestones</dt>
+          <dd className="mt-1.5 text-2xl sm:text-3xl font-[family-name:var(--font-display)] font-semibold tracking-tight tabular-nums text-white">
+            {unlockedCount}
+            <span className="ml-1 text-sm font-normal text-neutral-500">/ {badges.length}</span>
+          </dd>
+        </div>
+      </dl>
+
+      {/* ─── Activity Grid & Library Breakdown ─── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pb-10 border-b border-white/[0.08]">
+        {/* Activity over the last 10 weeks */}
+        <section className="lg:col-span-7 space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-base font-[family-name:var(--font-display)] font-semibold text-white">
+              Watching activity
+            </h2>
+            <span className="text-xs text-neutral-400 tabular-nums">
+              {historyItems.length === 0 ? 'No activity yet' : `Last 10 weeks · ${historyItems.length} logged`}
             </span>
           </div>
 
-          <div className="overflow-x-auto py-1">
-            <div className="grid grid-flow-col grid-rows-7 gap-1 w-max">
+          <div className="overflow-x-auto pb-1">
+            <div className="grid grid-flow-col grid-rows-7 gap-1.5 w-max">
               {heatmapDays.map((d) => {
-                let cellColor = 'bg-white/[0.04]'
+                let cellColor = 'bg-white/[0.06]'
                 if (d.count >= 3) cellColor = 'bg-[#E50914]'
-                else if (d.count === 2) cellColor = 'bg-red-700'
-                else if (d.count === 1) cellColor = 'bg-red-950 border border-red-800/40'
+                else if (d.count === 2) cellColor = 'bg-[#991b1b]'
+                else if (d.count === 1) cellColor = 'bg-[#4c1114]'
 
                 return (
                   <div
                     key={d.date}
-                    className={`w-3 h-3 rounded-xs ${cellColor} transition-colors`}
+                    className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-[3px] ${cellColor} transition-colors`}
                     title={`${d.date}: ${d.count} watch${d.count === 1 ? '' : 'es'}`}
                   />
                 )
@@ -294,34 +277,33 @@ export default function ProfileStatsAndBadges({
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-neutral-500 pt-1">
+          <div className="flex items-center justify-between text-xs text-neutral-500 max-w-[260px] sm:max-w-[290px]">
             <span>10 weeks ago</span>
-            <div className="flex items-center gap-1">
-              <span>0</span>
-              <div className="w-2 h-2 rounded-xs bg-white/[0.04]" />
-              <div className="w-2 h-2 rounded-xs bg-red-950" />
-              <div className="w-2 h-2 rounded-xs bg-red-700" />
-              <div className="w-2 h-2 rounded-xs bg-[#E50914]" />
-              <span>3+</span>
+            <div className="flex items-center gap-1.5">
+              <span>Less</span>
+              <span className="w-2.5 h-2.5 rounded-[2px] bg-white/[0.06]" />
+              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#4c1114]" />
+              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#991b1b]" />
+              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#E50914]" />
+              <span>More</span>
             </div>
             <span>Today</span>
           </div>
-        </div>
+        </section>
 
-        {/* Real Genre Distribution (5 cols) */}
-        <div className="md:col-span-5 p-5 rounded-xl bg-[#18181b] border border-white/5 space-y-3">
-          <div className="text-xs font-semibold text-white">
-            Library Distribution
-          </div>
+        {/* Library breakdown */}
+        <section className="lg:col-span-5 space-y-4">
+          <h2 className="text-base font-[family-name:var(--font-display)] font-semibold text-white">
+            Library breakdown
+          </h2>
 
           {realGenres.length === 0 ? (
-            <div className="py-8 text-center text-xs text-neutral-500">
-              No titles saved yet. Your distribution will appear here as you stream or save content.
-            </div>
+            <p className="text-sm text-neutral-500 leading-relaxed max-w-sm pt-1">
+              Watch or save movies and series to see what makes up your library.
+            </p>
           ) : (
-            <div className="space-y-3">
-              {/* Minimal Split Bar (GitHub-style) */}
-              <div className="h-2 w-full rounded-full overflow-hidden flex bg-white/5">
+            <div className="space-y-5 pt-1">
+              <div className="h-1.5 w-full rounded-full overflow-hidden flex gap-px bg-white/[0.06]">
                 {realGenres.map((g) => (
                   <div
                     key={g.name}
@@ -331,80 +313,83 @@ export default function ProfileStatsAndBadges({
                 ))}
               </div>
 
-              {/* Minimal Legend */}
-              <div className="space-y-1.5 pt-1">
+              <ul className="divide-y divide-white/[0.06]">
                 {realGenres.map((g) => (
-                  <div key={g.name} className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: g.color }} />
-                      <span className="text-neutral-300 font-medium">{g.name}</span>
-                    </div>
-                    <div className="text-neutral-400 font-mono text-[11px]">
-                      {g.count} ({g.percentage}%)
-                    </div>
-                  </div>
+                  <li key={g.name} className="flex items-center justify-between py-2.5 text-sm">
+                    <span className="flex items-center gap-2.5 text-neutral-200">
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: g.color }}
+                        aria-hidden="true"
+                      />
+                      <span>{g.name}</span>
+                    </span>
+                    <span className="text-neutral-400 tabular-nums text-xs">
+                      {g.count}
+                      <span className="mx-1.5 text-neutral-600">·</span>
+                      {g.percentage}%
+                    </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
-        </div>
+        </section>
       </div>
 
-      {/* ─── Minimal Achievements (Zero AI Slop) ─── */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+      {/* ─── Milestones (Clean Hairline List) ─── */}
+      <section className="space-y-3">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="text-base font-[family-name:var(--font-display)] font-semibold text-white">
             Milestones
-          </span>
-          <span className="text-xs text-neutral-500 font-mono">
-            {unlockedCount} / {badges.length} Unlocked
+          </h2>
+          <span className="text-xs text-neutral-400 tabular-nums">
+            {unlockedCount} of {badges.length} completed
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {badges.map((b) => {
-            const Icon = b.icon
-            return (
-              <div
-                key={b.id}
-                className={`p-3.5 rounded-xl border transition-colors flex items-start gap-3 ${
-                  b.unlocked
-                    ? 'bg-[#18181b] border-white/10 text-white'
-                    : 'bg-[#141416] border-white/5 text-neutral-500'
-                }`}
-              >
-                <div
-                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                    b.unlocked ? 'bg-white/10 text-white' : 'bg-white/[0.03] text-neutral-600'
+        <ul className="divide-y divide-white/[0.07]">
+          {badges.map((b) => (
+            <li
+              key={b.id}
+              className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6"
+            >
+              <div className="min-w-0">
+                <p
+                  className={`text-sm font-medium ${
+                    b.unlocked ? 'text-white' : 'text-neutral-300'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className={`text-xs font-semibold truncate ${b.unlocked ? 'text-white' : 'text-neutral-400'}`}>
-                      {b.title}
-                    </p>
-                    {b.unlocked ? (
-                      <span className="inline-flex items-center text-[10px] font-bold text-emerald-400">
-                        <Check className="w-3 h-3 mr-0.5" /> Done
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center text-[10px] text-neutral-600">
-                        <Lock className="w-3 h-3 mr-0.5" /> {b.progressText}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-neutral-400 mt-0.5 leading-snug">
-                    {b.criteria}
-                  </p>
-                </div>
+                  {b.title}
+                </p>
+                <p className="text-xs text-neutral-500 mt-0.5">{b.criteria}</p>
               </div>
-            )
-          })}
-        </div>
-      </div>
+
+              <div className="flex items-center gap-4 shrink-0 sm:w-48 sm:justify-end">
+                {!b.unlocked && (
+                  <div className="h-[2px] flex-1 sm:w-28 bg-white/[0.08] overflow-hidden rounded-full">
+                    <div
+                      className="h-full bg-[#E50914] transition-transform origin-left"
+                      style={{ width: `${b.progress}%` }}
+                    />
+                  </div>
+                )}
+
+                {b.unlocked ? (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white whitespace-nowrap">
+                    <Check className="w-3.5 h-3.5 text-[#E50914]" />
+                    <span>Completed</span>
+                  </span>
+                ) : (
+                  <span className="text-xs text-neutral-500 tabular-nums w-8 text-right">
+                    {b.progressText}
+                  </span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }

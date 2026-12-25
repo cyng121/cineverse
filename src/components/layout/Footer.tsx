@@ -1,4 +1,4 @@
-import { Snowflake } from 'lucide-react'
+import { ExternalLink, Snowflake } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
 import DiscordIcon from '@/components/common/DiscordIcon'
@@ -8,6 +8,10 @@ import { BrandLogo } from '@/components/common/BrandLogo'
 
 const CURRENT_YEAR = new Date().getFullYear()
 const DISCORD_INVITE_URL = 'https://discord.gg/AgFTWxj4ds'
+const ANIME_SITES = [
+  { label: 'AniHosts', url: 'https://anihosts.xyz/' },
+  { label: 'AnimeTVPlus', url: 'https://animetvplus.xyz/' },
+]
 
 export default function Footer() {
   const { isChristmas, toggleChristmas } = useChristmasTheme()
@@ -43,6 +47,23 @@ export default function Footer() {
             <DiscordIcon className="w-3.5 h-3.5 text-[#5865F2]" />
             <span>Discord</span>
           </a>
+        </div>
+
+        {/* Anime Sites */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+          <span className="text-white/80 font-semibold">Watch Anime</span>
+          {ANIME_SITES.map((site) => (
+            <a
+              key={site.url}
+              href={site.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-white transition-colors inline-flex items-center gap-1 font-medium"
+            >
+              <span>{site.label}</span>
+              <ExternalLink className="w-3 h-3 opacity-70" />
+            </a>
+          ))}
         </div>
 
         {/* About the Site */}

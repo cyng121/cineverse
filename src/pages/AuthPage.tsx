@@ -17,28 +17,11 @@ import { MOCK_MOVIES, MOCK_TV_SHOWS, MOCK_HOLIDAY_MOVIES } from '@/services/api/
 import { getTrendingMovies } from '@/services/movies/movieService'
 import { getTrendingTVShows } from '@/services/tv/tvService'
 import SnowfallCanvas from '@/components/common/SnowfallCanvas'
-import NewYearCanvas from '@/components/common/NewYearCanvas'
 import SantaHat from '@/components/common/SantaHat'
 import { LogoSnowCap } from '@/components/common/SnowDriftCap'
 import { ChristmasTreeIcon } from '@/components/common/ChristmasIcons'
 import { NewYearStarburstIcon } from '@/components/common/NewYearIcons'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
-
-function getNewYearRemaining() {
-  const diff = new Date(2027, 0, 1, 0, 0, 0).getTime() - Date.now()
-  if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0, isPast: true }
-  return {
-    days: Math.floor(diff / 86400000),
-    hours: Math.floor((diff / 3600000) % 24),
-    minutes: Math.floor((diff / 60000) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-    isPast: false,
-  }
-}
-
-function pad2(n: number) {
-  return String(n).padStart(2, '0')
-}
 
 function buildFallbackCollage(): string[] {
   const paths = [
@@ -58,7 +41,7 @@ function buildFallbackCollage(): string[] {
 
 export default function AuthPage() {
   const navigate = useNavigate()
-  const { isChristmas, triggerFireworkBurst } = useChristmasTheme()
+  const { isChristmas } = useChristmasTheme()
 
   useSEO({
     title: 'Sign In | AnixTV',
@@ -74,18 +57,10 @@ export default function AuthPage() {
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
   const [santaFailed, setSantaFailed] = useState(false)
-  const [nyCountdown, setNyCountdown] = useState(() => getNewYearRemaining())
   const activePopupRef = useRef<Window | null>(null)
 
   const initialBackdrops = useMemo(() => buildFallbackCollage(), [])
   const [collageBackdrops, setCollageBackdrops] = useState<string[]>(initialBackdrops)
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setNyCountdown(getNewYearRemaining())
-    }, 1000)
-    return () => window.clearInterval(timer)
-  }, [])
 
   // Optionally enrich the diagonal collage wall with live trending TMDB backdrops
   useEffect(() => {
@@ -368,9 +343,8 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen w-full bg-[#111] text-white relative overflow-hidden flex flex-col selection:bg-[#E50914] selection:text-white">
-      {/* Ambient Christmas Snowfall & On-Demand Fireworks */}
+      {/* Ambient Christmas Snowfall */}
       <SnowfallCanvas />
-      <NewYearCanvas />
 
       {/* ─── Brighter Tilted Moving Movie & Series Marquee Background ─── */}
       <div
@@ -442,21 +416,6 @@ export default function AuthPage() {
             ANIXTV
           </span>
         </Link>
-
-        {/* Quiet New Year 2027 countdown + fireworks trigger in top-right */}
-        <button
-          type="button"
-          onClick={triggerFireworkBurst}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#FEF3C7] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
-          title="Launch New Year fireworks"
-        >
-          <NewYearStarburstIcon className="w-4 h-4 sm:w-5 sm:h-5" />
-          <span className="tabular-nums font-medium">
-            {nyCountdown.isPast
-              ? 'Happy New Year 2027'
-              : `2027 in ${pad2(nyCountdown.days)}d · ${pad2(nyCountdown.hours)}h · ${pad2(nyCountdown.minutes)}m · ${pad2(nyCountdown.seconds)}s`}
-          </span>
-        </button>
       </header>
 
       {/* ─── Centered Santa Portrait + Boxless Sign In Form ─── */}
