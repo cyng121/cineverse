@@ -27,9 +27,9 @@ interface HomeData {
 
 export default function HomePage() {
   useSEO({
-    title: 'Cineverse – Watch Free Movies, TV Shows & Anime in HD',
-    description: 'Stream trending movies, top-rated TV shows, and animated classics on Cineverse. Unlimited HD entertainment with trailers, cast details, and personalized watchlists.',
-    keywords: 'movies online, free streaming, hd movies, binge tv shows, cineverse watch, movie streaming',
+    title: 'AnixTV – Watch Free Movies, TV Shows & Anime in HD',
+    description: 'Stream trending movies, top-rated TV shows, and animated classics on AnixTV. Unlimited HD entertainment with trailers, cast details, and personalized watchlists.',
+    keywords: 'movies online, free streaming, hd movies, binge tv shows, anixtv watch, movie streaming',
   })
 
   const { isChristmas } = useChristmasTheme()
@@ -135,7 +135,7 @@ export default function HomePage() {
         <ContentRow title="Trending Now" items={data.trendingMovies} mediaType="movie" />
         <ContentRow title="Now Playing in Theatres" items={data.nowPlaying} mediaType="movie" />
         <ContentRow title="Top Rated Movies" items={data.topRatedMovies} mediaType="movie" />
-        <ContentRow title="Popular on Cineverse" items={data.popularMovies} mediaType="movie" />
+        <ContentRow title="Popular on AnixTV" items={data.popularMovies} mediaType="movie" />
         <ContentRow title="Trending TV Shows" items={data.trendingTV} mediaType="tv" />
         <ContentRow title="Popular TV Shows" items={data.popularTV} mediaType="tv" />
       </div>

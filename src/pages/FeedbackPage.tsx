@@ -84,8 +84,8 @@ function FeedbackCard({ item, onOpenImage }: { item: FeedbackItem; onOpenImage: 
 
 export default function FeedbackPage() {
   useSEO({
-    title: 'Feedback & Reviews | Cineverse',
-    description: 'See what people say about Cineverse and share your own feedback.',
+    title: 'Feedback & Reviews | AnixTV',
+    description: 'See what people say about AnixTV and share your own feedback.',
   })
 
   const [user, setUser] = useState<AuthUser | null>(() => getCurrentUser())
@@ -152,7 +152,7 @@ export default function FeedbackPage() {
       rating,
       message,
       image: file,
-      displayName: user?.name || user?.username || 'Cineverse user',
+      displayName: user?.name || user?.username || 'AnixTV user',
       avatarUrl: user?.avatarUrl,
     })
     setBusy(false)
@@ -169,7 +169,7 @@ export default function FeedbackPage() {
     <div className="pt-24 md:pt-28 pb-24 px-4 sm:px-8 md:px-16 max-w-5xl mx-auto min-h-[70vh]">
       <h1 className="text-2xl font-bold text-white">Feedback &amp; Reviews</h1>
       <p className="text-sm text-neutral-400 mt-1">
-        Tell us what you like about Cineverse. Approved feedback shows up here.
+        Tell us what you like about AnixTV. Approved feedback shows up here.
       </p>
 
       <section className="mt-6 rounded-lg bg-[#191919] border border-white/10 p-4 sm:p-6">

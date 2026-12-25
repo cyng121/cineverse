@@ -83,7 +83,7 @@ export default function ProfilePage() {
   const navigate = useNavigate()
 
   useSEO({
-    title: 'My Profile & Watchlist | Cineverse',
+    title: 'My Profile & Watchlist | AnixTV',
     noindex: true,
   })
 
@@ -413,7 +413,7 @@ export default function ProfilePage() {
                             <span>Google Account</span>
                           </>
                         ) : (
-                          <span>Cineverse Account</span>
+                          <span>AnixTV Account</span>
                         )}
                       </span>
                     ) : (
@@ -594,7 +594,7 @@ export default function ProfilePage() {
                 <Clock className="w-12 h-12 text-neutral-600 mx-auto mb-3" />
                 <h3 className="text-base font-semibold text-white mb-1">No Watch History Yet</h3>
                 <p className="text-xs text-neutral-400 max-w-sm mx-auto mb-5">
-                  Whenever you start streaming a movie or series on Cineverse, it will automatically
+                  Whenever you start streaming a movie or series on AnixTV, it will automatically
                   be logged here so you can resume anytime.
                 </p>
                 <Link

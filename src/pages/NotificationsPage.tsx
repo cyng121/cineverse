@@ -18,8 +18,8 @@ const FILTERS: { id: 'all' | NotificationKind; label: string }[] = [
 
 export default function NotificationsPage() {
   useSEO({
-    title: 'Notifications — New Releases & Site Updates | Cineverse',
-    description: 'New movie and show releases and updates from Cineverse.',
+    title: 'Notifications — New Releases & Site Updates | AnixTV',
+    description: 'New movie and show releases and updates from AnixTV.',
     noindex: true,
   })
 

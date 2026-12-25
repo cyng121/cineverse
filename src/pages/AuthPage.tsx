@@ -18,7 +18,7 @@ export default function AuthPage() {
   const navigate = useNavigate()
 
   useSEO({
-    title: 'Account Authentication | Cineverse',
+    title: 'Account Authentication | AnixTV',
     noindex: true,
   })
 
@@ -231,7 +231,7 @@ export default function AuthPage() {
     setIsLoading(true)
     setError(null)
     const guest = signInAsGuest()
-    setSuccess(`Welcome, ${guest.name}! Entering Cineverse...`)
+    setSuccess(`Welcome, ${guest.name}! Entering AnixTV...`)
     setTimeout(() => {
       navigate('/profile')
     }, 400)
@@ -524,7 +524,7 @@ export default function AuthPage() {
                 {isLoading ? (
                   <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
                 ) : (
-                  <span>{authMode === 'signin' ? 'Sign In to Cineverse' : 'Create Your Account'}</span>
+                  <span>{authMode === 'signin' ? 'Sign In to AnixTV' : 'Create Your Account'}</span>
                 )}
               </button>
             </form>

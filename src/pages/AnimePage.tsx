@@ -17,17 +17,17 @@ const ANIME_TYPE_OPTIONS: FilterOption[] = [
 
 export default function AnimePage() {
   useSEO({
-    title: 'Watch Anime Online Free — Stream Subbed & Dubbed Anime | Cineverse',
+    title: 'Watch Anime Online Free — Stream Subbed & Dubbed Anime | AnixTV',
     description:
-      'Stream top anime series and movies online in HD on Cineverse. Shonen, Action, Fantasy, Sci-Fi, Romance, and slice-of-life anime with English subs and dubs.',
+      'Stream top anime series and movies online in HD on AnixTV. Shonen, Action, Fantasy, Sci-Fi, Romance, and slice-of-life anime with English subs and dubs.',
     keywords:
-      'watch anime online, free anime streaming, stream anime hd, anime subbed dubbed, popular anime series, cineverse anime',
+      'watch anime online, free anime streaming, stream anime hd, anime subbed dubbed, popular anime series, anixtv anime',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Anime Hub – Cineverse',
+      name: 'Anime Hub – AnixTV',
       description: 'Stream popular, trending, and top-rated anime series and movies in HD.',
-      url: 'https://cineverse.hiotaku.in/anime',
+      url: 'https://anixtv.buzz/anime',
     },
   })
 

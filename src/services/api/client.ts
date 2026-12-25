@@ -271,7 +271,7 @@ export function tmdbBackdrop(
 }
 
 export const DEFAULT_POSTER_FALLBACK =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='342' height='513' viewBox='0 0 342 513'%3E%3Crect width='100%25' height='100%25' fill='%231a1a1a'/%3E%3Cpath d='M146 220l50 36-50 36z' fill='%23e50914' opacity='0.7'/%3E%3Ctext x='50%25' y='60%25' font-family='sans-serif' font-size='14' fill='%23666666' text-anchor='middle'%3ECineverse%3C/text%3E%3C/svg%3E"
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='342' height='513' viewBox='0 0 342 513'%3E%3Crect width='100%25' height='100%25' fill='%231a1a1a'/%3E%3Cpath d='M146 220l50 36-50 36z' fill='%23e50914' opacity='0.7'/%3E%3Ctext x='50%25' y='60%25' font-family='sans-serif' font-size='14' fill='%23666666' text-anchor='middle'%3EAnixTV%3C/text%3E%3C/svg%3E"
 
 /** Resilient onError handler for images to prevent broken posters or ORB block cascade */
 export function handleImageError(

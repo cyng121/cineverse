@@ -1,4 +1,4 @@
-# Cineverse Robots.txt - Optimized for Google Search Console & Web Crawlers
+# AnixTV Robots.txt - Optimized for Google Search Console & Web Crawlers
 User-agent: *
 Allow: /
 Allow: /movies
@@ -8,13 +8,23 @@ Allow: /tv/*
 Allow: /anime
 Allow: /trending
 Allow: /search
+Allow: /notifications
+Allow: /feedback
+Allow: /sitemap.xml
+Allow: /sitemap-*.xml
+Allow: /sitemap.xsl
 
-# Disallow private user accounts, session state, and player embed endpoints
+# Disallow private user accounts, authentication flows, and player embed endpoints
 Disallow: /profile
 Disallow: /auth
 Disallow: /login
 Disallow: /watch/
+Disallow: /api/
 
-# Host & Sitemap specification for Googlebot and Bingbot
-Host: https://cineverse.hiotaku.in
-Sitemap: https://cineverse.hiotaku.in/sitemap.xml
+# Canonical host & sitemap index
+Host: https://anixtv.buzz
+Sitemap: https://anixtv.buzz/sitemap.xml
+Sitemap: https://anixtv.buzz/sitemap-pages.xml
+Sitemap: https://anixtv.buzz/sitemap-movies.xml
+Sitemap: https://anixtv.buzz/sitemap-tv.xml
+Sitemap: https://anixtv.buzz/sitemap-anime.xml

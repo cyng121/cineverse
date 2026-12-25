@@ -72,13 +72,13 @@ export default function TVDetailsPage() {
               '@type': 'ListItem',
               position: 1,
               name: 'Home',
-              item: 'https://cineverse.hiotaku.in/',
+              item: 'https://anixtv.buzz/',
             },
             {
               '@type': 'ListItem',
               position: 2,
               name: 'TV Shows',
-              item: 'https://cineverse.hiotaku.in/tv',
+              item: 'https://anixtv.buzz/tv',
             },
             {
               '@type': 'ListItem',
@@ -93,17 +93,17 @@ export default function TVDetailsPage() {
 
   useSEO({
     title: tvShow
-      ? `${tvShow.name}${showYear} — Watch All Seasons Online | Cineverse`
-      : 'Watch TV Series Online in HD | Cineverse',
+      ? `${tvShow.name}${showYear} — Watch All Seasons Online | AnixTV`
+      : 'Watch TV Series Online in HD | AnixTV',
     description:
       tvShow?.overview ||
       (tvShow?.name
-        ? `Stream all seasons and episodes of ${tvShow.name} in HD on Cineverse. High-fidelity video streaming with episode guides and trailers.`
-        : 'Watch full TV shows and series online in high definition on Cineverse.'),
+        ? `Stream all seasons and episodes of ${tvShow.name} in HD on AnixTV. High-fidelity video streaming with episode guides and trailers.`
+        : 'Watch full TV shows and series online in high definition on AnixTV.'),
     image: showImage,
     type: 'video.tv_show',
     keywords: tvShow
-      ? `${tvShow.name}, watch ${tvShow.name} online, stream ${tvShow.name} free, all episodes, ${tvShow.genres?.map((g) => g.name).join(', ')}, cineverse series`
+      ? `${tvShow.name}, watch ${tvShow.name} online, stream ${tvShow.name} free, all episodes, ${tvShow.genres?.map((g) => g.name).join(', ')}, anixtv series`
       : undefined,
     jsonLd: schemaJsonLd,
   })

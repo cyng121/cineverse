@@ -39,10 +39,10 @@ export default function Footer() {
         {/* About the Site */}
         <div>
           <h3 className="text-white/90 text-sm font-semibold mb-2.5 tracking-wide">
-            About Cineverse
+            About AnixTV
           </h3>
           <p className="text-[#a0a0a0] text-xs leading-relaxed max-w-3xl">
-            Cineverse is your destination for discovering movies, TV shows, and anime.
+            AnixTV is your destination for discovering movies, TV shows, and anime.
             Browse trending titles, explore curated collections, and stay updated with
             comprehensive metadata, ratings, and trailers powered by the TMDB API.
           </p>
@@ -54,14 +54,14 @@ export default function Footer() {
             Disclaimer
           </h4>
           <p className="text-[#757575] text-[11px] leading-relaxed">
-            Cineverse does not host, upload, or store any media or video files on its servers. All metadata, artwork, and descriptions are provided via third-party APIs (such as The Movie Database — TMDB). This platform operates purely as an informational catalog and media discovery tool.
+            AnixTV does not host, upload, or store any media or video files on its servers. All metadata, artwork, and descriptions are provided via third-party APIs (such as The Movie Database — TMDB). This platform operates purely as an informational catalog and media discovery tool.
           </p>
         </div>
 
         {/* Bottom Bar: Copyright, Community & Holiday Mode Toggle */}
         <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/[0.05]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#606060]">
-            <p>© {CURRENT_YEAR} Cineverse. All rights reserved.</p>
+            <p>© {CURRENT_YEAR} AnixTV. All rights reserved.</p>
             <span className="hidden sm:inline text-white/10">•</span>
             <a
               href={DISCORD_INVITE_URL}

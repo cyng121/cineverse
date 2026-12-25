@@ -31,17 +31,17 @@ interface TrendingData {
 
 export default function TrendingPage() {
   useSEO({
-    title: 'Trending Movies & Shows Today — New & Popular Releases | Cineverse',
+    title: 'Trending Movies & Shows Today — New & Popular Releases | AnixTV',
     description:
-      'Check what is trending today in cinema and television. Discover upcoming theatrical movies, new episodes airing today, and the hottest global hits on Cineverse.',
+      'Check what is trending today in cinema and television. Discover upcoming theatrical movies, new episodes airing today, and the hottest global hits on AnixTV.',
     keywords:
-      'trending movies, trending tv shows, new movies today, box office hits, coming soon movies, cineverse trending',
+      'trending movies, trending tv shows, new movies today, box office hits, coming soon movies, anixtv trending',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Trending Releases – Cineverse',
+      name: 'Trending Releases – AnixTV',
       description: 'Discover trending movies, upcoming films, and popular TV series today.',
-      url: 'https://cineverse.hiotaku.in/trending',
+      url: 'https://anixtv.buzz/trending',
     },
   })
 

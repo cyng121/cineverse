@@ -59,7 +59,7 @@ export default function Sidebar() {
           </button>
           <Link to="/" className="flex items-center">
             <span className="font-[family-name:var(--font-logo)] text-2xl tracking-wider text-[#E50914] leading-none select-none">
-              CINEVERSE
+              ANIXTV
             </span>
           </Link>
         </div>
@@ -77,7 +77,7 @@ export default function Sidebar() {
             className="w-7 h-7 rounded-full bg-gradient-to-br from-[#E50914] via-[#7F1D1D] to-[#1E3A8A] flex items-center justify-center text-[#F8FAFC] text-xs font-black shadow-md border border-white/20"
             aria-label="My Profile"
           >
-            C
+            A
           </Link>
         </div>
       </header>
@@ -107,7 +107,7 @@ export default function Sidebar() {
           <div className="flex items-center justify-between px-2 mb-6">
             <Link to="/" className="flex items-center">
               <span className="font-[family-name:var(--font-logo)] text-3xl tracking-wider text-[#E50914] leading-none select-none">
-                CINEVERSE
+                ANIXTV
               </span>
             </Link>
 
@@ -183,10 +183,10 @@ export default function Sidebar() {
             >
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#E50914] via-[#7F1D1D] to-[#1E3A8A] flex items-center justify-center text-[#F8FAFC] text-xs font-black shadow-md border border-white/20 ring-2 ring-transparent group-hover:ring-white/30 transition-all">
-                  C
+                  A
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span className="text-xs font-bold text-white truncate">Cineverse User</span>
+                  <span className="text-xs font-bold text-white truncate">AnixTV User</span>
                   <span className="text-[10px] text-white/50 truncate">Premium Member</span>
                 </div>
               </div>

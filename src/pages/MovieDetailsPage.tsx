@@ -71,13 +71,13 @@ export default function MovieDetailsPage() {
               '@type': 'ListItem',
               position: 1,
               name: 'Home',
-              item: 'https://cineverse.hiotaku.in/',
+              item: 'https://anixtv.buzz/',
             },
             {
               '@type': 'ListItem',
               position: 2,
               name: 'Movies',
-              item: 'https://cineverse.hiotaku.in/movies',
+              item: 'https://anixtv.buzz/movies',
             },
             {
               '@type': 'ListItem',
@@ -92,17 +92,17 @@ export default function MovieDetailsPage() {
 
   useSEO({
     title: movie
-      ? `${movie.title}${movieYear} — Watch Free Online | Cineverse`
-      : 'Watch Movie Online in HD | Cineverse',
+      ? `${movie.title}${movieYear} — Watch Free Online | AnixTV`
+      : 'Watch Movie Online in HD | AnixTV',
     description:
       movie?.overview ||
       (movie?.title
-        ? `Stream ${movie.title} in HD on Cineverse. Watch trailers, check cast, and track in your watchlist.`
-        : 'Watch full movies online in high definition on Cineverse.'),
+        ? `Stream ${movie.title} in HD on AnixTV. Watch trailers, check cast, and track in your watchlist.`
+        : 'Watch full movies online in high definition on AnixTV.'),
     image: movieImage,
     type: 'video.movie',
     keywords: movie
-      ? `${movie.title}, watch ${movie.title} online, stream ${movie.title} hd, ${movie.genres?.map((g) => g.name).join(', ')}, cineverse movies`
+      ? `${movie.title}, watch ${movie.title} online, stream ${movie.title} hd, ${movie.genres?.map((g) => g.name).join(', ')}, anixtv movies`
       : undefined,
     jsonLd: schemaJsonLd,
   })

@@ -51,8 +51,8 @@
   },
   "vars": {
     "ENVIRONMENT": "production",
-    "APP_BASE_URL": "https://cineverse.hiotaku.in",
-    "R2_PUBLIC_BASE_URL": "https://media.cineverse.hiotaku.in",
+    "APP_BASE_URL": "https://anixtv.buzz",
+    "R2_PUBLIC_BASE_URL": "https://media.anixtv.buzz",
     "GOOGLE_CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
   }
 }

@@ -29,20 +29,20 @@ export default function SearchPage() {
     () => ({
       '@context': 'https://schema.org',
       '@type': 'SearchResultsPage',
-      name: 'Search Cineverse Catalog',
-      url: typeof window !== 'undefined' ? window.location.origin + '/search' : 'https://cineverse.hiotaku.in/search',
+      name: 'Search AnixTV Catalog',
+      url: typeof window !== 'undefined' ? window.location.origin + '/search' : 'https://anixtv.buzz/search',
     }),
     [],
   )
 
   useSEO({
     title: debouncedQuery.trim()
-      ? `Search results for "${debouncedQuery.trim()}" | Cineverse`
-      : 'Search Movies, TV Shows & Anime | Cineverse',
+      ? `Search results for "${debouncedQuery.trim()}" | AnixTV`
+      : 'Search Movies, TV Shows & Anime | AnixTV',
     description: debouncedQuery.trim()
-      ? `Find and stream movies, TV shows, and anime matching "${debouncedQuery.trim()}" in HD on Cineverse.`
-      : 'Search thousands of movies, television shows, and anime titles on Cineverse with genre and release filters.',
-    keywords: 'search movies, find tv shows, anime search, movie streaming engine, cineverse search',
+      ? `Find and stream movies, TV shows, and anime matching "${debouncedQuery.trim()}" in HD on AnixTV.`
+      : 'Search thousands of movies, television shows, and anime titles on AnixTV with genre and release filters.',
+    keywords: 'search movies, find tv shows, anime search, movie streaming engine, anixtv search',
     jsonLd: searchJsonLd,
   })
 
@@ -86,9 +86,9 @@ export default function SearchPage() {
   // Update dynamic document title
   useEffect(() => {
     if (debouncedQuery.trim()) {
-      document.title = `Search: ${debouncedQuery.trim()} — Cineverse`
+      document.title = `Search: ${debouncedQuery.trim()} — AnixTV`
     } else {
-      document.title = 'Search Movies & TV Shows — Cineverse'
+      document.title = 'Search Movies & TV Shows — AnixTV'
     }
   }, [debouncedQuery])
 

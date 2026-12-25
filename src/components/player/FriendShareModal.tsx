@@ -33,7 +33,7 @@ export default function FriendShareModal({
 
   if (!isOpen) return null
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://cineverse.hiotaku.in'
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://anixtv.buzz'
   const sharePath =
     mediaType === 'tv' && currentSeason && currentEpisode
       ? `/watch/tv/${mediaId}?s=${currentSeason}&e=${currentEpisode}`
@@ -55,8 +55,8 @@ export default function FriendShareModal({
   }
 
   const shareText = customNote
-    ? `${customNote} — Watch "${title}" on Cineverse:`
-    : `Check out "${title}" on Cineverse:`
+    ? `${customNote} — Watch "${title}" on AnixTV:`
+    : `Check out "${title}" on AnixTV:`
 
   const handleWhatsApp = () => {
     recordFriendShare({
@@ -104,7 +104,7 @@ export default function FriendShareModal({
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: `${title} — Cineverse`,
+          title: `${title} — AnixTV`,
           text: shareText,
           url: fullShareUrl,
         })

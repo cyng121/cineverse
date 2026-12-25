@@ -11,13 +11,13 @@ export interface SEOProps {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>
 }
 
-const DEFAULT_TITLE = 'Cineverse – Watch Free Movies, TV Shows & Anime in HD'
+const DEFAULT_TITLE = 'AnixTV – Watch Free Movies, TV Shows & Anime in HD'
 const DEFAULT_DESCRIPTION =
-  'Stream trending movies, hit TV series, and popular anime in HD on Cineverse. Track your watchlist, discover new releases, and enjoy cinema anywhere.'
+  'Stream trending movies, hit TV series, and popular anime in HD on AnixTV. Track your watchlist, discover new releases, and enjoy cinema anywhere.'
 const DEFAULT_KEYWORDS =
-  'watch movies online, free streaming, hd movies, tv shows online, anime streaming, watch series free, cinema online, cineverse streaming'
+  'watch movies online, free streaming, hd movies, tv shows online, anime streaming, watch series free, cinema online, anixtv streaming'
 const DEFAULT_IMAGE = '/images/cineverse-icon.png'
-const SITE_NAME = 'Cineverse'
+const SITE_NAME = 'AnixTV'
 
 function updateMetaTag(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let element = document.querySelector<HTMLMetaElement>(selector)
@@ -68,9 +68,9 @@ export function useSEO({
   useEffect(() => {
     // 1. Update Title
     const formattedTitle = title
-      ? title.includes('Cineverse')
+      ? title.includes('AnixTV')
         ? title
-        : `${title} | Cineverse`
+        : `${title} | AnixTV`
       : DEFAULT_TITLE
     document.title = formattedTitle
 
@@ -79,7 +79,7 @@ export function useSEO({
       canonical ||
       (typeof window !== 'undefined'
         ? `${window.location.origin}${window.location.pathname}`
-        : 'https://cineverse.hiotaku.in')
+        : 'https://anixtv.buzz')
     updateLinkCanonical(canonicalUrl)
 
     // 3. Absolute image URL for OpenGraph/Twitter

@@ -34,7 +34,7 @@ export default function WatchPage() {
   const navigate = useNavigate()
 
   useSEO({
-    title: 'Watch Stream Player | Cineverse',
+    title: 'Watch Stream Player | AnixTV',
     noindex: true,
   })
 
@@ -110,7 +110,7 @@ export default function WatchPage() {
         .then((data) => {
           if (!cancelled) {
             setMovie(data)
-            document.title = `${data.title} — Cineverse`
+            document.title = `${data.title} — AnixTV`
 
             recordWatch({
               id: data.id,
@@ -159,7 +159,7 @@ export default function WatchPage() {
 
             setCurrentSeason(startS)
             setCurrentEpisode(startE)
-            document.title = `${data.name} S${startS}:E${startE} — Cineverse`
+            document.title = `${data.name} S${startS}:E${startE} — AnixTV`
           }
         })
         .catch((err) => {
@@ -230,7 +230,7 @@ export default function WatchPage() {
         setCurrentEpisode((prev) => (prev !== queryEpisode ? queryEpisode : prev))
       }
       if (tvShow && querySeason && queryEpisode) {
-        document.title = `${tvShow.name} S${querySeason}:E${queryEpisode} — Cineverse`
+        document.title = `${tvShow.name} S${querySeason}:E${queryEpisode} — AnixTV`
       }
     }
   }, [querySeason, queryEpisode, mediaType, tvShow])
@@ -301,7 +301,7 @@ export default function WatchPage() {
     setCurrentEpisode(episode)
     setSearchParams({ s: String(season), e: String(episode) })
     if (tvShow) {
-      document.title = `${tvShow.name} S${season}:E${episode} — Cineverse`
+      document.title = `${tvShow.name} S${season}:E${episode} — AnixTV`
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -387,7 +387,7 @@ export default function WatchPage() {
           <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-[#E50914] animate-spin" />
         </div>
         <p className="text-sm font-bold text-white tracking-wider">
-          LOADING CINEVERSE...
+          LOADING ANIXTV...
         </p>
       </div>
     )

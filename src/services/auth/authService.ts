@@ -40,7 +40,7 @@ export function mapSupabaseUserToAuthUser(u: {
   const fullName =
     (typeof meta.full_name === 'string' && meta.full_name.trim()) ||
     (typeof meta.name === 'string' && meta.name.trim()) ||
-    (u.email ? u.email.split('@')[0] : 'Cineverse User')
+    (u.email ? u.email.split('@')[0] : 'AnixTV User')
 
   const avatar =
     (typeof meta.avatar_url === 'string' && meta.avatar_url) ||
@@ -320,7 +320,7 @@ export function signInAsGuest(): AuthUser {
   const guestUser: AuthUser = {
     id: `guest_${Math.random().toString(36).slice(2, 10)}`,
     username: 'cinephile_guest',
-    name: 'Cineverse Explorer',
+    name: 'AnixTV Explorer',
     avatarUrl: '/images/cineverse-icon.png',
   }
   cachedUser = guestUser
@@ -341,16 +341,16 @@ export async function signInWithCredentials(
 
 /**
  * Resolves the callback destination URL for Supabase authentication.
- * Production canonical destination: https://cineverse.hiotaku.in/auth
+ * Production canonical destination: https://anixtv.buzz/auth
  * Development / Preview / Localhost: dynamically resolves to ${origin}/auth
  */
 export function getAuthCallbackUrl(): string {
   if (typeof window === 'undefined') {
-    return 'https://cineverse.hiotaku.in/auth'
+    return 'https://anixtv.buzz/auth'
   }
   const hostname = window.location.hostname
-  if (hostname === 'cineverse.hiotaku.in' || hostname.endsWith('.hiotaku.in')) {
-    return 'https://cineverse.hiotaku.in/auth'
+  if (hostname === 'anixtv.buzz' || hostname.endsWith('.anixtv.buzz')) {
+    return 'https://anixtv.buzz/auth'
   }
   return `${window.location.origin}/auth`
 }

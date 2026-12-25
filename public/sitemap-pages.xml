@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://anixtv.buzz/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anixtv.buzz/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anixtv.buzz/" />
+    <image:image>
+      <image:loc>https://anixtv.buzz/images/spiderman.png</image:loc>
+      <image:title>AnixTV – Watch Free Movies, TV Shows &amp; Anime in HD</image:title>
+      <image:caption>Discover, stream, and track trending movies, TV series, and anime in HD on AnixTV.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/movies</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anixtv.buzz/movies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anixtv.buzz/movies" />
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/tv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anixtv.buzz/tv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anixtv.buzz/tv" />
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/anime</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anixtv.buzz/anime" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anixtv.buzz/anime" />
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/trending</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anixtv.buzz/trending" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anixtv.buzz/trending" />
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/search</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anixtv.buzz/search" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anixtv.buzz/search" />
+  </url>
+
+  <url>
+    <loc>https://anixtv.buzz/feedback</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.55</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anixtv.buzz/feedback" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anixtv.buzz/feedback" />
+  </url>
+
+</urlset>

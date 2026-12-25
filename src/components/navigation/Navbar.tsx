@@ -71,7 +71,7 @@ export default function Navbar() {
                 isChristmas ? 'drop-shadow-[0_0_12px_rgba(224,242,254,0.22)]' : ''
               }`}
             >
-              CINEVERSE
+              ANIXTV
             </span>
           </Link>
 

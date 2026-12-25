@@ -32,17 +32,17 @@ const MOVIE_TYPE_OPTIONS: FilterOption[] = [
 
 export default function MoviesPage() {
   useSEO({
-    title: 'Watch HD Movies Online — Free Movies Catalog | Cineverse',
+    title: 'Watch HD Movies Online — Free Movies Catalog | AnixTV',
     description:
-      'Explore thousands of movies on Cineverse. Filter by Action, Sci-Fi, Drama, Horror, Comedy, and discover top-rated & upcoming cinematic releases in HD.',
+      'Explore thousands of movies on AnixTV. Filter by Action, Sci-Fi, Drama, Horror, Comedy, and discover top-rated & upcoming cinematic releases in HD.',
     keywords:
-      'watch movies online, popular movies, top rated films, new movies 2026, cinema streaming, cineverse movies',
+      'watch movies online, popular movies, top rated films, new movies 2026, cinema streaming, anixtv movies',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Movies Catalog – Cineverse',
+      name: 'Movies Catalog – AnixTV',
       description: 'Stream popular, trending, and top-rated movies in HD.',
-      url: 'https://cineverse.hiotaku.in/movies',
+      url: 'https://anixtv.buzz/movies',
     },
   })
 

@@ -139,7 +139,7 @@ export async function submitFeedback(input: SubmitInput): Promise<{ ok: true } |
       : null
 
     const { error } = await supabase.from('site_feedback').insert({
-      user_name: (input.displayName || 'Cineverse user').slice(0, 60),
+      user_name: (input.displayName || 'AnixTV user').slice(0, 60),
       avatar_url: avatar,
       rating: input.rating,
       message,
