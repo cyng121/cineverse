@@ -5,7 +5,7 @@ import DiscordIcon from '@/components/common/DiscordIcon'
 import { BarSnowCap } from '@/components/common/SnowDriftCap'
 
 const CURRENT_YEAR = new Date().getFullYear()
-const DISCORD_INVITE_URL = 'https://discord.gg/YEDwHm6Gft'
+const DISCORD_INVITE_URL = 'https://discord.gg/AgFTWxj4ds'
 
 export default function Footer() {
   const { isChristmas, toggleChristmas } = useChristmasTheme()
