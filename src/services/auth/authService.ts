@@ -528,7 +528,14 @@ export async function updateUserProfileAsync(
   saveLocalSession(updated)
   notify(updated)
 
-  await saveRemoteProfile(current.id, updates)
+  await saveRemoteProfile(current.id, {
+    ...(updates.username !== undefined ? { username: updates.username } : {}),
+    ...(updates.name !== undefined ? { name: updates.name } : {}),
+    ...(updates.email !== undefined ? { email: updates.email } : {}),
+    // null means "remove media"; empty string clears the column/metadata.
+    ...(updates.avatarUrl !== undefined ? { avatarUrl: updates.avatarUrl ?? '' } : {}),
+    ...(updates.bannerUrl !== undefined ? { bannerUrl: updates.bannerUrl ?? '' } : {}),
+  })
   return updated
 }
 
