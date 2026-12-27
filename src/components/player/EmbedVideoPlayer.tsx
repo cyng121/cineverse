@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, type RefObject } from 'react'
 
 interface EmbedVideoPlayerProps {
   embedUrl: string
@@ -6,11 +6,15 @@ interface EmbedVideoPlayerProps {
   onAutoFailover?: () => void
   loadTimeoutMs?: number
   reloadKey?: number
+  containerRef?: RefObject<HTMLDivElement | null>
+  iframeRef?: RefObject<HTMLIFrameElement | null>
+  onIframeLoad?: () => void
+  emptyMessage?: string
 }
 
 /**
- * Pure embed video player supporting multiple stream sources (VidRift, Vidly).
- * Contained in a standard 16:9 container with subtle bottom fade effect.
+ * Pure embed video player supporting multiple stream sources (VidRift, Vidly, ZokoAnime).
+ * Wrapped in a fullscreen-safe container so players can keep fullscreen across episodes.
  * Strictly ZERO overlays over the video.
  */
 export default function EmbedVideoPlayer({
@@ -19,6 +23,10 @@ export default function EmbedVideoPlayer({
   onAutoFailover,
   loadTimeoutMs = 20000,
   reloadKey = 0,
+  containerRef,
+  iframeRef,
+  onIframeLoad,
+  emptyMessage = 'Loading player...',
 }: EmbedVideoPlayerProps) {
   const frameKey = `${embedUrl}-${reloadKey}`
   const [loadedKey, setLoadedKey] = useState<string | null>(null)
@@ -40,25 +48,33 @@ export default function EmbedVideoPlayer({
   }, [embedUrl, frameKey, isLoading, loadTimeoutMs])
 
   return (
-    <div className="relative z-20 w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl">
+    <div
+      id="player-wrap"
+      ref={containerRef}
+      className="relative z-20 w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl"
+    >
       {/* Background loading spinner (only while iframe is connecting) */}
       {isLoading && (
         <div className="absolute inset-0 z-10 bg-black flex flex-col items-center justify-center gap-3 pointer-events-none">
           <div className="w-12 h-12 rounded-full border-3 border-white/10 border-t-[#E50914] animate-spin" />
-          <p className="text-xs text-white/60 font-medium">Loading player...</p>
+          <p className="text-xs text-white/60 font-medium">{emptyMessage}</p>
         </div>
       )}
 
-      {/* Pure Embed Iframe — ZERO overlays on top */}
+      {/* Pure Embed Iframe — ZERO overlays on top, NO sandbox attribute */}
       {embedUrl && (
         <iframe
+          ref={iframeRef}
           key={frameKey}
           src={embedUrl}
           title={title}
           className="w-full h-full border-0 absolute inset-0 bg-black"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
           allowFullScreen
-          onLoad={() => setLoadedKey(frameKey)}
+          onLoad={() => {
+            setLoadedKey(frameKey)
+            onIframeLoad?.()
+          }}
         />
       )}
 

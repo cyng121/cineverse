@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
+import { LayoutGrid, CalendarClock, Ticket, TrendingUp } from 'lucide-react'
 import ContentRow from '@/components/carousel/ContentRow'
 import { ContentRowSkeleton } from '@/components/feedback/Skeletons'
 import {
@@ -15,10 +17,10 @@ import type { Movie } from '@/types/movie'
 import type { TVShow } from '@/types/tv'
 
 const FILTER_TABS = [
-  { id: 'all', label: 'All New & Upcoming' },
-  { id: 'upcoming', label: 'Coming Soon' },
-  { id: 'now_playing', label: 'In Cinemas Now' },
-  { id: 'trending_today', label: 'Trending Today' },
+  { id: 'all', label: 'All', icon: LayoutGrid },
+  { id: 'upcoming', label: 'Upcoming', icon: CalendarClock },
+  { id: 'now_playing', label: 'In Theaters', icon: Ticket },
+  { id: 'trending_today', label: 'Trending', icon: TrendingUp },
 ]
 
 interface TrendingData {
@@ -114,7 +116,7 @@ export default function TrendingPage() {
     return (
       <main className="min-h-screen bg-[#141414] flex flex-col items-center justify-center px-4 text-center">
         <div className="max-w-md p-8 rounded-xl bg-white/[0.03] border border-white/10 shadow-2xl backdrop-blur-md">
-          <h2 className="text-2xl font-bold text-white mb-2">Unable to Load New & Upcoming</h2>
+          <h2 className="text-2xl font-bold text-white mb-2">Unable to Load Schedule</h2>
           <p className="text-sm text-neutral-400 mb-6">{error || 'Something went wrong.'}</p>
           <button
             onClick={() => window.location.reload()}
@@ -129,22 +131,35 @@ export default function TrendingPage() {
 
   return (
     <main className="min-h-screen bg-[#141414] pt-20 sm:pt-24 md:pt-28 pb-24">
-      {/* ─── Compact Filter Tabs (Clean, No Bulky Subtitle) ─── */}
-      <div className="px-3 sm:px-8 md:px-12 lg:px-16 xl:px-24 mb-5 sm:mb-8">
-        <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto py-2 sm:py-2.5 px-0.5 sm:px-1 -my-2.5 scrollbar-hide select-none">
-          {FILTER_TABS.map((tab) => {
-            const isSelected = activeTab === tab.id
+      {/* ─── Filter Tabs (Clean Text + Icons, Sliding Underline) ─── */}
+      <div className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 mb-6 sm:mb-8">
+        <div className="flex items-center gap-6 sm:gap-8 overflow-x-auto border-b border-white/[0.08] scrollbar-hide select-none">
+          {FILTER_TABS.map(({ id, label, icon: Icon }) => {
+            const isSelected = activeTab === id
             return (
               <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`shrink-0 px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 ${
+                key={id}
+                type="button"
+                onClick={() => setActiveTab(id)}
+                className={`group relative shrink-0 pb-3 inline-flex items-center gap-2 text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                   isSelected
-                    ? 'bg-white text-black font-semibold shadow-md shadow-white/10 ring-1 ring-white/20'
-                    : 'bg-white/10 text-white/80 hover:text-white hover:bg-white/15 backdrop-blur-md border border-white/10 hover:border-white/20'
+                    ? 'text-white font-semibold'
+                    : 'text-white/60 hover:text-white font-normal'
                 }`}
               >
-                {tab.label}
+                <Icon
+                  className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
+                    isSelected ? 'text-[#E50914]' : 'text-white/50 group-hover:text-white'
+                  }`}
+                />
+                <span>{label}</span>
+                {isSelected && (
+                  <motion.span
+                    layoutId="trending-tab-indicator"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34, mass: 0.7 }}
+                    className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-[#E50914]"
+                  />
+                )}
               </button>
             )
           })}

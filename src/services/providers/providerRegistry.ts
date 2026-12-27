@@ -22,18 +22,39 @@ export interface StreamProvider {
   buildUrl: (options: ProviderOptions) => string
 }
 
-export type ActiveWatchProviderId = 'vidrift' | 'vidly'
+export type ActiveWatchProviderId = 'vidrift' | 'vidly' | 'zokoanime'
 export type ProviderAvailability = 'checking' | 'available' | 'unavailable' | 'unknown'
+export type ZokoTrack = 'sub' | 'hsub' | 'dub'
+
+export interface ZokoAnimeUrlOptions {
+  source: 'mal' | 'anilist'
+  id: number
+  episode: number
+  track: ZokoTrack
+  startTime?: number
+  autoSkip?: boolean
+  autoNext?: boolean
+}
 
 const PREFERRED_PROVIDER_KEY = 'cineverse_preferred_provider'
 const PROVIDER_EVENT = 'cineverse:provider-changed'
+const ZOKO_TRACK_KEY = 'anixtv_zoko_track'
+const ZOKO_AUTOSKIP_KEY = 'anixtv_zoko_autoskip'
+const ZOKO_AUTONEXT_KEY = 'anixtv_zoko_autonext'
 
 export const ACTIVE_WATCH_PROVIDER_IDS: readonly ActiveWatchProviderId[] = [
   'vidrift',
   'vidly',
 ] as const
 
+export const ANIME_WATCH_PROVIDER_IDS: readonly ActiveWatchProviderId[] = [
+  'vidrift',
+  'vidly',
+  'zokoanime',
+] as const
+
 const VIDLY_ORIGIN = 'https://vidly.pro'
+export const ZOKOANIME_ORIGIN = 'https://zokoanime.video'
 const vidlyAvailabilityCache = new Map<string, 'available' | 'unavailable'>()
 
 function buildVidlyUrl({
@@ -61,6 +82,31 @@ function buildVidlyUrl({
   return `${VIDLY_ORIGIN}${path}?${params.toString()}`
 }
 
+/** Build an official ZokoAnime embed URL for a resolved MAL or AniList anime ID. */
+export function buildZokoAnimeUrl({
+  source,
+  id,
+  episode,
+  track,
+  startTime,
+  autoSkip = true,
+  autoNext = true,
+}: ZokoAnimeUrlOptions): string {
+  const safeEp = Math.max(1, Math.floor(episode || 1))
+  const params = new URLSearchParams({
+    color: 'e50914',
+    autoplay: '1',
+    asi: autoSkip ? '1' : '0',
+    autonext: autoNext ? '1' : '0',
+  })
+
+  if (typeof startTime === 'number' && Number.isFinite(startTime) && startTime > 5) {
+    params.set('time', String(Math.floor(startTime)))
+  }
+
+  return `${ZOKOANIME_ORIGIN}/stream/${source}/${id}/${safeEp}/${track}?${params.toString()}`
+}
+
 /**
  * Registry of available streaming embed sources ranked by reliability and speed.
  * Configured with auto-play flags and Netflix crimson theme (#E50914).
@@ -85,6 +131,14 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     badge: 'HD',
     rank: 2,
     buildUrl: buildVidlyUrl,
+  },
+  {
+    id: 'zokoanime',
+    name: 'ZokoAnime',
+    tagline: 'Anime Only • Sub / HSub / Dub • Auto-Skip Intro',
+    badge: 'HD',
+    rank: 3,
+    buildUrl: () => '',
   },
   {
     id: 'vidlink',
@@ -222,11 +276,17 @@ export function isVidlyOrigin(origin: string): boolean {
   return origin === VIDLY_ORIGIN
 }
 
-/** Get the active watch-page servers (VidRift + Vidly) in ranked order. */
-export function getActiveWatchProviders(): StreamProvider[] {
-  return ACTIVE_WATCH_PROVIDER_IDS.map((id) =>
-    STREAM_PROVIDERS.find((p) => p.id === id),
-  ).filter((p): p is StreamProvider => Boolean(p))
+/** Check whether a postMessage origin belongs to ZokoAnime. */
+export function isZokoAnimeOrigin(origin: string): boolean {
+  return origin === ZOKOANIME_ORIGIN
+}
+
+/** Get the active watch-page servers (adds ZokoAnime for anime titles only). */
+export function getActiveWatchProviders(isAnime = false): StreamProvider[] {
+  const ids = isAnime ? ANIME_WATCH_PROVIDER_IDS : ACTIVE_WATCH_PROVIDER_IDS
+  return ids
+    .map((id) => STREAM_PROVIDERS.find((p) => p.id === id))
+    .filter((p): p is StreamProvider => Boolean(p))
 }
 
 /** Get all registered providers sorted by reliability rank. */
@@ -272,18 +332,79 @@ export function getNextHealthyProvider(
   return null
 }
 
-/** Get user's preferred active watch server (VidRift or Vidly). Defaults to VidRift. */
-export function getPreferredWatchProvider(): ActiveWatchProviderId {
+/** Get user's preferred active watch server. Only returns ZokoAnime when isAnime is true. */
+export function getPreferredWatchProvider(isAnime = false): ActiveWatchProviderId {
   if (typeof window === 'undefined') return 'vidrift'
   try {
     const saved = localStorage.getItem(PREFERRED_PROVIDER_KEY)
-    if (saved && ACTIVE_WATCH_PROVIDER_IDS.includes(saved as ActiveWatchProviderId)) {
+    const allowed = isAnime ? ANIME_WATCH_PROVIDER_IDS : ACTIVE_WATCH_PROVIDER_IDS
+    if (saved && allowed.includes(saved as ActiveWatchProviderId)) {
       return saved as ActiveWatchProviderId
     }
   } catch {
     // ignore
   }
   return 'vidrift'
+}
+
+export function getPreferredZokoTrack(): ZokoTrack {
+  if (typeof window === 'undefined') return 'sub'
+  try {
+    const saved = localStorage.getItem(ZOKO_TRACK_KEY)
+    if (saved === 'sub' || saved === 'hsub' || saved === 'dub') return saved
+  } catch {
+    // ignore
+  }
+  return 'sub'
+}
+
+export function setPreferredZokoTrack(track: ZokoTrack): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(ZOKO_TRACK_KEY, track)
+  } catch {
+    // ignore
+  }
+}
+
+export function getPreferredZokoAutoSkip(): boolean {
+  if (typeof window === 'undefined') return true
+  try {
+    const saved = localStorage.getItem(ZOKO_AUTOSKIP_KEY)
+    if (saved === '0') return false
+  } catch {
+    // ignore
+  }
+  return true
+}
+
+export function setPreferredZokoAutoSkip(on: boolean): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(ZOKO_AUTOSKIP_KEY, on ? '1' : '0')
+  } catch {
+    // ignore
+  }
+}
+
+export function getPreferredZokoAutoNext(): boolean {
+  if (typeof window === 'undefined') return true
+  try {
+    const saved = localStorage.getItem(ZOKO_AUTONEXT_KEY)
+    if (saved === '0') return false
+  } catch {
+    // ignore
+  }
+  return true
+}
+
+export function setPreferredZokoAutoNext(on: boolean): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(ZOKO_AUTONEXT_KEY, on ? '1' : '0')
+  } catch {
+    // ignore
+  }
 }
 
 /** Get user's preferred provider from localStorage. Defaults to primary (VidRift). */

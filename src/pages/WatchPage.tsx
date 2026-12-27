@@ -16,17 +16,32 @@ import {
   subscribeWatchlist,
 } from '@/services/database/watchlistService'
 import {
+  ZOKOANIME_ORIGIN,
+  buildZokoAnimeUrl,
   checkVidlyAvailability,
   getActiveWatchProviders,
   getPreferredWatchProvider,
+  getPreferredZokoAutoNext,
+  getPreferredZokoAutoSkip,
+  getPreferredZokoTrack,
   getProviderById,
   isVidlyOrigin,
+  isZokoAnimeOrigin,
   setPreferredProviderId,
+  setPreferredZokoAutoNext,
+  setPreferredZokoAutoSkip,
+  setPreferredZokoTrack,
   type ActiveWatchProviderId,
   type ProviderAvailability,
+  type ZokoTrack,
 } from '@/services/providers/providerRegistry'
+import {
+  isAnimeMetadata,
+  resolveAnimeIds,
+  type MappedAnimeIds,
+} from '@/services/anime/animeIdMapper'
 import EmbedVideoPlayer from '@/components/player/EmbedVideoPlayer'
-import ServerSwitcher from '@/components/player/ServerSwitcher'
+import ServerSwitcher, { type ZokoResolveStatus } from '@/components/player/ServerSwitcher'
 import YouTubeEpisodeList from '@/components/player/YouTubeEpisodeList'
 import YouTubeUpNextList from '@/components/player/YouTubeUpNextList'
 import YouTubeVideoDetails from '@/components/player/YouTubeVideoDetails'
@@ -69,16 +84,37 @@ export default function WatchPage() {
   const [isLoadingSeason, setIsLoadingSeason] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // ─── Multi-Server Provider State (VidRift + Vidly) ───
-  const watchProviders = useMemo(() => getActiveWatchProviders(), [])
-  const [activeProvider, setActiveProvider] = useState<ActiveWatchProviderId>(() =>
-    getPreferredWatchProvider(),
+  // ─── Multi-Server Provider State (VidRift + Vidly + Anime-only ZokoAnime) ───
+  const isAnime = useMemo(
+    () => isAnimeMetadata(movie || tvShow),
+    [movie, tvShow],
   )
+  const watchProviders = useMemo(() => getActiveWatchProviders(isAnime), [isAnime])
+  const [activeProvider, setActiveProvider] = useState<ActiveWatchProviderId>(() =>
+    getPreferredWatchProvider(true),
+  )
+  const effectiveProvider: ActiveWatchProviderId =
+    activeProvider === 'zokoanime' && !isAnime ? 'vidrift' : activeProvider
+
+  const playerWrapRef = useRef<HTMLDivElement | null>(null)
+  const playerIframeRef = useRef<HTMLIFrameElement | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
   const [availabilityEntry, setAvailabilityEntry] = useState<{
     key: string
     status: Exclude<ProviderAvailability, 'checking'>
   } | null>(null)
+  const [zokoMappingEntry, setZokoMappingEntry] = useState<{
+    key: string
+    status: 'ready' | 'unavailable'
+    mapping: MappedAnimeIds | null
+  } | null>(null)
+  const [zokoTrack, setZokoTrack] = useState<ZokoTrack>(() => getPreferredZokoTrack())
+  const [zokoAutoSkip, setZokoAutoSkip] = useState<boolean>(() => getPreferredZokoAutoSkip())
+  const [zokoAutoNext, setZokoAutoNext] = useState<boolean>(() => getPreferredZokoAutoNext())
+  const [initialZokoAutoSkip] = useState<boolean>(zokoAutoSkip)
+  const [initialZokoAutoNext] = useState<boolean>(zokoAutoNext)
+  const zokoAutoSkipRef = useRef(zokoAutoSkip)
+  const zokoAutoNextRef = useRef(zokoAutoNext)
   const hasRealProgressRef = useRef(false)
   const lastPostMsgSyncRef = useRef(0)
   const [autoFailoverEntry, setAutoFailoverEntry] = useState<{
@@ -86,15 +122,37 @@ export default function WatchPage() {
     failedIds: string[]
   } | null>(null)
 
+  useEffect(() => {
+    zokoAutoSkipRef.current = zokoAutoSkip
+  }, [zokoAutoSkip])
+
+  useEffect(() => {
+    zokoAutoNextRef.current = zokoAutoNext
+  }, [zokoAutoNext])
+
   const currentMediaKey =
     mediaType === 'movie'
       ? `movie:${mediaId}`
       : `tv:${mediaId}:${currentSeason}:${currentEpisode}`
 
+  const currentSeasonKey =
+    mediaType === 'movie' ? `movie:${mediaId}:s1` : `tv:${mediaId}:s${currentSeason}`
+
   const vidlyAvailability: ProviderAvailability =
     availabilityEntry?.key === currentMediaKey
       ? availabilityEntry.status
       : 'checking'
+
+  const zokoStatus: ZokoResolveStatus = !isAnime
+    ? 'idle'
+    : zokoMappingEntry?.key === currentSeasonKey
+      ? zokoMappingEntry.status
+      : 'resolving'
+
+  const zokoMapping: MappedAnimeIds | null =
+    isAnime && zokoMappingEntry?.key === currentSeasonKey
+      ? zokoMappingEntry.mapping
+      : null
 
   // Snapshot resume position only when title, episode, or active server changes
   const resumeStartTime = useMemo(() => {
@@ -115,7 +173,7 @@ export default function WatchPage() {
     }
     return 0
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mediaId, mediaType, currentSeason, currentEpisode, activeProvider])
+  }, [mediaId, mediaType, currentSeason, currentEpisode, effectiveProvider])
 
   // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null)
@@ -328,9 +386,72 @@ export default function WatchPage() {
     return () => controller.abort()
   }, [mediaId, mediaType, currentSeason, currentEpisode, currentMediaKey, showToast])
 
+  // ─── Resolve TMDB Anime ID → MAL / AniList for ZokoAnime ───
+  useEffect(() => {
+    if (!isAnime || isNaN(mediaId)) return
+    const item = movie || tvShow
+    if (!item) return
+
+    const seasonMeta =
+      mediaType === 'tv' && tvShow
+        ? tvShow.seasons?.find((s) => s.season_number === currentSeason)
+        : undefined
+    const dateStr =
+      mediaType === 'movie'
+        ? movie?.release_date
+        : seasonMeta?.air_date || tvShow?.first_air_date
+    const parsedYear = dateStr ? parseInt(dateStr.slice(0, 4), 10) : undefined
+
+    const controller = new AbortController()
+
+    resolveAnimeIds(
+      {
+        tmdbId: mediaId,
+        mediaType,
+        title: movie?.title || tvShow?.name || '',
+        originalTitle: movie?.original_title || tvShow?.original_name,
+        season: mediaType === 'tv' ? currentSeason : 1,
+        seasonName: seasonMeta?.name,
+        year: parsedYear && !isNaN(parsedYear) ? parsedYear : undefined,
+        episodeCount: seasonMeta?.episode_count,
+      },
+      controller.signal,
+    ).then((mapping) => {
+      if (controller.signal.aborted) return
+      setZokoMappingEntry({
+        key: currentSeasonKey,
+        status: mapping ? 'ready' : 'unavailable',
+        mapping,
+      })
+      if (!mapping) {
+        setActiveProvider((prev) => {
+          if (prev === 'zokoanime') {
+            showToast('Not matched on ZokoAnime — switched to VidRift')
+            return 'vidrift'
+          }
+          return prev
+        })
+      }
+    })
+
+    return () => controller.abort()
+  }, [isAnime, mediaId, mediaType, movie, tvShow, currentSeason, currentSeasonKey, showToast])
+
+  const sendZokoMessage = useCallback((msg: Record<string, unknown>) => {
+    playerIframeRef.current?.contentWindow?.postMessage(
+      { channel: 'zokoanime', ...msg },
+      ZOKOANIME_ORIGIN,
+    )
+  }, [])
+
+  const tellZokoFullscreen = useCallback(() => {
+    const active = document.fullscreenElement === playerWrapRef.current
+    sendZokoMessage({ type: 'fullscreen', active })
+  }, [sendZokoMessage])
+
   // ─── Vidly postMessage Playback Sync (exact progress & history) ───
   useEffect(() => {
-    if (activeProvider !== 'vidly' || isNaN(mediaId)) return
+    if (effectiveProvider !== 'vidly' || isNaN(mediaId)) return
 
     const syncProgress = (progress: number, duration: number, force = false) => {
       if (!Number.isFinite(progress) || progress < 0) return
@@ -407,7 +528,7 @@ export default function WatchPage() {
 
     window.addEventListener('message', handleMessage)
     return () => window.removeEventListener('message', handleMessage)
-  }, [activeProvider, mediaId, mediaType, currentSeason, currentEpisode, movie, tvShow])
+  }, [effectiveProvider, mediaId, mediaType, currentSeason, currentEpisode, movie, tvShow])
 
   // ─── Fallback Playback Progress Timer (used when player sends no events) ───
   useEffect(() => {
@@ -463,10 +584,23 @@ export default function WatchPage() {
     }
   }, [mediaId, mediaType, currentSeason, currentEpisode, movie, tvShow])
 
-  // ─── Active Embed URL (VidRift or Vidly) ───
+  // ─── Active Embed URL (VidRift, Vidly, or Anime-only ZokoAnime) ───
   const embedUrl = useMemo(() => {
     if (isNaN(mediaId)) return ''
-    const provider = getProviderById(activeProvider) || watchProviders[0]
+    if (effectiveProvider === 'zokoanime') {
+      if (!zokoMapping) return ''
+      return buildZokoAnimeUrl({
+        source: zokoMapping.source,
+        id: zokoMapping.id,
+        episode: mediaType === 'movie' ? 1 : currentEpisode,
+        track: zokoTrack,
+        startTime: resumeStartTime,
+        autoSkip: initialZokoAutoSkip,
+        autoNext: initialZokoAutoNext,
+      })
+    }
+
+    const provider = getProviderById(effectiveProvider) || watchProviders[0]
     if (!provider) return ''
     return provider.buildUrl({
       id: mediaId,
@@ -475,12 +609,25 @@ export default function WatchPage() {
       episode: currentEpisode,
       startTime: resumeStartTime,
     })
-  }, [activeProvider, watchProviders, mediaId, mediaType, currentSeason, currentEpisode, resumeStartTime])
+  }, [
+    effectiveProvider,
+    watchProviders,
+    mediaId,
+    mediaType,
+    currentSeason,
+    currentEpisode,
+    resumeStartTime,
+    zokoMapping,
+    zokoTrack,
+    initialZokoAutoSkip,
+    initialZokoAutoNext,
+  ])
 
   const handleSelectProvider = useCallback(
     (providerId: ActiveWatchProviderId) => {
-      if (providerId === activeProvider) return
+      if (providerId === effectiveProvider) return
       if (providerId === 'vidly' && vidlyAvailability === 'unavailable') return
+      if (providerId === 'zokoanime' && zokoStatus === 'unavailable') return
 
       hasRealProgressRef.current = false
       lastPostMsgSyncRef.current = 0
@@ -491,8 +638,36 @@ export default function WatchPage() {
         showToast(`Switched to ${selected.name}`)
       }
     },
-    [activeProvider, vidlyAvailability, showToast],
+    [effectiveProvider, vidlyAvailability, zokoStatus, showToast],
   )
+
+  const handleSelectZokoTrack = useCallback(
+    (track: ZokoTrack) => {
+      if (track === zokoTrack) return
+      setZokoTrack(track)
+      setPreferredZokoTrack(track)
+      showToast(`ZokoAnime: ${track === 'hsub' ? 'Hard-Sub' : track === 'dub' ? 'Dub' : 'Sub'}`)
+    },
+    [zokoTrack, showToast],
+  )
+
+  const handleToggleZokoAutoSkip = useCallback(() => {
+    setZokoAutoSkip((prev) => {
+      const next = !prev
+      setPreferredZokoAutoSkip(next)
+      sendZokoMessage({ type: 'autoskip', on: next })
+      return next
+    })
+  }, [sendZokoMessage])
+
+  const handleToggleZokoAutoNext = useCallback(() => {
+    setZokoAutoNext((prev) => {
+      const next = !prev
+      setPreferredZokoAutoNext(next)
+      sendZokoMessage({ type: 'autonext', on: next })
+      return next
+    })
+  }, [sendZokoMessage])
 
   const handleReloadPlayer = useCallback(() => {
     setReloadKey((k) => k + 1)
@@ -501,48 +676,212 @@ export default function WatchPage() {
   const handleAutoFailover = useCallback(() => {
     const prevFailed =
       autoFailoverEntry?.key === currentMediaKey ? autoFailoverEntry.failedIds : []
-    if (prevFailed.includes(activeProvider)) return
+    if (prevFailed.includes(effectiveProvider)) return
 
-    const nextProvider: ActiveWatchProviderId | null =
-      activeProvider === 'vidrift'
-        ? vidlyAvailability !== 'unavailable' && !prevFailed.includes('vidly')
-          ? 'vidly'
-          : null
-        : !prevFailed.includes('vidrift')
-          ? 'vidrift'
-          : null
+    const candidateOrder: ActiveWatchProviderId[] = isAnime
+      ? ['vidrift', 'vidly', 'zokoanime']
+      : ['vidrift', 'vidly']
+
+    const currentIdx = candidateOrder.indexOf(effectiveProvider)
+    const rotated = [
+      ...candidateOrder.slice(currentIdx + 1),
+      ...candidateOrder.slice(0, currentIdx),
+    ]
+
+    const nextProvider =
+      rotated.find((id) => {
+        if (prevFailed.includes(id)) return false
+        if (id === 'vidly' && vidlyAvailability === 'unavailable') return false
+        if (id === 'zokoanime' && zokoStatus !== 'ready') return false
+        return true
+      }) || null
 
     if (!nextProvider) return
 
     setAutoFailoverEntry({
       key: currentMediaKey,
-      failedIds: [...prevFailed, activeProvider],
+      failedIds: [...prevFailed, effectiveProvider],
     })
     hasRealProgressRef.current = false
     lastPostMsgSyncRef.current = 0
     setActiveProvider(nextProvider)
 
-    const currentName = getProviderById(activeProvider)?.name || activeProvider
+    const currentName = getProviderById(effectiveProvider)?.name || effectiveProvider
     const nextName = getProviderById(nextProvider)?.name || nextProvider
     showToast(`${currentName} took too long — switched to ${nextName}`)
-  }, [autoFailoverEntry, currentMediaKey, activeProvider, vidlyAvailability, showToast])
+  }, [
+    autoFailoverEntry,
+    currentMediaKey,
+    effectiveProvider,
+    isAnime,
+    vidlyAvailability,
+    zokoStatus,
+    showToast,
+  ])
 
   // ─── TV Episode Navigation ───
-  const handleSelectEpisode = (season: number, episode: number) => {
-    setCurrentSeason(season)
-    setCurrentEpisode(episode)
-    setSearchParams({ s: String(season), e: String(episode) })
-    if (tvShow) {
-      document.title = `${tvShow.name} S${season}:E${episode} — AnixTV`
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  const handleSelectEpisode = useCallback(
+    (season: number, episode: number) => {
+      setCurrentSeason(season)
+      setCurrentEpisode(episode)
+      setSearchParams({ s: String(season), e: String(episode) })
+      if (tvShow) {
+        document.title = `${tvShow.name} S${season}:E${episode} — AnixTV`
+      }
+      if (!document.fullscreenElement) {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    },
+    [setSearchParams, tvShow],
+  )
 
   const handleSelectSeason = (season: number) => {
     setCurrentSeason(season)
     setCurrentEpisode(1)
     setSearchParams({ s: String(season), e: '1' })
   }
+
+  // ─── ZokoAnime postMessage Events + Fullscreen Across Episodes ───
+  useEffect(() => {
+    if (effectiveProvider !== 'zokoanime' || isNaN(mediaId)) return
+
+    const syncProgress = (progress: number, duration: number, force = false) => {
+      if (!Number.isFinite(progress) || progress < 0) return
+      if (!Number.isFinite(duration) || duration <= 0) return
+
+      hasRealProgressRef.current = true
+      const now = Date.now()
+      if (!force && now - lastPostMsgSyncRef.current < 10000) return
+      lastPostMsgSyncRef.current = now
+
+      updateWatchProgress(mediaId, mediaType, {
+        season: mediaType === 'tv' ? currentSeason : undefined,
+        episode: mediaType === 'tv' ? currentEpisode : undefined,
+        progress: Math.floor(progress),
+        duration: Math.floor(duration),
+        title: movie?.title || tvShow?.name,
+        poster_path: movie?.poster_path || tvShow?.poster_path,
+        backdrop_path: movie?.backdrop_path || tvShow?.backdrop_path,
+        vote_average: movie?.vote_average || tvShow?.vote_average,
+      })
+    }
+
+    const advanceToNextEpisode = () => {
+      if (mediaType !== 'tv' || !tvShow) return
+      const currentEps = seasonDetails?.episodes || []
+      const nextEp = currentEps.find((e) => e.episode_number === currentEpisode + 1)
+      if (nextEp) {
+        showToast(`Playing Episode ${nextEp.episode_number}`)
+        handleSelectEpisode(currentSeason, nextEp.episode_number)
+        return
+      }
+      const nextSeason = tvShow.seasons
+        ?.filter((s) => s.season_number > currentSeason && s.episode_count > 0)
+        .sort((a, b) => a.season_number - b.season_number)[0]
+      if (nextSeason) {
+        showToast(`Starting Season ${nextSeason.season_number}, Episode 1`)
+        handleSelectEpisode(nextSeason.season_number, 1)
+      }
+    }
+
+    const handleFullscreenChange = () => {
+      tellZokoFullscreen()
+    }
+
+    const handleMessage = (event: MessageEvent) => {
+      if (!isZokoAnimeOrigin(event.origin)) return
+      const msg = event.data as {
+        channel?: string
+        type?: string
+        position?: number
+        currentTime?: number
+        duration?: number
+        name?: string
+        auto_next?: boolean
+        reason?: string
+        request?: 'enter' | 'exit'
+      } | null
+      if (!msg || msg.channel !== 'zokoanime') return
+
+      switch (msg.type) {
+        case 'ready':
+          tellZokoFullscreen()
+          sendZokoMessage({ type: 'autoskip', on: zokoAutoSkipRef.current })
+          sendZokoMessage({ type: 'autonext', on: zokoAutoNextRef.current })
+          break
+        case 'watching-log':
+          if (typeof msg.currentTime === 'number' && typeof msg.duration === 'number') {
+            syncProgress(msg.currentTime, msg.duration)
+          }
+          break
+        case 'time':
+          if (typeof msg.position === 'number' && typeof msg.duration === 'number') {
+            syncProgress(msg.position, msg.duration)
+          }
+          break
+        case 'pause':
+          if (typeof msg.position === 'number' && typeof msg.duration === 'number') {
+            syncProgress(msg.position, msg.duration, true)
+          }
+          break
+        case 'skipped':
+          if (msg.name === 'intro' || msg.name === 'outro') {
+            showToast(`Skipped ${msg.name}`)
+          }
+          break
+        case 'ended':
+          if (typeof msg.duration === 'number' && msg.duration > 0) {
+            syncProgress(msg.duration, msg.duration, true)
+          }
+          if (msg.auto_next) {
+            advanceToNextEpisode()
+          }
+          break
+        case 'complete':
+          if (typeof msg.duration === 'number' && msg.duration > 0) {
+            syncProgress(msg.duration, msg.duration, true)
+          }
+          break
+        case 'fullscreen': {
+          const wrap = playerWrapRef.current
+          if (msg.request === 'enter' && wrap && wrap.requestFullscreen) {
+            wrap.requestFullscreen().then(tellZokoFullscreen, tellZokoFullscreen)
+          } else if (msg.request === 'exit' && document.fullscreenElement) {
+            document.exitFullscreen().then(tellZokoFullscreen, tellZokoFullscreen)
+          }
+          break
+        }
+        case 'error':
+          if (msg.reason === 'sandboxed') {
+            showToast('ZokoAnime blocks sandboxed frames — switch to VidRift or open directly')
+          } else {
+            handleAutoFailover()
+          }
+          break
+      }
+    }
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange)
+    window.addEventListener('message', handleMessage)
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange)
+      window.removeEventListener('message', handleMessage)
+    }
+  }, [
+    effectiveProvider,
+    mediaId,
+    mediaType,
+    currentSeason,
+    currentEpisode,
+    movie,
+    tvShow,
+    seasonDetails,
+    handleSelectEpisode,
+    handleAutoFailover,
+    sendZokoMessage,
+    tellZokoFullscreen,
+    showToast,
+  ])
 
   const episodes = seasonDetails?.episodes || []
 
@@ -693,21 +1032,40 @@ export default function WatchPage() {
           {/* LEFT / MAIN COLUMN (8 cols): Embed Player + Switcher + Details */}
           {/* ═════════════════════════════════════════════════════════ */}
           <div className="lg:col-span-8 xl:col-span-8 space-y-4 sm:space-y-5">
-            {/* Pure Embed Player (VidRift + Vidly with 20s load timeout failover) */}
+            {/* Pure Embed Player (VidRift + Vidly + Anime-only ZokoAnime with 20s load timeout failover) */}
             <EmbedVideoPlayer
               embedUrl={embedUrl}
               title={title}
               reloadKey={reloadKey}
               loadTimeoutMs={20000}
               onAutoFailover={handleAutoFailover}
+              containerRef={playerWrapRef}
+              iframeRef={playerIframeRef}
+              onIframeLoad={() => {
+                if (effectiveProvider === 'zokoanime') {
+                  tellZokoFullscreen()
+                }
+              }}
+              emptyMessage={
+                effectiveProvider === 'zokoanime' && zokoStatus === 'resolving'
+                  ? 'Matching anime on AniList / MyAnimeList...'
+                  : 'Loading player...'
+              }
             />
 
             {/* Clean Server Switcher directly below player (zero video overlays) */}
             <ServerSwitcher
               providers={watchProviders}
-              activeProviderId={activeProvider}
+              activeProviderId={effectiveProvider}
               vidlyAvailability={vidlyAvailability}
+              zokoStatus={zokoStatus}
+              zokoTrack={zokoTrack}
+              zokoAutoSkip={zokoAutoSkip}
+              zokoAutoNext={zokoAutoNext}
               onSelectProvider={handleSelectProvider}
+              onSelectZokoTrack={handleSelectZokoTrack}
+              onToggleZokoAutoSkip={handleToggleZokoAutoSkip}
+              onToggleZokoAutoNext={handleToggleZokoAutoNext}
               onReload={handleReloadPlayer}
             />
 

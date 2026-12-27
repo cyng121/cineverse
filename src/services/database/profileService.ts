@@ -234,8 +234,8 @@ export async function saveRemoteProfile(
   updates: {
     username?: string
     name?: string
-    avatarUrl?: string
-    bannerUrl?: string
+    avatarUrl?: string | null
+    bannerUrl?: string | null
     email?: string
   },
 ): Promise<void> {
@@ -243,7 +243,8 @@ export async function saveRemoteProfile(
 
   // Never store inline images (data: URLs) in the cloud. They get copied into
   // the login token and make every request too large for Supabase to accept.
-  const isInline = (v?: string) => typeof v === 'string' && (v.startsWith('data:') || v.startsWith('blob:') || v.length > 2000)
+  const isInline = (v?: string | null) =>
+    typeof v === 'string' && (v.startsWith('data:') || v.startsWith('blob:') || v.length > 2000)
   if (isInline(updates.avatarUrl) || isInline(updates.bannerUrl)) {
     console.warn('Profile image was not saved to the cloud: upload to storage failed. Please try again.')
     updates = {
@@ -288,7 +289,11 @@ export async function saveRemoteProfile(
   }
 
   // 3. Broadcast to other tabs/windows
-  broadcastProfileUpdate(userId, updates)
+  broadcastProfileUpdate(userId, {
+    ...updates,
+    ...(updates.avatarUrl !== undefined ? { avatarUrl: updates.avatarUrl || undefined } : {}),
+    ...(updates.bannerUrl !== undefined ? { bannerUrl: updates.bannerUrl || undefined } : {}),
+  } as Partial<AuthUser>)
 }
 
 /**

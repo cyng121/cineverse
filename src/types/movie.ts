@@ -5,6 +5,7 @@
 export interface Movie {
   id: number
   title: string
+  original_title?: string
   overview: string
   poster_path: string | null
   backdrop_path: string | null
@@ -26,12 +27,19 @@ export interface MovieDetails extends Movie {
   status: string
   tagline: string | null
   genres: Genre[]
+  spoken_languages?: SpokenLanguage[]
   production_companies: ProductionCompany[]
   videos?: VideoCollection
   credits?: Credits
   similar?: PaginatedResponse<Movie>
   recommendations?: PaginatedResponse<Movie>
   images?: TMDBImagesResponse
+}
+
+export interface SpokenLanguage {
+  english_name: string
+  iso_639_1: string
+  name: string
 }
 
 export interface Genre {

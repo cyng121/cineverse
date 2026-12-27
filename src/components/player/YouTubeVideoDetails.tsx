@@ -4,16 +4,18 @@ import {
   Star,
   Calendar,
   Clock,
-  Plus,
-  Check,
+  Bookmark,
+  BookmarkCheck,
   Share2,
   ChevronDown,
   Info,
   ListPlus,
+  Languages,
 } from 'lucide-react'
 import { getMediaLogo } from '@/services/api/logoService'
 import { tmdbImage } from '@/services/api/client'
-import { ChristmasGiftIcon } from '@/components/common/ChristmasIcons'
+import { getLanguageLabel } from '@/constants'
+import { isAnimeMetadata } from '@/services/anime/animeIdMapper'
 import type { MovieDetails } from '@/types/movie'
 import type { TVShowDetails } from '@/types/tv'
 
@@ -94,8 +96,28 @@ export default function YouTubeVideoDetails({
 
   const voteScore = activeItem.vote_average ? activeItem.vote_average.toFixed(1) : '8.0'
   const genres = activeItem.genres?.map((g) => g.name) || []
+  const audioLanguages = (() => {
+    const names: string[] = []
+    if (activeItem.spoken_languages && activeItem.spoken_languages.length > 0) {
+      for (const lang of activeItem.spoken_languages) {
+        const label = lang.english_name || getLanguageLabel(lang.iso_639_1)
+        if (label && label !== 'No Language' && !names.includes(label)) {
+          names.push(label)
+        }
+      }
+    }
+    if (names.length === 0 && activeItem.original_language) {
+      const label = getLanguageLabel(activeItem.original_language)
+      if (label) names.push(label)
+    }
+    return names
+  })()
 
-  const detailsUrl = isMovie ? `/movies/${activeItem.id}` : `/tv/${activeItem.id}`
+  const detailsUrl = isMovie
+    ? `/movies/${activeItem.id}`
+    : isAnimeMetadata(activeItem)
+      ? `/anime/${activeItem.id}`
+      : `/tv/${activeItem.id}`
 
   return (
     <div className="w-full space-y-4 font-sans text-white select-none">
@@ -141,114 +163,124 @@ export default function YouTubeVideoDetails({
         </div>
       </div>
 
-      {/* ─── 2. Metadata Row & Action Buttons ─── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-1">
-        {/* Left Side: Rating, Year, Runtime, clean Genre text */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
-          {/* Light White Star Rating */}
-          <div className="flex items-center gap-1.5 font-bold text-white bg-white/[0.06] border border-white/10 px-2.5 sm:px-3 py-1.5 rounded-full shrink-0">
-            <Star className="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-white/90 text-white/90" />
-            <span className="font-extrabold text-white">{voteScore}</span>
-            <span className="text-white/50 text-[11px] font-normal">/10</span>
-          </div>
+      {/* ─── 2. Flat Metadata Row & Borderless Action Row ─── */}
+      <div className="space-y-3 border-b border-white/[0.08] pb-3.5">
+        {/* Clean inline metadata (no pill boxes) */}
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs sm:text-[13px] text-white/75">
+          {/* Star Rating */}
+          <span className="inline-flex items-center gap-1.5 text-white font-semibold shrink-0">
+            <Star className="w-3.5 h-3.5 fill-white/90 text-white/90 shrink-0" />
+            <span>{voteScore}</span>
+            <span className="text-white/45 text-[11px] font-normal">/10</span>
+          </span>
 
           {/* Year */}
           {releaseYear && (
-            <div className="flex items-center gap-1 text-white/80 font-medium shrink-0">
-              <Calendar className="w-3.5 h-3.5 text-white/40" />
+            <span className="inline-flex items-center gap-1.5 shrink-0">
+              <Calendar className="w-3.5 h-3.5 text-white/40 shrink-0" />
               <span>{releaseYear}</span>
-            </div>
+            </span>
           )}
 
           {/* Runtime */}
           {runtimeStr && (
-            <div className="flex items-center gap-1 text-white/80 font-medium shrink-0">
-              <Clock className="w-3.5 h-3.5 text-white/40" />
+            <span className="inline-flex items-center gap-1.5 shrink-0">
+              <Clock className="w-3.5 h-3.5 text-white/40 shrink-0" />
               <span>{runtimeStr}</span>
-            </div>
+            </span>
+          )}
+
+          {/* Audio / Spoken Languages from TMDB */}
+          {audioLanguages.length > 0 && (
+            <span
+              className="inline-flex items-center gap-1.5 shrink-0"
+              title={`Audio languages: ${audioLanguages.join(', ')}`}
+            >
+              <Languages className="w-3.5 h-3.5 text-white/40 shrink-0" />
+              <span>
+                {audioLanguages.slice(0, 3).join(', ')}
+                {audioLanguages.length > 3 ? ` +${audioLanguages.length - 3}` : ''}
+              </span>
+            </span>
           )}
 
           {/* Genres as clean inline text */}
           {genres.length > 0 && (
-            <span className="text-white/50 text-xs hidden sm:inline truncate max-w-[200px]">
-              • {genres.slice(0, 3).join(', ')}
+            <span className="text-white/45 text-xs hidden sm:inline truncate max-w-[260px]">
+              {genres.slice(0, 3).join(' · ')}
             </span>
           )}
         </div>
 
-        {/* Right Side: Action Buttons (Fully mobile touch scrollable, never hidden or wrapping awkwardly) */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full lg:w-auto -mx-1 px-1 shrink-0">
-          {/* Christmas Gift Icon */}
-          <div className="shrink-0">
-            <ChristmasGiftIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-          </div>
-
-          {/* Watchlist Button with GREY Theme when Added */}
+        {/* Action Row: flat borderless Lucide icons + simple text (no pill boxes) */}
+        <div className="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar py-0.5">
+          {/* Watchlist */}
           <button
+            type="button"
             onClick={onToggleWatchlist}
-            className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer active:scale-95 shrink-0 whitespace-nowrap shadow-sm ${
-              inWatchlist
-                ? 'bg-[#27272a] hover:bg-[#323238] text-neutral-100 border border-neutral-500/70'
-                : 'bg-white/10 hover:bg-white/20 text-white border border-white/10'
+            className={`group inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap ${
+              inWatchlist ? 'text-white' : 'text-white/65 hover:text-white'
             }`}
           >
             {inWatchlist ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>Added to Watchlist</span>
-              </>
+              <BookmarkCheck className="w-4 h-4 fill-white text-white shrink-0" />
             ) : (
-              <>
-                <Plus className="w-3.5 h-3.5 shrink-0" />
-                <span>Watchlist</span>
-              </>
+              <Bookmark className="w-4 h-4 text-white/50 group-hover:text-white shrink-0 transition-colors" />
             )}
+            <span>{inWatchlist ? 'Saved' : 'Watchlist'}</span>
           </button>
 
-          {/* Add to Custom Playlist Button */}
+          {/* Playlist */}
           {onAddToPlaylist && (
             <button
+              type="button"
               onClick={onAddToPlaylist}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
+              className="group inline-flex items-center gap-1.5 text-xs font-medium text-white/65 hover:text-white transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
               title="Save to Playlist"
             >
-              <ListPlus className="w-3.5 h-3.5 text-neutral-300 shrink-0" />
+              <ListPlus className="w-4 h-4 text-white/50 group-hover:text-white shrink-0 transition-colors" />
               <span>Playlist</span>
             </button>
           )}
 
-          {/* Rate Button */}
+          {/* Rate */}
           {onRate && (
             <button
+              type="button"
               onClick={onRate}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap ${
-                userRating
-                  ? 'bg-yellow-500/20 border-yellow-500/40 text-yellow-300'
-                  : 'bg-white/10 hover:bg-white/20 border-white/10 text-white'
+              className={`group inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap ${
+                userRating ? 'text-white' : 'text-white/65 hover:text-white'
               }`}
               title="Rate this title"
             >
-              <Star className={`w-3.5 h-3.5 shrink-0 ${userRating ? 'fill-yellow-400 text-yellow-400' : ''}`} />
+              <Star
+                className={`w-4 h-4 shrink-0 transition-colors ${
+                  userRating
+                    ? 'fill-white text-white'
+                    : 'text-white/50 group-hover:text-white'
+                }`}
+              />
               <span>{userRating ? `${userRating}/10` : 'Rate'}</span>
             </button>
           )}
 
-          {/* Share with Friends Button */}
+          {/* Share */}
           <button
+            type="button"
             onClick={onShare}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-white/65 hover:text-white transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
             title="Share with Friends"
           >
-            <Share2 className="w-3.5 h-3.5 shrink-0" />
+            <Share2 className="w-4 h-4 text-white/50 group-hover:text-white shrink-0 transition-colors" />
             <span>Share</span>
           </button>
 
-          {/* Details Link */}
+          {/* Details */}
           <Link
             to={detailsUrl}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-white/65 hover:text-white transition-colors cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
           >
-            <Info className="w-3.5 h-3.5 shrink-0" />
+            <Info className="w-4 h-4 text-white/50 group-hover:text-white shrink-0 transition-colors" />
             <span>Details</span>
           </Link>
         </div>

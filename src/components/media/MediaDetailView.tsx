@@ -6,11 +6,13 @@ import {
   Share2,
   Bookmark,
   Play,
-  Film,
+  Clapperboard,
   Sparkles,
   ChevronRight,
+  Languages,
 } from 'lucide-react'
 import { tmdbBackdrop, tmdbImage } from '@/services/api/client'
+import { getLanguageLabel } from '@/constants'
 import { getMediaLogo } from '@/services/api/logoService'
 import {
   isInWatchlist,
@@ -30,9 +32,10 @@ import type { TVShowDetails, TVShow } from '@/types/tv'
 interface MediaDetailViewProps {
   mediaType: 'movie' | 'tv'
   data: MovieDetails | TVShowDetails
+  isAnime?: boolean
 }
 
-export default function MediaDetailView({ mediaType, data }: MediaDetailViewProps) {
+export default function MediaDetailView({ mediaType, data, isAnime = false }: MediaDetailViewProps) {
   const navigate = useNavigate()
   const isMovie = mediaType === 'movie'
   const movie = isMovie ? (data as MovieDetails) : null
@@ -334,6 +337,7 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
         <ExpandedPreviewCard
           item={activePreview.item}
           mediaType={mediaType}
+          isAnime={isAnime}
           targetRect={activePreview.rect}
           isTouch={isTouchDevice}
           onMouseEnter={handlePreviewEnter}
@@ -408,54 +412,86 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
             <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-normal max-w-2xl lg:max-w-3xl">
               {data.overview || 'No description available for this title.'}
             </p>
+            {(() => {
+              const langs: string[] = []
+              if (data.spoken_languages && data.spoken_languages.length > 0) {
+                for (const lang of data.spoken_languages) {
+                  const label = lang.english_name || getLanguageLabel(lang.iso_639_1)
+                  if (label && label !== 'No Language' && !langs.includes(label)) {
+                    langs.push(label)
+                  }
+                }
+              }
+              if (langs.length === 0 && data.original_language) {
+                const label = getLanguageLabel(data.original_language)
+                if (label) langs.push(label)
+              }
+              const year = releaseDate ? new Date(releaseDate).getFullYear() : null
+              if (!year && langs.length === 0) return null
+              return (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-white/60">
+                  {year && !isNaN(year) && (
+                    <span>
+                      {isMovie ? 'Release' : 'First aired'}: <span className="text-white/90 font-medium">{year}</span>
+                    </span>
+                  )}
+                  {langs.length > 0 && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Languages className="w-3.5 h-3.5 text-white/40 shrink-0" />
+                      <span>
+                        Audio: <span className="text-white/90 font-medium">{langs.join(', ')}</span>
+                      </span>
+                    </span>
+                  )}
+                </div>
+              )
+            })()}
           </div>
 
-          {/* Right Side: Sleek, compact Action Buttons Row */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start lg:self-center pt-1 lg:pt-0">
-            {/* Play Now Button */}
+          {/* Right Side: Sleek, uniform Action Row (clean Lucide icons, no clunky boxes) */}
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 shrink-0 self-start lg:self-center pt-1 lg:pt-0">
+            {/* Play Button */}
             <Link
               to={watchUrl}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-neutral-200 active:scale-95 text-black font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer group select-none"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-white hover:bg-white/90 active:scale-95 text-black font-semibold text-sm tracking-tight transition-all cursor-pointer group select-none"
             >
-              <div className="w-5 h-5 rounded-full bg-black flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
-                <Play className="w-2.5 h-2.5 fill-white text-white translate-x-0.5" />
-              </div>
-              <span>Play Now</span>
+              <Play className="w-4 h-4 fill-black text-black shrink-0" />
+              <span>Play</span>
             </Link>
 
-            {/* Watch Trailer Button (if trailer exists) */}
+            {/* Watch Trailer Button (flat text + Lucide icon, no box) */}
             {mainTrailer && (
               <button
+                type="button"
                 onClick={() => openTrailer()}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1c1e28] hover:bg-[#252836] border border-white/10 text-white font-medium text-xs sm:text-sm transition-all active:scale-95 cursor-pointer shadow-sm backdrop-blur-sm"
+                className="inline-flex items-center gap-2 px-2 py-2 text-white/80 hover:text-white font-medium text-xs sm:text-sm transition-colors active:scale-95 cursor-pointer group"
               >
-                <Film className="w-3.5 h-3.5 text-white/75" />
+                <Clapperboard className="w-4 h-4 text-white/65 group-hover:text-white transition-colors" />
                 <span>Trailer</span>
               </button>
             )}
 
-            {/* Share Button */}
+            {/* Share Icon (borderless) */}
             <button
+              type="button"
               onClick={handleShareClick}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1c1e28] hover:bg-[#252836] border border-white/10 text-white/75 hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-sm backdrop-blur-sm"
+              className="p-2 text-white/70 hover:text-white transition-colors active:scale-95 cursor-pointer"
               title="Share"
               aria-label="Share"
             >
-              <Share2 className="w-3.5 h-3.5" />
+              <Share2 className="w-[18px] h-[18px]" />
             </button>
 
-            {/* Bookmark / Watchlist Button */}
+            {/* Bookmark / Watchlist Icon (borderless) */}
             <button
+              type="button"
               onClick={handleWatchlistClick}
-              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border transition-all active:scale-95 cursor-pointer shadow-sm flex items-center justify-center backdrop-blur-sm ${inList
-                  ? 'bg-[#27272a] hover:bg-[#323238] border-neutral-500/70 text-neutral-100'
-                  : 'bg-[#1c1e28] hover:bg-[#252836] border-white/10 text-white/75 hover:text-white'
-                }`}
+              className="p-2 text-white/70 hover:text-white transition-colors active:scale-95 cursor-pointer"
               title={inList ? 'In Watchlist' : 'Add to Watchlist'}
               aria-label="Watchlist"
             >
               <Bookmark
-                className={`w-3.5 h-3.5 ${inList ? 'fill-neutral-200 text-neutral-200' : ''}`}
+                className={`w-[18px] h-[18px] transition-colors ${inList ? 'fill-white text-white' : ''}`}
               />
             </button>
           </div>
@@ -670,6 +706,7 @@ export default function MediaDetailView({ mediaType, data }: MediaDetailViewProp
                     voteAverage={item.vote_average}
                     releaseDate={'release_date' in item ? (item as Movie).release_date : (item as TVShow).first_air_date}
                     mediaType={mediaType}
+                    isAnime={isAnime}
                     item={item}
                     onCardHover={handleCardHover}
                     onCardLeave={handleCardLeave}

@@ -5,6 +5,7 @@
 export interface TVShow {
   id: number
   name: string
+  original_name?: string
   overview: string
   poster_path: string | null
   backdrop_path: string | null
@@ -17,7 +18,7 @@ export interface TVShow {
 }
 
 import type { PaginatedResponse, TMDBImagesResponse } from '@/types/api'
-import type { VideoCollection, Credits } from '@/types/movie'
+import type { VideoCollection, Credits, SpokenLanguage } from '@/types/movie'
 
 export interface TVShowDetails extends TVShow {
   number_of_seasons: number
@@ -25,6 +26,8 @@ export interface TVShowDetails extends TVShow {
   status: string
   tagline: string | null
   genres: TVGenre[]
+  spoken_languages?: SpokenLanguage[]
+  languages?: string[]
   seasons: Season[]
   created_by: Creator[]
   episode_run_time?: number[]

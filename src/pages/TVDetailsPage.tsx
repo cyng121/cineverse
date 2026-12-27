@@ -7,7 +7,11 @@ import MediaDetailView from '@/components/media/MediaDetailView'
 import { useSEO } from '@/hooks/useSEO'
 import type { TVShowDetails } from '@/types/tv'
 
-export default function TVDetailsPage() {
+interface TVDetailsPageProps {
+  isAnimeRoute?: boolean
+}
+
+export default function TVDetailsPage({ isAnimeRoute = false }: TVDetailsPageProps) {
   const { id } = useParams<{ id: string }>()
   const tvId = id ? parseInt(id, 10) : NaN
 
@@ -77,8 +81,8 @@ export default function TVDetailsPage() {
             {
               '@type': 'ListItem',
               position: 2,
-              name: 'TV Shows',
-              item: 'https://anixtv.buzz/tv',
+              name: isAnimeRoute ? 'Anime' : 'TV Shows',
+              item: isAnimeRoute ? 'https://anixtv.buzz/anime' : 'https://anixtv.buzz/tv',
             },
             {
               '@type': 'ListItem',
@@ -166,16 +170,16 @@ export default function TVDetailsPage() {
             Try Again
           </button>
           <Link
-            to="/tv"
+            to={isAnimeRoute ? '/anime' : '/tv'}
             className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition-colors flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Browse TV Shows</span>
+            <span>{isAnimeRoute ? 'Browse Anime' : 'Browse TV Shows'}</span>
           </Link>
         </div>
       </div>
     )
   }
 
-  return <MediaDetailView mediaType="tv" data={tvShow} />
+  return <MediaDetailView mediaType="tv" data={tvShow} isAnime={isAnimeRoute} />
 }

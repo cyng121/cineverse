@@ -18,6 +18,7 @@ interface MediaCardProps {
   voteAverage: number
   releaseDate?: string
   mediaType: 'movie' | 'tv'
+  isAnime?: boolean
   item?: MediaItem
   onCardHover?: (item: MediaItem, rect: DOMRect) => void
   onCardLeave?: () => void
@@ -31,6 +32,7 @@ export default function MediaCard({
   voteAverage,
   releaseDate,
   mediaType,
+  isAnime = false,
   item,
   onCardHover,
   onCardLeave,
@@ -41,7 +43,7 @@ export default function MediaCard({
   const [isFav, setIsFav] = useState(() => isFavorite(id, mediaType))
   const cardRef = useRef<HTMLAnchorElement>(null)
   const year = releaseDate ? new Date(releaseDate).getFullYear() : null
-  const detailPath = mediaType === 'movie' ? `/movies/${id}` : `/tv/${id}`
+  const detailPath = mediaType === 'movie' ? `/movies/${id}` : isAnime ? `/anime/${id}` : `/tv/${id}`
 
   // Keep favorite state synchronized with database/storage
   useEffect(() => {

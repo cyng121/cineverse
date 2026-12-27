@@ -1,9 +1,15 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronDown, Star, RefreshCw } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChristmasTreeIcon, ChristmasGiftIcon } from '@/components/common/ChristmasIcons'
 import { tmdbImage, tmdbFetch, handleImageError } from '@/services/api/client'
+import {
+  INDUSTRY_OPTIONS,
+  LANGUAGE_OPTIONS,
+  getAvailableYears,
+  type IndustryFilterId,
+} from '@/constants'
 import ExpandedPreviewCard, { type MediaItem } from '@/components/carousel/ExpandedPreviewCard'
 import type { PaginatedResponse } from '@/types/api'
 import type { Movie } from '@/types/movie'
@@ -38,11 +44,13 @@ const DEFAULT_TYPE_OPTIONS: FilterOption[] = [
 function CatalogCard({
   item,
   mediaType,
+  isAnime = false,
   onHover,
   onLeave,
 }: {
   item: Movie | TVShow
   mediaType: 'movie' | 'tv'
+  isAnime?: boolean
   onHover: (item: Movie | TVShow, rect: DOMRect) => void
   onLeave: () => void
 }) {
@@ -52,7 +60,7 @@ function CatalogCard({
   const itemTitle = 'title' in item ? item.title : item.name
   const releaseDate = 'release_date' in item ? item.release_date : item.first_air_date
   const year = releaseDate ? new Date(releaseDate).getFullYear() : null
-  const detailPath = mediaType === 'movie' ? `/movies/${item.id}` : `/tv/${item.id}`
+  const detailPath = mediaType === 'movie' ? `/movies/${item.id}` : isAnime ? `/anime/${item.id}` : `/tv/${item.id}`
   const rating = item.vote_average ? item.vote_average.toFixed(1) : '0.0'
 
   const handleMouseEnter = () => {
@@ -152,10 +160,49 @@ export default function MediaFilterCatalog({
   pageTitle,
   isAnime = false,
 }: MediaFilterCatalogProps) {
-  const [selectedType, setSelectedType] = useState<string>(defaultType)
-  const [selectedGenre, setSelectedGenre] = useState<number | null>(null)
-  const [typeDropdownOpen, setTypeDropdownOpen] = useState(false)
-  const [genreDropdownOpen, setGenreDropdownOpen] = useState(false)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [openDropdown, setOpenDropdown] = useState<
+    'type' | 'industry' | 'language' | 'genre' | 'year' | null
+  >(null)
+
+  const yearOptions = useMemo(() => getAvailableYears(1970), [])
+
+  const rawType = searchParams.get('type')
+  const selectedType =
+    rawType && typeOptions.some((t) => t.id === rawType) ? rawType : defaultType
+
+  const rawIndustry = searchParams.get('industry')
+  const selectedIndustry: IndustryFilterId =
+    rawIndustry && INDUSTRY_OPTIONS.some((i) => i.id === rawIndustry)
+      ? (rawIndustry as IndustryFilterId)
+      : 'all'
+
+  const rawLang = searchParams.get('lang')
+  const selectedLanguage =
+    rawLang && LANGUAGE_OPTIONS.some((l) => l.code === rawLang) ? rawLang : null
+
+  const rawGenre = searchParams.get('genre')
+  const parsedGenre = rawGenre ? parseInt(rawGenre, 10) : NaN
+  const selectedGenre = !isNaN(parsedGenre) ? parsedGenre : null
+
+  const rawYear = searchParams.get('year')
+  const parsedYear = rawYear ? parseInt(rawYear, 10) : NaN
+  const selectedYear = !isNaN(parsedYear) && yearOptions.includes(parsedYear) ? parsedYear : null
+
+  const updateFilterParams = useCallback(
+    (patch: Record<string, string | null>) => {
+      const next = new URLSearchParams(searchParams)
+      for (const [key, value] of Object.entries(patch)) {
+        if (value === null || value === '' || value === 'all') {
+          next.delete(key)
+        } else {
+          next.set(key, value)
+        }
+      }
+      setSearchParams(next, { replace: true })
+    },
+    [searchParams, setSearchParams],
+  )
 
   const [items, setItems] = useState<(Movie | TVShow)[]>([])
   const [page, setPage] = useState(1)
@@ -174,8 +221,7 @@ export default function MediaFilterCatalog({
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [isTouchDevice, setIsTouchDevice] = useState(false)
 
-  const typeDropdownRef = useRef<HTMLDivElement>(null)
-  const genreDropdownRef = useRef<HTMLDivElement>(null)
+  const filtersRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -274,11 +320,8 @@ export default function MediaFilterCatalog({
   // Close dropdowns on outside click
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (typeDropdownRef.current && !typeDropdownRef.current.contains(e.target as Node)) {
-        setTypeDropdownOpen(false)
-      }
-      if (genreDropdownRef.current && !genreDropdownRef.current.contains(e.target as Node)) {
-        setGenreDropdownOpen(false)
+      if (filtersRef.current && !filtersRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
@@ -287,43 +330,97 @@ export default function MediaFilterCatalog({
 
   const fetchCatalogItems = useCallback(
     async (pageNum: number): Promise<PaginatedResponse<Movie | TVShow>> => {
-      let endpoint = `/${mediaType}/popular`
       const params: Record<string, string> = {
         page: String(pageNum),
       }
+      const hasExtraFilters =
+        selectedGenre !== null ||
+        selectedIndustry !== 'all' ||
+        selectedLanguage !== null ||
+        selectedYear !== null
+
+      let endpoint = `/discover/${mediaType}`
 
       if (isAnime) {
-        endpoint = `/discover/${mediaType}`
         params.with_original_language = 'ja'
         params.with_genres = selectedGenre !== null ? `16,${selectedGenre}` : '16'
+        if (selectedYear !== null) {
+          params.first_air_date_year = String(selectedYear)
+        }
         if (selectedType === 'top_rated') {
           params['vote_count.gte'] = '80'
           params.sort_by = 'vote_average.desc'
         } else {
           params.sort_by = 'popularity.desc'
         }
-      } else if (selectedGenre !== null) {
-        endpoint = `/discover/${mediaType}`
+        return tmdbFetch<PaginatedResponse<Movie | TVShow>>(endpoint, params)
+      }
+
+      if (!hasExtraFilters) {
+        if (selectedType === 'popular') endpoint = `/${mediaType}/popular`
+        else if (selectedType === 'top_rated') endpoint = `/${mediaType}/top_rated`
+        else if (selectedType === 'trending') endpoint = `/trending/${mediaType}/week`
+        else if (selectedType === 'now_playing' && mediaType === 'movie') endpoint = '/movie/now_playing'
+        else if (selectedType === 'upcoming' && mediaType === 'movie') endpoint = '/movie/upcoming'
+        else if (selectedType === 'airing_today' && mediaType === 'tv') endpoint = '/tv/airing_today'
+        else {
+          endpoint = `/discover/${mediaType}`
+          params.sort_by = 'popularity.desc'
+        }
+        return tmdbFetch<PaginatedResponse<Movie | TVShow>>(endpoint, params)
+      }
+
+      // Combined Discover query when any industry, language, genre, or year filter is active
+      if (selectedGenre !== null) {
         params.with_genres = String(selectedGenre)
+      }
+
+      if (selectedIndustry !== 'all') {
+        const industryPreset = INDUSTRY_OPTIONS.find((opt) => opt.id === selectedIndustry)
+        if (industryPreset && 'country' in industryPreset) {
+          params.with_origin_country = industryPreset.country
+          if (selectedLanguage === null) {
+            params.with_original_language = industryPreset.language
+          }
+        }
+      }
+
+      if (selectedLanguage !== null) {
+        params.with_original_language = selectedLanguage
+      }
+
+      if (selectedYear !== null) {
+        if (mediaType === 'movie') {
+          params.primary_release_year = String(selectedYear)
+        } else {
+          params.first_air_date_year = String(selectedYear)
+        }
+      }
+
+      if (selectedType === 'top_rated') {
+        params.sort_by = 'vote_average.desc'
+        params['vote_count.gte'] = mediaType === 'movie' ? '100' : '50'
+      } else {
         params.sort_by = 'popularity.desc'
-      } else if (selectedType === 'discover') {
-        endpoint = `/discover/${mediaType}`
-        params.sort_by = 'popularity.desc'
-      } else if (selectedType === 'top_rated') {
-        endpoint = `/${mediaType}/top_rated`
-      } else if (selectedType === 'trending') {
-        endpoint = `/trending/${mediaType}/week`
-      } else if (selectedType === 'now_playing' && mediaType === 'movie') {
-        endpoint = '/movie/now_playing'
-      } else if (selectedType === 'upcoming' && mediaType === 'movie') {
-        endpoint = '/movie/upcoming'
-      } else if (selectedType === 'airing_today' && mediaType === 'tv') {
-        endpoint = '/tv/airing_today'
+      }
+
+      const today = new Date()
+      const isoToday = today.toISOString().slice(0, 10)
+      if (selectedYear === null && selectedType === 'upcoming' && mediaType === 'movie') {
+        params['primary_release_date.gte'] = isoToday
+      } else if (selectedYear === null && selectedType === 'now_playing' && mediaType === 'movie') {
+        const monthAgo = new Date(today)
+        monthAgo.setDate(monthAgo.getDate() - 45)
+        params['primary_release_date.gte'] = monthAgo.toISOString().slice(0, 10)
+        params['primary_release_date.lte'] = isoToday
+      } else if (selectedYear === null && selectedType === 'airing_today' && mediaType === 'tv') {
+        params['air_date.gte'] = isoToday
+        params['air_date.lte'] = isoToday
       }
 
       return tmdbFetch<PaginatedResponse<Movie | TVShow>>(endpoint, params)
     },
-    [mediaType, selectedType, selectedGenre, isAnime],
+    [mediaType, selectedType, selectedIndustry, selectedLanguage, selectedGenre, selectedYear, isAnime],
   )
 
   // Fetch media items whenever type or genre changes
@@ -382,18 +479,51 @@ export default function MediaFilterCatalog({
   }
 
   const handleResetFilters = () => {
-    setSelectedType(defaultType)
-    setSelectedGenre(null)
-    setTypeDropdownOpen(false)
-    setGenreDropdownOpen(false)
+    setSearchParams({}, { replace: true })
+    setOpenDropdown(null)
+  }
+
+  const handleSelectIndustry = (industryId: IndustryFilterId) => {
+    const preset = INDUSTRY_OPTIONS.find((opt) => opt.id === industryId)
+    const patch: Record<string, string | null> = {
+      industry: industryId === 'all' ? null : industryId,
+    }
+    if (preset && 'language' in preset && selectedLanguage && selectedLanguage !== preset.language) {
+      patch.lang = null
+    }
+    updateFilterParams(patch)
+    setOpenDropdown(null)
+  }
+
+  const handleSelectLanguage = (langCode: string | null) => {
+    const patch: Record<string, string | null> = { lang: langCode }
+    if (langCode && selectedIndustry !== 'all') {
+      const preset = INDUSTRY_OPTIONS.find((opt) => opt.id === selectedIndustry)
+      if (preset && 'language' in preset && preset.language !== langCode) {
+        patch.industry = null
+      }
+    }
+    updateFilterParams(patch)
+    setOpenDropdown(null)
   }
 
   const currentTypeLabel =
     typeOptions.find((t) => t.id === selectedType)?.label || 'Discover'
+  const currentIndustryLabel =
+    INDUSTRY_OPTIONS.find((i) => i.id === selectedIndustry)?.label || 'All Industries'
+  const currentLanguageLabel =
+    selectedLanguage !== null
+      ? LANGUAGE_OPTIONS.find((l) => l.code === selectedLanguage)?.label || 'All Languages'
+      : 'All Languages'
   const currentGenreLabel =
     selectedGenre !== null
-      ? genres.find((g) => g.id === selectedGenre)?.name || 'Select genres'
-      : 'Select genres'
+      ? genres.find((g) => g.id === selectedGenre)?.name || 'All Genres'
+      : 'All Genres'
+  const currentYearLabel = selectedYear !== null ? String(selectedYear) : 'All Years'
+
+  const toggleDropdown = (name: 'type' | 'industry' | 'language' | 'genre' | 'year') => {
+    setOpenDropdown((prev) => (prev === name ? null : name))
+  }
 
   return (
     <div className="w-full">
@@ -408,41 +538,53 @@ export default function MediaFilterCatalog({
         </div>
       )}
 
-      {/* ─── Top Filter Controls (Matching Reference Image) ─── */}
-      <div className="flex flex-col items-center justify-center mb-6 sm:mb-10 select-none px-4 sm:px-8 md:px-12">
-        <div className="flex flex-row items-stretch gap-2.5 sm:gap-4 w-full max-w-xl">
+      {/* ─── Top Filter Controls ─── */}
+      <div
+        ref={filtersRef}
+        className="flex flex-col items-center justify-center mb-6 sm:mb-10 select-none px-4 sm:px-8 md:px-12"
+      >
+        <div
+          className={`grid gap-2.5 sm:gap-3 w-full ${
+            isAnime
+              ? 'grid-cols-2 sm:grid-cols-3 max-w-2xl'
+              : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 max-w-5xl'
+          }`}
+        >
           {/* Type Dropdown */}
-          <div ref={typeDropdownRef} className="relative flex-1 min-w-0">
+          <div className="relative min-w-0">
             <span className="block text-[11px] sm:text-xs text-neutral-400 font-medium mb-1 sm:mb-1.5 pl-0.5">
               Type
             </span>
             <button
-              onClick={() => {
-                setTypeDropdownOpen(!typeDropdownOpen)
-                setGenreDropdownOpen(false)
-              }}
-              className="w-full h-10 sm:h-11 px-3 sm:px-4 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
+              type="button"
+              onClick={() => toggleDropdown('type')}
+              className="w-full h-10 sm:h-11 px-3 sm:px-3.5 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
             >
               <span className="truncate">{currentTypeLabel}</span>
               <ChevronDown
-                className={`w-4 h-4 text-neutral-400 shrink-0 ml-1.5 sm:ml-2 transition-transform duration-200 ${typeDropdownOpen ? 'rotate-180' : ''
-                  }`}
+                className={`w-4 h-4 text-neutral-400 shrink-0 ml-1.5 transition-transform duration-200 ${
+                  openDropdown === 'type' ? 'rotate-180' : ''
+                }`}
               />
             </button>
 
-            {typeDropdownOpen && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 sm:mt-2 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-60 overflow-y-auto">
+            {openDropdown === 'type' && (
+              <div className="absolute left-0 right-0 top-full mt-1.5 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-60 overflow-y-auto">
                 {typeOptions.map((option) => (
                   <button
                     key={option.id}
+                    type="button"
                     onClick={() => {
-                      setSelectedType(option.id)
-                      setTypeDropdownOpen(false)
+                      updateFilterParams({
+                        type: option.id === defaultType ? null : option.id,
+                      })
+                      setOpenDropdown(null)
                     }}
-                    className={`w-full text-left px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors cursor-pointer ${selectedType === option.id
-                      ? 'bg-red-600/20 text-white font-semibold'
-                      : 'text-neutral-300 hover:text-white hover:bg-white/5'
-                      }`}
+                    className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                      selectedType === option.id
+                        ? 'bg-red-600/20 text-white font-semibold'
+                        : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                    }`}
                   >
                     {option.label}
                   </button>
@@ -451,57 +593,225 @@ export default function MediaFilterCatalog({
             )}
           </div>
 
+          {/* Industry Dropdown (Hollywood / Bollywood / etc.) */}
+          {!isAnime && (
+            <div className="relative min-w-0">
+              <span className="block text-[11px] sm:text-xs text-neutral-400 font-medium mb-1 sm:mb-1.5 pl-0.5">
+                Industry
+              </span>
+              <button
+                type="button"
+                onClick={() => toggleDropdown('industry')}
+                className="w-full h-10 sm:h-11 px-3 sm:px-3.5 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
+              >
+                <span
+                  className={`truncate ${
+                    selectedIndustry !== 'all' ? 'text-white font-medium' : 'text-neutral-300'
+                  }`}
+                >
+                  {currentIndustryLabel}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 shrink-0 ml-1.5 transition-transform duration-200 ${
+                    openDropdown === 'industry' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {openDropdown === 'industry' && (
+                <div className="absolute left-0 right-0 top-full mt-1.5 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-60 overflow-y-auto">
+                  {INDUSTRY_OPTIONS.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => handleSelectIndustry(option.id)}
+                      className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                        selectedIndustry === option.id
+                          ? 'bg-red-600/20 text-white font-semibold'
+                          : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Language / Audio Dropdown */}
+          {!isAnime && (
+            <div className="relative min-w-0">
+              <span className="block text-[11px] sm:text-xs text-neutral-400 font-medium mb-1 sm:mb-1.5 pl-0.5">
+                Language
+              </span>
+              <button
+                type="button"
+                onClick={() => toggleDropdown('language')}
+                className="w-full h-10 sm:h-11 px-3 sm:px-3.5 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
+              >
+                <span
+                  className={`truncate ${
+                    selectedLanguage !== null ? 'text-white font-medium' : 'text-neutral-300'
+                  }`}
+                >
+                  {currentLanguageLabel}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 shrink-0 ml-1.5 transition-transform duration-200 ${
+                    openDropdown === 'language' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {openDropdown === 'language' && (
+                <div className="absolute left-0 right-0 top-full mt-1.5 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-64 overflow-y-auto">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectLanguage(null)}
+                    className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                      selectedLanguage === null
+                        ? 'bg-red-600/20 text-white font-semibold'
+                        : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                    }`}
+                  >
+                    All Languages
+                  </button>
+                  {LANGUAGE_OPTIONS.map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      onClick={() => handleSelectLanguage(lang.code)}
+                      className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                        selectedLanguage === lang.code
+                          ? 'bg-red-600/20 text-white font-semibold'
+                          : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      {lang.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Genres Dropdown */}
-          <div ref={genreDropdownRef} className="relative flex-1 min-w-0">
+          <div className="relative min-w-0">
             <span className="block text-[11px] sm:text-xs text-neutral-400 font-medium mb-1 sm:mb-1.5 pl-0.5">
               Genres
             </span>
             <button
-              onClick={() => {
-                setGenreDropdownOpen(!genreDropdownOpen)
-                setTypeDropdownOpen(false)
-              }}
-              className="w-full h-10 sm:h-11 px-3 sm:px-4 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
+              type="button"
+              onClick={() => toggleDropdown('genre')}
+              className="w-full h-10 sm:h-11 px-3 sm:px-3.5 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
             >
               <span
-                className={`truncate ${selectedGenre !== null ? 'text-white font-medium' : 'text-neutral-300'
-                  }`}
+                className={`truncate ${
+                  selectedGenre !== null ? 'text-white font-medium' : 'text-neutral-300'
+                }`}
               >
                 {currentGenreLabel}
               </span>
               <ChevronDown
-                className={`w-4 h-4 text-neutral-400 shrink-0 ml-1.5 sm:ml-2 transition-transform duration-200 ${genreDropdownOpen ? 'rotate-180' : ''
-                  }`}
+                className={`w-4 h-4 text-neutral-400 shrink-0 ml-1.5 transition-transform duration-200 ${
+                  openDropdown === 'genre' ? 'rotate-180' : ''
+                }`}
               />
             </button>
 
-            {genreDropdownOpen && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 sm:mt-2 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-56 sm:max-h-64 overflow-y-auto">
+            {openDropdown === 'genre' && (
+              <div className="absolute left-0 right-0 top-full mt-1.5 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-64 overflow-y-auto">
                 <button
+                  type="button"
                   onClick={() => {
-                    setSelectedGenre(null)
-                    setGenreDropdownOpen(false)
+                    updateFilterParams({ genre: null })
+                    setOpenDropdown(null)
                   }}
-                  className={`w-full text-left px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors cursor-pointer ${selectedGenre === null
-                    ? 'bg-red-600/20 text-white font-semibold'
-                    : 'text-neutral-300 hover:text-white hover:bg-white/5'
-                    }`}
+                  className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                    selectedGenre === null
+                      ? 'bg-red-600/20 text-white font-semibold'
+                      : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                  }`}
                 >
                   All Genres
                 </button>
                 {genres.map((genre) => (
                   <button
                     key={genre.id}
+                    type="button"
                     onClick={() => {
-                      setSelectedGenre(genre.id)
-                      setGenreDropdownOpen(false)
+                      updateFilterParams({ genre: String(genre.id) })
+                      setOpenDropdown(null)
                     }}
-                    className={`w-full text-left px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors cursor-pointer ${selectedGenre === genre.id
-                      ? 'bg-red-600/20 text-white font-semibold'
-                      : 'text-neutral-300 hover:text-white hover:bg-white/5'
-                      }`}
+                    className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                      selectedGenre === genre.id
+                        ? 'bg-red-600/20 text-white font-semibold'
+                        : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                    }`}
                   >
                     {genre.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* By Year Dropdown */}
+          <div className="relative min-w-0 col-span-2 sm:col-span-1">
+            <span className="block text-[11px] sm:text-xs text-neutral-400 font-medium mb-1 sm:mb-1.5 pl-0.5">
+              By Year
+            </span>
+            <button
+              type="button"
+              onClick={() => toggleDropdown('year')}
+              className="w-full h-10 sm:h-11 px-3 sm:px-3.5 rounded-lg bg-[#202020] hover:bg-[#252525] border border-white/10 hover:border-white/20 text-white text-xs sm:text-sm flex items-center justify-between transition-colors cursor-pointer focus:outline-none"
+            >
+              <span
+                className={`truncate ${
+                  selectedYear !== null ? 'text-white font-medium' : 'text-neutral-300'
+                }`}
+              >
+                {currentYearLabel}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-neutral-400 shrink-0 ml-1.5 transition-transform duration-200 ${
+                  openDropdown === 'year' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {openDropdown === 'year' && (
+              <div className="absolute left-0 right-0 top-full mt-1.5 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-2xl py-1.5 z-50 max-h-64 overflow-y-auto">
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateFilterParams({ year: null })
+                    setOpenDropdown(null)
+                  }}
+                  className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                    selectedYear === null
+                      ? 'bg-red-600/20 text-white font-semibold'
+                      : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  All Years
+                </button>
+                {yearOptions.map((year) => (
+                  <button
+                    key={year}
+                    type="button"
+                    onClick={() => {
+                      updateFilterParams({ year: String(year) })
+                      setOpenDropdown(null)
+                    }}
+                    className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                      selectedYear === year
+                        ? 'bg-red-600/20 text-white font-semibold'
+                        : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                    }`}
+                  >
+                    {year}
                   </button>
                 ))}
               </div>
@@ -510,8 +820,9 @@ export default function MediaFilterCatalog({
         </div>
 
         {/* Reset Filters Button */}
-        <div className="mt-3 sm:mt-3.5">
+        <div className="mt-3.5">
           <button
+            type="button"
             onClick={handleResetFilters}
             className="px-4 py-1.5 rounded-md bg-[#2b2b2b] hover:bg-[#363636] active:bg-[#222222] text-xs font-medium text-white/80 hover:text-white border border-white/5 transition-all cursor-pointer shadow-sm"
           >
@@ -559,6 +870,7 @@ export default function MediaFilterCatalog({
                 key={item.id}
                 item={item}
                 mediaType={mediaType}
+                isAnime={isAnime}
                 onHover={handleCardHover}
                 onLeave={handleCardLeave}
               />
@@ -592,6 +904,7 @@ export default function MediaFilterCatalog({
         <ExpandedPreviewCard
           item={activePreview.item}
           mediaType={mediaType}
+          isAnime={isAnime}
           targetRect={activePreview.rect}
           isTouch={isTouchDevice}
           onMouseEnter={handlePreviewEnter}

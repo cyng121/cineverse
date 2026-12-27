@@ -50,6 +50,7 @@ export const router = createBrowserRouter([
       { path: 'tv', element: <SuspenseWrapper><TVShowsPage /></SuspenseWrapper> },
       { path: 'tv/:id', element: <SuspenseWrapper><TVDetailsPage /></SuspenseWrapper> },
       { path: 'anime', element: <SuspenseWrapper><AnimePage /></SuspenseWrapper> },
+      { path: 'anime/:id', element: <SuspenseWrapper><TVDetailsPage isAnimeRoute /></SuspenseWrapper> },
       { path: 'trending', element: <SuspenseWrapper><TrendingPage /></SuspenseWrapper> },
       { path: 'search', element: <SuspenseWrapper><SearchPage /></SuspenseWrapper> },
       { path: 'watch/:type/:id', element: <SuspenseWrapper><WatchPage /></SuspenseWrapper> },

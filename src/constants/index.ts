@@ -64,3 +64,56 @@ export const STREAM_PROVIDERS = [
   { id: 'vidbolt', name: 'VidBolt', baseUrl: 'https://vidbolt.pro' },
   { id: 'vidyst', name: 'Vidy', baseUrl: 'https://www.vidy.st' },
 ] as const
+
+/** Industry / region filter presets mapped to TMDB origin country & original language */
+export const INDUSTRY_OPTIONS = [
+  { id: 'all', label: 'All Industries' },
+  { id: 'hollywood', label: 'Hollywood', country: 'US', language: 'en' },
+  { id: 'bollywood', label: 'Bollywood', country: 'IN', language: 'hi' },
+  { id: 'korean', label: 'Korean', country: 'KR', language: 'ko' },
+  { id: 'japanese', label: 'Japanese', country: 'JP', language: 'ja' },
+  { id: 'british', label: 'British', country: 'GB', language: 'en' },
+] as const
+
+export type IndustryFilterId = (typeof INDUSTRY_OPTIONS)[number]['id']
+
+/** Language filter options using TMDB ISO 639-1 original language codes */
+export const LANGUAGE_OPTIONS = [
+  { code: 'hi', label: 'Hindi' },
+  { code: 'en', label: 'English' },
+  { code: 'ta', label: 'Tamil' },
+  { code: 'te', label: 'Telugu' },
+  { code: 'ml', label: 'Malayalam' },
+  { code: 'kn', label: 'Kannada' },
+  { code: 'pa', label: 'Punjabi' },
+  { code: 'bn', label: 'Bengali' },
+  { code: 'mr', label: 'Marathi' },
+  { code: 'ko', label: 'Korean' },
+  { code: 'ja', label: 'Japanese' },
+  { code: 'es', label: 'Spanish' },
+  { code: 'fr', label: 'French' },
+  { code: 'de', label: 'German' },
+  { code: 'zh', label: 'Chinese' },
+] as const
+
+const LANGUAGE_NAME_MAP: Record<string, string> = Object.fromEntries(
+  LANGUAGE_OPTIONS.map((lang) => [lang.code, lang.label]),
+)
+
+/** Resolve an ISO 639-1 language code to a readable display name. */
+export function getLanguageLabel(code?: string | null): string | null {
+  if (!code) return null
+  const normalized = code.toLowerCase()
+  return LANGUAGE_NAME_MAP[normalized] || normalized.toUpperCase()
+}
+
+/** Generate descending list of release/air years (next year down to 1970). */
+export function getAvailableYears(minYear = 1970): number[] {
+  const maxYear = new Date().getFullYear() + 1
+  const years: number[] = []
+  for (let year = maxYear; year >= minYear; year--) {
+    years.push(year)
+  }
+  return years
+}
+

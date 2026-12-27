@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, type TouchEvent } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Play, Info, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -16,6 +16,8 @@ interface HeroSectionProps {
 export default function HeroSection({ movies, items, mediaType }: HeroSectionProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [logos, setLogos] = useState<Record<number, string | null>>({})
+  const touchStartXRef = useRef<number | null>(null)
+  const touchStartYRef = useRef<number | null>(null)
   const list = items || movies || []
   const featured = list.slice(0, 6)
   const current = featured[currentIndex]
@@ -59,8 +61,38 @@ export default function HeroSection({ movies, items, mediaType }: HeroSectionPro
   const playUrl = `/watch/${itemMediaType}/${current.id}`
   const detailsUrl = itemMediaType === 'movie' ? `/movies/${current.id}` : `/tv/${current.id}`
 
+  const goPrev = () =>
+    setCurrentIndex((prev) => (prev - 1 + featured.length) % featured.length)
+  const goNext = () => setCurrentIndex((prev) => (prev + 1) % featured.length)
+
+  const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
+    const touch = e.touches[0]
+    touchStartXRef.current = touch.clientX
+    touchStartYRef.current = touch.clientY
+  }
+
+  const handleTouchEnd = (e: TouchEvent<HTMLElement>) => {
+    if (featured.length <= 1 || touchStartXRef.current === null || touchStartYRef.current === null) {
+      return
+    }
+    const touch = e.changedTouches[0]
+    const dx = touch.clientX - touchStartXRef.current
+    const dy = touch.clientY - touchStartYRef.current
+    touchStartXRef.current = null
+    touchStartYRef.current = null
+
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) goNext()
+      else goPrev()
+    }
+  }
+
   return (
-    <section className="relative w-full h-[85vh] sm:h-screen min-h-[500px] sm:min-h-[640px] overflow-hidden select-none">
+    <section
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative w-full h-[85vh] sm:h-screen min-h-[500px] sm:min-h-[640px] overflow-hidden select-none touch-pan-y"
+    >
       {/* Full-Screen Billboard Backdrop */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -147,24 +179,43 @@ export default function HeroSection({ movies, items, mediaType }: HeroSectionPro
         </div>
       </div>
 
-      {/* ─── Subtle Circular Translucent Navigation Controls (Centered Vertically on Carousel Sides) ─── */}
+      {/* ─── Subtle Desktop Chevron Controls (Hidden on Mobile — Touch Swipe Enabled) ─── */}
       {featured.length > 1 && (
         <>
           <button
-            onClick={() => setCurrentIndex((prev) => (prev - 1 + featured.length) % featured.length)}
-            className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/15 text-white/80 hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer shadow-2xl"
+            type="button"
+            onClick={goPrev}
+            className="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 p-2 text-white/60 hover:text-white items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
             aria-label="Previous slide"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-8 h-8 lg:w-9 lg:h-9 stroke-[1.75]" />
           </button>
           <button
-            onClick={() => setCurrentIndex((prev) => (prev + 1) % featured.length)}
-            className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/15 text-white/80 hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer shadow-2xl"
+            type="button"
+            onClick={goNext}
+            className="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 p-2 text-white/60 hover:text-white items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
             aria-label="Next slide"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-8 h-8 lg:w-9 lg:h-9 stroke-[1.75]" />
           </button>
         </>
+      )}
+
+      {/* Subtle mobile slide indicator dots */}
+      {featured.length > 1 && (
+        <div className="md:hidden absolute bottom-12 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5">
+          {featured.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setCurrentIndex(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
+                idx === currentIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/35'
+              }`}
+            />
+          ))}
+        </div>
       )}
     </section>
   )

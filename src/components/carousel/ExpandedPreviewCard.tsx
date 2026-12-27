@@ -25,6 +25,7 @@ export type MediaItem = Movie | TVShow
 interface ExpandedPreviewCardProps {
   item: MediaItem
   mediaType: 'movie' | 'tv'
+  isAnime?: boolean
   targetRect: DOMRect | null
   isTouch: boolean
   onMouseEnter: () => void
@@ -39,6 +40,7 @@ function isMovie(item: MediaItem): item is Movie {
 export default function ExpandedPreviewCard({
   item,
   mediaType,
+  isAnime = false,
   targetRect,
   isTouch,
   onMouseEnter,
@@ -83,7 +85,7 @@ export default function ExpandedPreviewCard({
   const date = isMovie(item) ? item.release_date : item.first_air_date
   const year = date ? new Date(date).getFullYear() : null
   const matchRate = Math.round((item.vote_average / 10) * 100)
-  const detailPath = mediaType === 'movie' ? `/movies/${item.id}` : `/tv/${item.id}`
+  const detailPath = mediaType === 'movie' ? `/movies/${item.id}` : isAnime ? `/anime/${item.id}` : `/tv/${item.id}`
   const watchPath = `/watch/${mediaType}/${item.id}`
 
   const genreNames = (item.genre_ids || [])

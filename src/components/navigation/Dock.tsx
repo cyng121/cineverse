@@ -34,8 +34,14 @@ export default function Dock() {
   const location = useLocation()
   const { isChristmas } = useChristmasTheme()
 
+  const activeDockPath =
+    DOCK_ITEMS.find(({ path }) =>
+      path === '/' ? location.pathname === '/' : location.pathname.startsWith(path),
+    )?.path ?? null
+
   return (
-    <nav
+    <motion.nav
+      layoutRoot
       className={`
         lg:hidden fixed bottom-0 left-0 right-0 z-50
         bg-[#0a0a0a]/90 backdrop-blur-2xl
@@ -65,6 +71,7 @@ export default function Dock() {
               {isActive && (
                 <motion.div
                   layoutId="dockActiveIndicator"
+                  layoutDependency={activeDockPath}
                   className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] rounded-b-full bg-gradient-to-r from-[#E50914] to-[#3B82F6]"
                   transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                 />
@@ -102,6 +109,6 @@ export default function Dock() {
           )
         })}
       </div>
-    </nav>
+    </motion.nav>
   )
 }
