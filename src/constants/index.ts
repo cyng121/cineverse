@@ -7,7 +7,7 @@ export const IMAGE_SIZES = {
   posterSmall: 'w185',
   poster: 'w342',
   posterLarge: 'w500',
-  backdrop: 'w1280',
+  backdrop: 'original',
   backdropOriginal: 'original',
   profile: 'w185',
   profileLarge: 'h632',

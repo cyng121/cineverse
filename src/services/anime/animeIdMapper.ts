@@ -464,3 +464,90 @@ export async function resolveAnimeIds(
   negativeCache.add(cacheKey)
   return null
 }
+
+export interface AniListAiringInfo {
+  status: string | null
+  season: string | null
+  seasonYear: number | null
+  episodes: number | null
+  nextAiringEpisode: {
+    episode: number
+    airingAt: number
+    timeUntilAiring: number
+  } | null
+}
+
+const AIRING_CACHE_TTL_MS = 10 * 60 * 1000
+const airingCache = new Map<string, { data: AniListAiringInfo | null; expiresAt: number }>()
+
+/** Format remaining seconds into a compact countdown string (e.g. "2d 5h", "4h 12m"). */
+export function formatCountdown(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 60) return 'Airing soon'
+  const days = Math.floor(seconds / 86400)
+  const hours = Math.floor((seconds % 86400) / 3600)
+  const mins = Math.floor((seconds % 3600) / 60)
+
+  if (days > 0) return hours > 0 ? `${days}d ${hours}h` : `${days}d`
+  if (hours > 0) return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`
+  return `${mins}m`
+}
+
+/**
+ * Fetch live anime airing schedule & next-episode countdown from AniList GraphQL.
+ * Uses a 10-minute in-memory cache and fails silently so UI falls back to TMDB dates.
+ */
+export async function fetchAniListAiringInfo(
+  mapping: MappedAnimeIds,
+  signal?: AbortSignal,
+): Promise<AniListAiringInfo | null> {
+  const key = `${mapping.source}:${mapping.id}`
+  const cached = airingCache.get(key)
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.data
+  }
+
+  const variableDecl = mapping.anilistId ? '$id: Int' : '$idMal: Int'
+  const mediaArg = mapping.anilistId ? 'id: $id' : 'idMal: $idMal'
+  const variables = mapping.anilistId ? { id: mapping.anilistId } : { idMal: mapping.id }
+
+  const query = `
+    query (${variableDecl}) {
+      Media(${mediaArg}, type: ANIME) {
+        status
+        season
+        seasonYear
+        episodes
+        nextAiringEpisode {
+          episode
+          airingAt
+          timeUntilAiring
+        }
+      }
+    }
+  `
+
+  try {
+    const res = await fetch('https://graphql.anilist.co', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({ query, variables }),
+      signal,
+    })
+    if (!res.ok) return null
+
+    const json = (await res.json()) as {
+      data?: { Media?: AniListAiringInfo | null }
+    }
+    const info = json.data?.Media ?? null
+    airingCache.set(key, {
+      data: info,
+      expiresAt: Date.now() + AIRING_CACHE_TTL_MS,
+    })
+    return info
+  } catch {
+    return null
+  }
+}

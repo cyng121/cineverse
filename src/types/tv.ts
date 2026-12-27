@@ -36,6 +36,8 @@ export interface TVShowDetails extends TVShow {
   similar?: PaginatedResponse<TVShow>
   recommendations?: PaginatedResponse<TVShow>
   last_air_date?: string
+  next_episode_to_air?: Episode | null
+  last_episode_to_air?: Episode | null
   networks?: { id: number; name: string; logo_path: string | null }[]
   images?: TMDBImagesResponse
 }

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { LayoutGrid, CalendarClock, Ticket, TrendingUp } from 'lucide-react'
+import { LayoutGrid, CalendarClock, Ticket, TrendingUp, Flame } from 'lucide-react'
 import ContentRow from '@/components/carousel/ContentRow'
 import { ContentRowSkeleton } from '@/components/feedback/Skeletons'
 import {
@@ -12,12 +12,19 @@ import {
   getTrendingTVShows,
   getAiringTodayTVShows,
 } from '@/services/tv/tvService'
+import {
+  getAiringThisWeekAnime,
+  getNewReleasingAnime,
+  getUpcomingAnime,
+  getUpcomingAnimeMovies,
+} from '@/services/anime/animeService'
 import { useSEO } from '@/hooks/useSEO'
 import type { Movie } from '@/types/movie'
 import type { TVShow } from '@/types/tv'
 
 const FILTER_TABS = [
   { id: 'all', label: 'All', icon: LayoutGrid },
+  { id: 'anime', label: 'Anime', icon: Flame },
   { id: 'upcoming', label: 'Upcoming', icon: CalendarClock },
   { id: 'now_playing', label: 'In Theaters', icon: Ticket },
   { id: 'trending_today', label: 'Trending', icon: TrendingUp },
@@ -29,6 +36,10 @@ interface TrendingData {
   upcomingMovies: Movie[]
   nowPlayingMovies: Movie[]
   airingTodayTV: TVShow[]
+  airingThisWeekAnime: TVShow[]
+  newReleasingAnime: TVShow[]
+  upcomingAnime: TVShow[]
+  upcomingAnimeMovies: Movie[]
 }
 
 export default function TrendingPage() {
@@ -65,12 +76,20 @@ export default function TrendingPage() {
           upcomingRes,
           nowPlayingRes,
           airingTodayRes,
+          airingAnimeRes,
+          newAnimeRes,
+          upcomingAnimeRes,
+          upcomingAnimeMoviesRes,
         ] = await Promise.all([
           getTrendingMovies('day'),
           getTrendingTVShows('day'),
           getUpcomingMovies(),
           getNowPlayingMovies(),
           getAiringTodayTVShows(),
+          getAiringThisWeekAnime(),
+          getNewReleasingAnime(),
+          getUpcomingAnime(),
+          getUpcomingAnimeMovies(),
         ])
 
         if (!cancelled) {
@@ -80,6 +99,10 @@ export default function TrendingPage() {
             upcomingMovies: upcomingRes.results,
             nowPlayingMovies: nowPlayingRes.results,
             airingTodayTV: airingTodayRes.results,
+            airingThisWeekAnime: airingAnimeRes.results,
+            newReleasingAnime: newAnimeRes.results,
+            upcomingAnime: upcomingAnimeRes.results,
+            upcomingAnimeMovies: upcomingAnimeMoviesRes.results,
           })
         }
       } catch (err) {
@@ -168,6 +191,43 @@ export default function TrendingPage() {
 
       {/* ─── Content Rows: Matching Reference Layout with 'See All >' ─── */}
       <div className="relative z-10 flex flex-col gap-10 sm:gap-14 md:gap-16">
+        {activeTab === 'anime' && (
+          <>
+            {data.airingThisWeekAnime.length > 0 && (
+              <ContentRow
+                title="Airing This Week"
+                items={data.airingThisWeekAnime}
+                mediaType="tv"
+                isAnime={true}
+              />
+            )}
+            {data.newReleasingAnime.length > 0 && (
+              <ContentRow
+                title="New Releasing Anime"
+                items={data.newReleasingAnime}
+                mediaType="tv"
+                isAnime={true}
+              />
+            )}
+            {data.upcomingAnime.length > 0 && (
+              <ContentRow
+                title="Upcoming Anime Series"
+                items={data.upcomingAnime}
+                mediaType="tv"
+                isAnime={true}
+              />
+            )}
+            {data.upcomingAnimeMovies.length > 0 && (
+              <ContentRow
+                title="Upcoming Anime Movies"
+                items={data.upcomingAnimeMovies}
+                mediaType="movie"
+                isAnime={true}
+              />
+            )}
+          </>
+        )}
+
         {activeTab === 'upcoming' && (
           <>
             <ContentRow
@@ -175,6 +235,14 @@ export default function TrendingPage() {
               items={data.upcomingMovies}
               mediaType="movie"
             />
+            {data.upcomingAnime.length > 0 && (
+              <ContentRow
+                title="Upcoming Anime Series"
+                items={data.upcomingAnime}
+                mediaType="tv"
+                isAnime={true}
+              />
+            )}
             <ContentRow
               title="In Cinemas Now"
               items={data.nowPlayingMovies}
@@ -225,6 +293,14 @@ export default function TrendingPage() {
               items={data.trendingTVDay}
               mediaType="tv"
             />
+            {data.airingThisWeekAnime.length > 0 && (
+              <ContentRow
+                title="Anime Airing This Week"
+                items={data.airingThisWeekAnime}
+                mediaType="tv"
+                isAnime={true}
+              />
+            )}
             <ContentRow
               title="Worth The Wait — Upcoming Releases"
               items={data.upcomingMovies}

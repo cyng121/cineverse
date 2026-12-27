@@ -7,13 +7,25 @@ import {
   Bookmark,
   Play,
   Clapperboard,
-  Sparkles,
+  Check,
   ChevronRight,
   Languages,
+  CalendarClock,
 } from 'lucide-react'
 import { tmdbBackdrop, tmdbImage } from '@/services/api/client'
 import { getLanguageLabel } from '@/constants'
-import { getMediaLogo } from '@/services/api/logoService'
+import {
+  getMediaLogo,
+  selectBestBackdropPath,
+  selectBestLogoPath,
+} from '@/services/api/logoService'
+import {
+  isAnimeMetadata,
+  resolveAnimeIds,
+  fetchAniListAiringInfo,
+  formatCountdown,
+  type AniListAiringInfo,
+} from '@/services/anime/animeIdMapper'
 import {
   isInWatchlist,
   toggleWatchlist,
@@ -43,18 +55,66 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
 
   const title = movie?.title || tv?.name || ''
   const releaseDate = movie?.release_date || tv?.first_air_date
+  const isAnimeTitle = isAnime || isAnimeMetadata(data)
 
-  // TMDB Clear Logo Art (official transparent title logo PNG)
-  const [logoUrl, setLogoUrl] = useState<string | null>(null)
+  // Live anime airing schedule (AniList GraphQL, silent fallback to TMDB)
+  const [nowMs] = useState(() => Date.now())
+  const [airingEntry, setAiringEntry] = useState<{
+    key: string
+    info: AniListAiringInfo | null
+  } | null>(null)
+  const airingKey = `${mediaType}:${data.id}`
+  const airingInfo = airingEntry?.key === airingKey ? airingEntry.info : null
+
   useEffect(() => {
+    if (!isAnimeTitle || !data.id) return
+    const controller = new AbortController()
+    const year = releaseDate ? parseInt(releaseDate.slice(0, 4), 10) : undefined
+
+    resolveAnimeIds(
+      {
+        tmdbId: data.id,
+        mediaType,
+        title,
+        originalTitle: movie?.original_title || tv?.original_name,
+        season: 1,
+        year: year && !isNaN(year) ? year : undefined,
+      },
+      controller.signal,
+    )
+      .then((mapping) => {
+        if (!mapping || controller.signal.aborted) return null
+        return fetchAniListAiringInfo(mapping, controller.signal)
+      })
+      .then((info) => {
+        if (!controller.signal.aborted && info) {
+          setAiringEntry({ key: airingKey, info })
+        }
+      })
+      .catch(() => {
+        // silent fallback to TMDB date fields
+      })
+
+    return () => controller.abort()
+  }, [isAnimeTitle, data.id, mediaType, title, movie, tv, releaseDate, airingKey])
+
+  // TMDB Clear Logo Art (original-resolution transparent title PNG)
+  const inlineLogoPath = selectBestLogoPath(data.images?.logos, 'en')
+  const inlineLogoUrl = inlineLogoPath ? tmdbImage(inlineLogoPath, 'original') : null
+  const [fetchedLogo, setFetchedLogo] = useState<{ key: string; url: string | null } | null>(null)
+  const logoKey = `${mediaType}:${data.id}`
+  const logoUrl = inlineLogoUrl ?? (fetchedLogo?.key === logoKey ? fetchedLogo.url : null)
+
+  useEffect(() => {
+    if (inlineLogoUrl) return
     let active = true
     getMediaLogo(mediaType, data.id, 'en').then((url) => {
-      if (active) setLogoUrl(url)
+      if (active) setFetchedLogo({ key: logoKey, url })
     })
     return () => {
       active = false
     }
-  }, [mediaType, data.id])
+  }, [inlineLogoUrl, mediaType, data.id, logoKey])
 
   // Watchlist state & reactive subscription
   const [inList, setInList] = useState(() => isInWatchlist(data.id, mediaType))
@@ -281,7 +341,8 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
   }
 
   const watchUrl = `/watch/${mediaType}/${data.id}`
-  const backdropUrl = data.backdrop_path ? tmdbBackdrop(data.backdrop_path, 'original') : null
+  const bestBackdropPath = selectBestBackdropPath(data.images?.backdrops, data.backdrop_path)
+  const backdropUrl = bestBackdropPath ? tmdbBackdrop(bestBackdropPath, 'original') : null
 
   return (
     <div className="min-h-screen bg-[#141414] text-white overflow-x-hidden selection:bg-[#0070F3] selection:text-white">
@@ -289,13 +350,13 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
       <AnimatePresence>
         {toastMessage && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-8 right-8 z-50 px-4 py-2.5 rounded-xl bg-[#0070F3] text-white font-medium text-xs sm:text-sm shadow-2xl flex items-center gap-2 border border-blue-400/30"
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="fixed bottom-6 left-4 sm:left-6 z-50 px-3.5 py-2 rounded-lg bg-[#1c1c1c]/95 text-white/95 font-medium text-xs sm:text-[13px] shadow-xl flex items-center gap-2 border border-white/10 backdrop-blur-md pointer-events-none"
           >
-            <Sparkles className="w-4 h-4 text-blue-200" />
+            <Check className="w-3.5 h-3.5 text-white/80 shrink-0" />
             <span>{toastMessage}</span>
           </motion.div>
         )}
@@ -357,6 +418,8 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
             loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
         )}
 
@@ -443,6 +506,47 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
                       </span>
                     </span>
                   )}
+                </div>
+              )
+            })()}
+
+            {/* Subtle anime airing schedule / next episode line (AniList + TMDB fallback) */}
+            {isAnimeTitle && (() => {
+              const nextAni = airingInfo?.nextAiringEpisode
+              const nextTmdb = tv?.next_episode_to_air
+
+              let scheduleText: string | null = null
+              if (nextAni && nextAni.timeUntilAiring > 0) {
+                const airDate = new Date(nextAni.airingAt * 1000).toLocaleString(undefined, {
+                  weekday: 'short',
+                  month: 'short',
+                  day: 'numeric',
+                  hour: 'numeric',
+                  minute: '2-digit',
+                })
+                scheduleText = `Episode ${nextAni.episode} airs in ${formatCountdown(nextAni.timeUntilAiring)} · ${airDate}`
+              } else if (nextTmdb?.air_date) {
+                const formatted = new Date(`${nextTmdb.air_date}T00:00:00`).toLocaleDateString(
+                  undefined,
+                  { month: 'short', day: 'numeric', year: 'numeric' },
+                )
+                scheduleText = `S${nextTmdb.season_number} E${nextTmdb.episode_number} airs ${formatted}`
+              } else if (
+                releaseDate &&
+                new Date(`${releaseDate}T00:00:00`).getTime() > nowMs
+              ) {
+                const formatted = new Date(`${releaseDate}T00:00:00`).toLocaleDateString(
+                  undefined,
+                  { month: 'short', day: 'numeric', year: 'numeric' },
+                )
+                scheduleText = `Premieres ${formatted}`
+              }
+
+              if (!scheduleText) return null
+              return (
+                <div className="inline-flex items-center gap-1.5 pt-1 text-xs text-white/75">
+                  <CalendarClock className="w-3.5 h-3.5 text-white/50 shrink-0" />
+                  <span>{scheduleText}</span>
                 </div>
               )
             })()}

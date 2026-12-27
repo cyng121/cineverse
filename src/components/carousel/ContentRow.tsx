@@ -10,13 +10,19 @@ interface ContentRowProps {
   title: string
   items: MediaItem[]
   mediaType: 'movie' | 'tv'
+  isAnime?: boolean
 }
 
 function isMovie(item: MediaItem): item is Movie {
   return 'title' in item
 }
 
-export default function ContentRow({ title, items, mediaType }: ContentRowProps) {
+export default function ContentRow({
+  title,
+  items,
+  mediaType,
+  isAnime = false,
+}: ContentRowProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
   const [canScrollRight, setCanScrollRight] = useState(true)
@@ -167,7 +173,7 @@ export default function ContentRow({ title, items, mediaType }: ContentRowProps)
     setActivePreview(nextPreview)
   }
 
-  const explorePath = mediaType === 'movie' ? '/movies' : '/tv'
+  const explorePath = isAnime ? '/anime' : mediaType === 'movie' ? '/movies' : '/tv'
 
   return (
     <section className="relative w-full group/row">
@@ -227,6 +233,7 @@ export default function ContentRow({ title, items, mediaType }: ContentRowProps)
               voteAverage={item.vote_average}
               releaseDate={isMovie(item) ? item.release_date : item.first_air_date}
               mediaType={mediaType}
+              isAnime={isAnime}
               item={item}
               onCardHover={handleCardHover}
               onCardLeave={handleCardLeave}
@@ -241,6 +248,7 @@ export default function ContentRow({ title, items, mediaType }: ContentRowProps)
         <ExpandedPreviewCard
           item={activePreview.item}
           mediaType={mediaType}
+          isAnime={isAnime}
           targetRect={activePreview.rect}
           isTouch={isTouchDevice}
           onMouseEnter={handlePreviewEnter}

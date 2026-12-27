@@ -5,6 +5,7 @@ import { getTVShowDetails } from '@/services/tv/tvService'
 import { DetailSkeleton } from '@/components/feedback/Skeletons'
 import MediaDetailView from '@/components/media/MediaDetailView'
 import { useSEO } from '@/hooks/useSEO'
+import { selectBestBackdropPath } from '@/services/api/logoService'
 import type { TVShowDetails } from '@/types/tv'
 
 interface TVDetailsPageProps {
@@ -22,10 +23,11 @@ export default function TVDetailsPage({ isAnimeRoute = false }: TVDetailsPagePro
   const creatorName = tvShow?.created_by?.[0]?.name
   const castList = tvShow?.credits?.cast?.slice(0, 5).map((c) => c.name) || []
   const showYear = tvShow?.first_air_date ? ` (${tvShow.first_air_date.slice(0, 4)})` : ''
-  const showImage = tvShow?.backdrop_path
-    ? `https://image.tmdb.org/t/p/w1280${tvShow.backdrop_path}`
+  const bestShowBackdrop = selectBestBackdropPath(tvShow?.images?.backdrops, tvShow?.backdrop_path)
+  const showImage = bestShowBackdrop
+    ? `https://image.tmdb.org/t/p/original${bestShowBackdrop}`
     : tvShow?.poster_path
-      ? `https://image.tmdb.org/t/p/w780${tvShow.poster_path}`
+      ? `https://image.tmdb.org/t/p/original${tvShow.poster_path}`
       : undefined
 
   const schemaJsonLd = tvShow

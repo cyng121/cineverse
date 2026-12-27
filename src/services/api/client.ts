@@ -33,16 +33,8 @@ export interface TMDBFetchOptions {
   cache?: RequestCache
 }
 
-let warnedFallback = false
-
-/** Fallback resolver when TMDB credentials are not provided or reject authorization */
 function resolveMockResponse<T>(endpoint: string, params: Record<string, string> = {}): T {
-  if (!warnedFallback) {
-    console.info(
-      '[AI Studio] No TMDB API credentials provided or request unauthorized — serving high-fidelity local catalog.',
-    )
-    warnedFallback = true
-  }
+  // Keep silent in production console when serving fallback catalog data
 
   // Season episodes: /tv/{id}/season/{season_number}
   const seasonMatch = endpoint.match(/^\/tv\/(\d+)\/season\/(\d+)$/)

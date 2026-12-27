@@ -5,6 +5,7 @@ import { getMovieDetails } from '@/services/movies/movieService'
 import { DetailSkeleton } from '@/components/feedback/Skeletons'
 import MediaDetailView from '@/components/media/MediaDetailView'
 import { useSEO } from '@/hooks/useSEO'
+import { selectBestBackdropPath } from '@/services/api/logoService'
 import type { MovieDetails } from '@/types/movie'
 
 export default function MovieDetailsPage() {
@@ -19,10 +20,11 @@ export default function MovieDetailsPage() {
   const director = movie?.credits?.crew?.find((c) => c.job === 'Director')
   const castList = movie?.credits?.cast?.slice(0, 5).map((c) => c.name) || []
   const movieYear = movie?.release_date ? ` (${movie.release_date.slice(0, 4)})` : ''
-  const movieImage = movie?.backdrop_path
-    ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
+  const bestMovieBackdrop = selectBestBackdropPath(movie?.images?.backdrops, movie?.backdrop_path)
+  const movieImage = bestMovieBackdrop
+    ? `https://image.tmdb.org/t/p/original${bestMovieBackdrop}`
     : movie?.poster_path
-      ? `https://image.tmdb.org/t/p/w780${movie.poster_path}`
+      ? `https://image.tmdb.org/t/p/original${movie.poster_path}`
       : undefined
 
   const schemaJsonLd = movie

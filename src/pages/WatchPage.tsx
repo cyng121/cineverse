@@ -1000,13 +1000,13 @@ export default function WatchPage() {
       <AnimatePresence>
         {toastMessage && (
           <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="fixed top-8 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#181818]/95 text-white font-medium text-xs sm:text-sm shadow-2xl flex items-center gap-2.5 border border-[#E50914]/50 backdrop-blur-md"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="fixed bottom-6 left-4 sm:left-6 z-50 px-3.5 py-2 rounded-lg bg-[#1c1c1c]/95 text-white/95 font-medium text-xs sm:text-[13px] shadow-xl flex items-center gap-2 border border-white/10 backdrop-blur-md pointer-events-none"
           >
-            <Check className="w-4 h-4 text-[#E50914] shrink-0" />
+            <Check className="w-3.5 h-3.5 text-white/80 shrink-0" />
             <span>{toastMessage}</span>
           </motion.div>
         )}

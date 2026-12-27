@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Play, Info, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { tmdbBackdrop } from '@/services/api/client'
-import { getBatchMediaLogos } from '@/services/api/logoService'
+import { getMediaBannerAssets } from '@/services/api/logoService'
 import type { Movie } from '@/types/movie'
 import type { TVShow } from '@/types/tv'
 
@@ -16,6 +16,7 @@ interface HeroSectionProps {
 export default function HeroSection({ movies, items, mediaType }: HeroSectionProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [logos, setLogos] = useState<Record<number, string | null>>({})
+  const [bestBackdrops, setBestBackdrops] = useState<Record<number, string | null>>({})
   const touchStartXRef = useRef<number | null>(null)
   const touchStartYRef = useRef<number | null>(null)
   const list = items || movies || []
@@ -25,21 +26,29 @@ export default function HeroSection({ movies, items, mediaType }: HeroSectionPro
   const itemMediaType: 'movie' | 'tv' =
     mediaType || (current && 'title' in current ? 'movie' : 'tv')
 
-  // Fetch TMDB clear logos (transparent title art) for featured hero items
+  // Fetch highest-quality TMDB clear logos & textless 4K/HD backdrops for featured hero items
   useEffect(() => {
     if (!featured.length) return
     let active = true
 
-    async function fetchLogos() {
-      const ids = featured.map((m) => m.id)
-      const targetType = mediaType || (featured[0] && 'title' in featured[0] ? 'movie' : 'tv')
-      const logoMap = await getBatchMediaLogos(targetType, ids, 'en')
+    async function fetchBannerAssets() {
+      const nextLogos: Record<number, string | null> = {}
+      const nextBackdrops: Record<number, string | null> = {}
+      await Promise.all(
+        featured.map(async (item) => {
+          const itemType = mediaType || ('title' in item ? 'movie' : 'tv')
+          const assets = await getMediaBannerAssets(itemType, item.id, 'en')
+          nextLogos[item.id] = assets.logo
+          nextBackdrops[item.id] = assets.backdrop
+        }),
+      )
       if (active) {
-        setLogos(logoMap)
+        setLogos(nextLogos)
+        setBestBackdrops(nextBackdrops)
       }
     }
 
-    fetchLogos()
+    fetchBannerAssets()
     return () => {
       active = false
     }
@@ -104,11 +113,12 @@ export default function HeroSection({ movies, items, mediaType }: HeroSectionPro
           className="absolute inset-0"
         >
           <img
-            src={tmdbBackdrop(current.backdrop_path)}
+            src={bestBackdrops[current.id] || tmdbBackdrop(current.backdrop_path, 'original')}
             alt={itemTitle}
             className="w-full h-full object-cover object-top sm:object-center"
             loading="eager"
             fetchPriority="high"
+            decoding="async"
             referrerPolicy="no-referrer"
           />
         </motion.div>
