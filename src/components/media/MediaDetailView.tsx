@@ -116,6 +116,12 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
     }
   }, [inlineLogoUrl, mediaType, data.id, logoKey])
 
+  // Expandable overview state (auto-resets per title without an effect)
+  const [expandedOverviewKey, setExpandedOverviewKey] = useState<string | null>(null)
+  const isOverviewExpanded = expandedOverviewKey === logoKey
+  const overviewText = data.overview || 'No description available for this title.'
+  const canExpandOverview = overviewText.length > 140
+
   // Watchlist state & reactive subscription
   const [inList, setInList] = useState(() => isInWatchlist(data.id, mediaType))
   useEffect(() => {
@@ -407,16 +413,15 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
         />
       )}
 
-      {/* ─── Hero Cinematic Billboard Banner (Seamless dissolution, ZERO partition lines) ─── */}
-      {/* ─── Hero Cinematic Billboard Banner (Proper framing, object-top, zero hard crop) ─── */}
-      <section className="relative w-full min-h-[540px] h-[75vh] max-h-[820px] pt-16 md:pt-[70px] select-none flex items-center justify-center bg-[#141414]">
-        {/* Full Cinematic Backdrop with CSS Gradient Mask for pure, mathematically smooth fade */}
+      {/* ─── Hero Cinematic Billboard Banner (Full-bleed seamless backdrop) ─── */}
+      <section className="relative w-full min-h-[460px] sm:min-h-[540px] h-[70vh] sm:h-[75vh] max-h-[820px] pt-16 md:pt-[70px] overflow-hidden select-none flex items-end justify-center pb-10 sm:pb-14 bg-[#141414]">
+        {/* Full Cinematic Backdrop with smooth bottom fade keeping artwork crisp */}
         {backdropUrl && (
           <img
             src={backdropUrl}
             alt={title}
             referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none [mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)]"
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -424,10 +429,10 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
         )}
 
         {/* Top Navbar Scrim for readable header */}
-        <div className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-[#141414]/75 via-[#141414]/25 to-transparent pointer-events-none" />
+        <div className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-[#141414]/70 via-[#141414]/20 to-transparent pointer-events-none" />
 
-        {/* Natural atmosphere overlay fading smoothly to bottom */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/20 to-transparent pointer-events-none" />
+        {/* Smooth bottom fade into page background */}
+        <div className="absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-gradient-to-t from-[#141414] via-[#141414]/45 to-transparent pointer-events-none" />
 
         {/* Top-Left Back Arrow Button (Icon only) */}
         <div className="absolute top-20 sm:top-24 left-6 sm:left-10 lg:left-14 z-20">
@@ -441,9 +446,8 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
           </button>
         </div>
 
-        {/* Hero Details Content: Centered Clear Text Logo Art (Medium Size) */}
+        {/* Hero Details Content: Clear Text Logo Art */}
         <div className="relative z-10 w-full max-w-3xl mx-auto px-6 sm:px-10 text-center flex flex-col items-center justify-center">
-          {/* Clear Logo Art (Official TMDB Transparent Title PNG) or Stylized Heading */}
           {logoUrl ? (
             <div className="flex items-center justify-center max-w-[65%] sm:max-w-[45%] md:max-w-[290px]">
               <img
@@ -462,19 +466,36 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
       </section>
 
       {/* ─── Structured Body Content (Seamlessly connected, zero partition lines) ─── */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 pb-20 space-y-12 sm:space-y-16 -mt-6 relative z-10">
-        {/* 1. Story Line Section with Sleek Action Buttons on the Right */}
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 pb-20 space-y-12 sm:space-y-16 pt-2 relative z-10">
+        {/* 1. Story Line Section with Sleek Action Buttons & Airing Timing on the Right */}
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 sm:gap-8 pb-2">
           {/* Left Side: Story Line */}
-          <div className="flex-1 space-y-2.5">
+          <div className="flex-1 min-w-0 space-y-2.5">
             <div className="flex items-center gap-2.5">
               <span className="w-1.5 h-5 bg-[#E50914] rounded-full shrink-0 shadow-[0_0_10px_rgba(229,9,20,0.6)]" />
               <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">Story Line</h3>
               <ChristmasTreeIcon className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-normal max-w-2xl lg:max-w-3xl">
-              {data.overview || 'No description available for this title.'}
-            </p>
+            <div className="max-w-2xl">
+              <p
+                className={`text-xs sm:text-sm text-white/70 leading-relaxed font-normal ${
+                  !isOverviewExpanded && canExpandOverview ? 'line-clamp-2' : ''
+                }`}
+              >
+                {overviewText}
+              </p>
+              {canExpandOverview && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedOverviewKey(isOverviewExpanded ? null : logoKey)
+                  }
+                  className="mt-1 text-xs font-medium text-white/75 hover:text-white transition-colors cursor-pointer"
+                >
+                  {isOverviewExpanded ? 'Show less' : 'See more'}
+                </button>
+              )}
+            </div>
             {(() => {
               const langs: string[] = []
               if (data.spoken_languages && data.spoken_languages.length > 0) {
@@ -509,8 +530,58 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
                 </div>
               )
             })()}
+          </div>
 
-            {/* Subtle anime airing schedule / next episode line (AniList + TMDB fallback) */}
+          {/* Right Side: Action Row + Anime Airing Timing */}
+          <div className="flex flex-col items-start lg:items-end gap-2.5 shrink-0 self-start lg:self-center pt-1 lg:pt-0">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              {/* Play Button */}
+              <Link
+                to={watchUrl}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-white hover:bg-white/90 active:scale-95 text-black font-semibold text-sm tracking-tight transition-all cursor-pointer group select-none"
+              >
+                <Play className="w-4 h-4 fill-black text-black shrink-0" />
+                <span>Play</span>
+              </Link>
+
+              {/* Watch Trailer Button (flat text + Lucide icon, no box) */}
+              {mainTrailer && (
+                <button
+                  type="button"
+                  onClick={() => openTrailer()}
+                  className="inline-flex items-center gap-2 px-2 py-2 text-white/80 hover:text-white font-medium text-xs sm:text-sm transition-colors active:scale-95 cursor-pointer group"
+                >
+                  <Clapperboard className="w-4 h-4 text-white/65 group-hover:text-white transition-colors" />
+                  <span>Trailer</span>
+                </button>
+              )}
+
+              {/* Share Icon (borderless) */}
+              <button
+                type="button"
+                onClick={handleShareClick}
+                className="p-2 text-white/70 hover:text-white transition-colors active:scale-95 cursor-pointer"
+                title="Share"
+                aria-label="Share"
+              >
+                <Share2 className="w-[18px] h-[18px]" />
+              </button>
+
+              {/* Bookmark / Watchlist Icon (borderless) */}
+              <button
+                type="button"
+                onClick={handleWatchlistClick}
+                className="p-2 text-white/70 hover:text-white transition-colors active:scale-95 cursor-pointer"
+                title={inList ? 'In Watchlist' : 'Add to Watchlist'}
+                aria-label="Watchlist"
+              >
+                <Bookmark
+                  className={`w-[18px] h-[18px] transition-colors ${inList ? 'fill-white text-white' : ''}`}
+                />
+              </button>
+            </div>
+
+            {/* Subtle anime airing schedule / next episode timing (AniList + TMDB fallback) */}
             {isAnimeTitle && (() => {
               const nextAni = airingInfo?.nextAiringEpisode
               const nextTmdb = tv?.next_episode_to_air
@@ -544,60 +615,12 @@ export default function MediaDetailView({ mediaType, data, isAnime = false }: Me
 
               if (!scheduleText) return null
               return (
-                <div className="inline-flex items-center gap-1.5 pt-1 text-xs text-white/75">
+                <div className="inline-flex items-center gap-1.5 text-xs text-white/70 lg:text-right">
                   <CalendarClock className="w-3.5 h-3.5 text-white/50 shrink-0" />
                   <span>{scheduleText}</span>
                 </div>
               )
             })()}
-          </div>
-
-          {/* Right Side: Sleek, uniform Action Row (clean Lucide icons, no clunky boxes) */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 shrink-0 self-start lg:self-center pt-1 lg:pt-0">
-            {/* Play Button */}
-            <Link
-              to={watchUrl}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-white hover:bg-white/90 active:scale-95 text-black font-semibold text-sm tracking-tight transition-all cursor-pointer group select-none"
-            >
-              <Play className="w-4 h-4 fill-black text-black shrink-0" />
-              <span>Play</span>
-            </Link>
-
-            {/* Watch Trailer Button (flat text + Lucide icon, no box) */}
-            {mainTrailer && (
-              <button
-                type="button"
-                onClick={() => openTrailer()}
-                className="inline-flex items-center gap-2 px-2 py-2 text-white/80 hover:text-white font-medium text-xs sm:text-sm transition-colors active:scale-95 cursor-pointer group"
-              >
-                <Clapperboard className="w-4 h-4 text-white/65 group-hover:text-white transition-colors" />
-                <span>Trailer</span>
-              </button>
-            )}
-
-            {/* Share Icon (borderless) */}
-            <button
-              type="button"
-              onClick={handleShareClick}
-              className="p-2 text-white/70 hover:text-white transition-colors active:scale-95 cursor-pointer"
-              title="Share"
-              aria-label="Share"
-            >
-              <Share2 className="w-[18px] h-[18px]" />
-            </button>
-
-            {/* Bookmark / Watchlist Icon (borderless) */}
-            <button
-              type="button"
-              onClick={handleWatchlistClick}
-              className="p-2 text-white/70 hover:text-white transition-colors active:scale-95 cursor-pointer"
-              title={inList ? 'In Watchlist' : 'Add to Watchlist'}
-              aria-label="Watchlist"
-            >
-              <Bookmark
-                className={`w-[18px] h-[18px] transition-colors ${inList ? 'fill-white text-white' : ''}`}
-              />
-            </button>
           </div>
         </div>
 
