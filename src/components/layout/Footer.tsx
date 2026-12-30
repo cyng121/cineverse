@@ -2,12 +2,14 @@ import { ExternalLink, Snowflake } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import useChristmasTheme from '@/hooks/useChristmasTheme'
 import DiscordIcon from '@/components/common/DiscordIcon'
+import TelegramIcon from '@/components/common/TelegramIcon'
 import { BarSnowCap } from '@/components/common/SnowDriftCap'
 import NewYearBanner from '@/components/common/NewYearBanner'
 import { BrandLogo } from '@/components/common/BrandLogo'
 
 const CURRENT_YEAR = new Date().getFullYear()
 const DISCORD_INVITE_URL = 'https://discord.gg/AgFTWxj4ds'
+const TELEGRAM_CHANNEL_URL = 'https://t.me/+Akx-ab6v5bE5NDhl'
 const ANIME_SITES = [
   { label: 'AniHosts', url: 'https://anihosts.xyz/' },
   { label: 'AnimeTVPlus', url: 'https://animetvplus.xyz/' },
@@ -22,11 +24,29 @@ export default function Footer() {
         <BarSnowCap className="absolute -top-2 left-0 right-0 h-3 opacity-65" />
       )}
       <div className="max-w-5xl mx-auto space-y-6">
-        {/* Brand Logo */}
-        <div>
+        {/* Brand Logo + Telegram Channel CTA */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Link to="/" className="inline-flex items-center" aria-label="AnixTV Home">
             <BrandLogo size="md" />
           </Link>
+          <a
+            href={TELEGRAM_CHANNEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 rounded-full border border-[#229ED9]/40 bg-[#229ED9]/10 px-4 py-2 transition-all hover:border-[#229ED9]/80 hover:bg-[#229ED9]/20"
+            aria-label="Join AnixTV Updates on Telegram"
+          >
+            <TelegramIcon className="h-9 w-9 shrink-0 transition-transform group-hover:scale-105" />
+            <span className="flex flex-col leading-tight">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-[#7FD3F7]">
+                Telegram Channel
+              </span>
+              <span className="text-sm font-semibold text-white transition-colors group-hover:text-[#DFF5FF]">
+                Join AnixTV Updates
+              </span>
+            </span>
+            <ExternalLink className="ml-1 h-3.5 w-3.5 text-[#7FD3F7] opacity-70 transition-opacity group-hover:opacity-100" />
+          </a>
         </div>
 
         {/* Navigational Links */}
