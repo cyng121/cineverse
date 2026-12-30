@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer'
 import SnowfallCanvas from '@/components/common/SnowfallCanvas'
 import NewYearCanvas from '@/components/common/NewYearCanvas'
 import FloatingSocialButtons from '@/components/common/FloatingSocialButtons'
+import PresenceTracker from '@/components/common/PresenceTracker'
 
 /**
  * Root layout shell shared by all routes.
@@ -55,6 +56,9 @@ export default function RootLayout() {
 
       {/* Mobile/Tablet Bottom Dock */}
       <Dock />
+
+      {/* Invisible anonymous heartbeat for the bot's private live count */}
+      <PresenceTracker />
     </div>
   )
 }
