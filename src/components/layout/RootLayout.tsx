@@ -5,7 +5,7 @@ import Dock from '@/components/navigation/Dock'
 import Footer from '@/components/layout/Footer'
 import SnowfallCanvas from '@/components/common/SnowfallCanvas'
 import NewYearCanvas from '@/components/common/NewYearCanvas'
-import FloatingDiscordButton from '@/components/common/FloatingDiscordButton'
+import FloatingSocialButtons from '@/components/common/FloatingSocialButtons'
 
 /**
  * Root layout shell shared by all routes.
@@ -50,8 +50,8 @@ export default function RootLayout() {
       {/* Footer */}
       <Footer />
 
-      {/* Floating Discord Action Button */}
-      <FloatingDiscordButton />
+      {/* Floating Telegram + Discord Action Buttons */}
+      <FloatingSocialButtons />
 
       {/* Mobile/Tablet Bottom Dock */}
       <Dock />
