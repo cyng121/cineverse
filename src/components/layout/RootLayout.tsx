@@ -4,7 +4,6 @@ import Navbar from '@/components/navigation/Navbar'
 import Dock from '@/components/navigation/Dock'
 import Footer from '@/components/layout/Footer'
 import SnowfallCanvas from '@/components/common/SnowfallCanvas'
-import NewYearCanvas from '@/components/common/NewYearCanvas'
 import FloatingSocialButtons from '@/components/common/FloatingSocialButtons'
 import PresenceTracker from '@/components/common/PresenceTracker'
 
@@ -36,9 +35,8 @@ export default function RootLayout() {
   }, [location, navigate])
   return (
     <div className="min-h-screen bg-[#141414] text-white flex flex-col relative">
-      {/* Ambient Seasonal Layers (Active during Christmas or New Year Mode) */}
+      {/* Ambient Seasonal Layer (Active during Holiday Mode) */}
       <SnowfallCanvas />
-      <NewYearCanvas />
 
       {/* Fixed Top Header Navbar */}
       <Navbar />

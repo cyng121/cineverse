@@ -4,7 +4,7 @@ import useChristmasTheme from '@/hooks/useChristmasTheme'
 import DiscordIcon from '@/components/common/DiscordIcon'
 import TelegramIcon from '@/components/common/TelegramIcon'
 import { BarSnowCap } from '@/components/common/SnowDriftCap'
-import NewYearBanner from '@/components/common/NewYearBanner'
+import PromotionPartnerCard from '@/components/common/PromotionPartnerCard'
 import { BrandLogo } from '@/components/common/BrandLogo'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -78,6 +78,9 @@ export default function Footer() {
           ))}
         </div>
 
+        {/* Promotion Partner */}
+        <PromotionPartnerCard />
+
         {/* About the Site */}
         <div>
           <h3 className="text-white/90 text-sm font-semibold mb-2.5 tracking-wide">
@@ -89,9 +92,6 @@ export default function Footer() {
             comprehensive metadata, ratings, and trailers powered by the TMDB API.
           </p>
         </div>
-
-        {/* New Year 2027 Countdown */}
-        <NewYearBanner />
 
         {/* Clean Disclaimer */}
         <div className="rounded-lg bg-white/[0.02] border border-white/[0.06] p-4">
