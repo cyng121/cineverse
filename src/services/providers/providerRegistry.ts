@@ -22,9 +22,18 @@ export interface StreamProvider {
   buildUrl: (options: ProviderOptions) => string
 }
 
-export type ActiveWatchProviderId = 'vidrift' | 'vidly' | 'zokoanime'
+export type ActiveWatchProviderId =
+  | 'vidrift'
+  | 'vidly'
+  | 'zokoanime'
+  | 'anipm'
+  | 'strm'
+  | 'anisnatch'
 export type ProviderAvailability = 'checking' | 'available' | 'unavailable' | 'unknown'
 export type ZokoTrack = 'sub' | 'hsub' | 'dub'
+export type AniPmTrack = 'sub' | 'dub' | 'vostfr'
+export type StrmTrack = 'sub' | 'ssub' | 'hsub' | 'dub'
+export type AniSnatchTrack = 'sub' | 'dub'
 
 export interface ZokoAnimeUrlOptions {
   source: 'mal' | 'anilist'
@@ -36,11 +45,41 @@ export interface ZokoAnimeUrlOptions {
   autoNext?: boolean
 }
 
+export interface AniPmUrlOptions {
+  source: 'mal' | 'anilist'
+  id: number
+  episode: number
+  track: AniPmTrack
+}
+
+export interface StrmUrlOptions {
+  source: 'mal' | 'anilist'
+  id: number
+  episode: number
+  track: StrmTrack
+  startTime?: number
+}
+
+export interface AniSnatchUrlOptions {
+  source: 'mal' | 'anilist'
+  id: number
+  episode: number
+  track: AniSnatchTrack
+  skipIntro?: boolean
+  skipOutro?: boolean
+}
+
 const PREFERRED_PROVIDER_KEY = 'cineverse_preferred_provider'
 const PROVIDER_EVENT = 'cineverse:provider-changed'
 const ZOKO_TRACK_KEY = 'anixtv_zoko_track'
 const ZOKO_AUTOSKIP_KEY = 'anixtv_zoko_autoskip'
 const ZOKO_AUTONEXT_KEY = 'anixtv_zoko_autonext'
+const ANIPM_TRACK_KEY = 'anixtv_anipm_track'
+const ANIPM_AMBIENT_KEY = 'anixtv_anipm_ambient'
+const STRM_TRACK_KEY = 'anixtv_strm_track'
+const ANISNATCH_TRACK_KEY = 'anixtv_anisnatch_track'
+const ANISNATCH_SKIP_INTRO_KEY = 'anixtv_anisnatch_skip_intro'
+const ANISNATCH_SKIP_OUTRO_KEY = 'anixtv_anisnatch_skip_outro'
 
 export const ACTIVE_WATCH_PROVIDER_IDS: readonly ActiveWatchProviderId[] = [
   'vidrift',
@@ -51,10 +90,16 @@ export const ANIME_WATCH_PROVIDER_IDS: readonly ActiveWatchProviderId[] = [
   'vidrift',
   'vidly',
   'zokoanime',
+  'anipm',
+  'strm',
+  'anisnatch',
 ] as const
 
 const VIDLY_ORIGIN = 'https://vidly.pro'
 export const ZOKOANIME_ORIGIN = 'https://zokoanime.video'
+export const ANIPM_ORIGIN = 'https://ani.pm'
+export const STRM_ORIGIN = 'https://strm.cx'
+export const ANISNATCH_ORIGIN = 'https://anisnatch.to'
 const vidlyAvailabilityCache = new Map<string, 'available' | 'unavailable'>()
 
 function buildVidlyUrl({
@@ -107,6 +152,56 @@ export function buildZokoAnimeUrl({
   return `${ZOKOANIME_ORIGIN}/stream/${source}/${id}/${safeEp}/${track}?${params.toString()}`
 }
 
+/** Build an official AniPM embed URL for a resolved AniList or MAL anime ID. */
+export function buildAniPmUrl({
+  source,
+  id,
+  episode,
+  track,
+}: AniPmUrlOptions): string {
+  const safeEp = Math.max(1, Math.floor(episode || 1))
+  const pathSource = source === 'anilist' ? 'ani' : 'mal'
+  return `${ANIPM_ORIGIN}/embed/${pathSource}/${id}/${safeEp}/${track}`
+}
+
+/** Build an official STRM embed URL for a resolved AniList or MAL anime ID. */
+export function buildStrmUrl({
+  source,
+  id,
+  episode,
+  track,
+  startTime,
+}: StrmUrlOptions): string {
+  const safeEp = Math.max(1, Math.floor(episode || 1))
+  const params = new URLSearchParams({
+    color: 'e50914',
+    autoplay: '1',
+  })
+  if (typeof startTime === 'number' && Number.isFinite(startTime) && startTime > 5) {
+    params.set('start', String(Math.floor(startTime)))
+  }
+  return `${STRM_ORIGIN}/stream/${source}/${id}/${safeEp}/${track}?${params.toString()}`
+}
+
+/** Build an official AniSnatch embed URL for a resolved MAL or AniList anime ID. */
+export function buildAniSnatchUrl({
+  source,
+  id,
+  episode,
+  track,
+  skipIntro = true,
+  skipOutro = true,
+}: AniSnatchUrlOptions): string {
+  const safeEp = Math.max(1, Math.floor(episode || 1))
+  const pathSource = source === 'anilist' ? 'ani' : 'mal'
+  const params = new URLSearchParams({
+    autoplay: '1',
+    skipintro: skipIntro ? '1' : '0',
+    skipoutro: skipOutro ? '1' : '0',
+  })
+  return `${ANISNATCH_ORIGIN}/embed/server-1/${pathSource}/${id}/${safeEp}/${track}?${params.toString()}`
+}
+
 /**
  * Registry of available streaming embed sources ranked by reliability and speed.
  * Configured with auto-play flags and Netflix crimson theme (#E50914).
@@ -138,6 +233,30 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
     tagline: 'Anime Only • Sub / HSub / Dub • Auto-Skip Intro',
     badge: 'HD',
     rank: 3,
+    buildUrl: () => '',
+  },
+  {
+    id: 'anipm',
+    name: 'AniPM',
+    tagline: 'Anime Only • Sub / Dub / VOSTFR • Ambient Mode',
+    badge: 'HD',
+    rank: 4,
+    buildUrl: () => '',
+  },
+  {
+    id: 'strm',
+    name: 'STRM',
+    tagline: 'Anime Only • Sub / SSub / HSub / Dub • Anime4K',
+    badge: 'HD',
+    rank: 5,
+    buildUrl: () => '',
+  },
+  {
+    id: 'anisnatch',
+    name: 'AniSnatch',
+    tagline: 'Anime Only • Sub / Dub • Skip Intro & Outro',
+    badge: 'HD',
+    rank: 6,
     buildUrl: () => '',
   },
   {
@@ -281,6 +400,11 @@ export function isZokoAnimeOrigin(origin: string): boolean {
   return origin === ZOKOANIME_ORIGIN
 }
 
+/** Check whether a postMessage origin belongs to AniPM. */
+export function isAniPmOrigin(origin: string): boolean {
+  return origin === ANIPM_ORIGIN || origin === 'https://anipm.pk'
+}
+
 /** Get the active watch-page servers (adds ZokoAnime for anime titles only). */
 export function getActiveWatchProviders(isAnime = false): StreamProvider[] {
   const ids = isAnime ? ANIME_WATCH_PROVIDER_IDS : ACTIVE_WATCH_PROVIDER_IDS
@@ -402,6 +526,125 @@ export function setPreferredZokoAutoNext(on: boolean): void {
   if (typeof window === 'undefined') return
   try {
     localStorage.setItem(ZOKO_AUTONEXT_KEY, on ? '1' : '0')
+  } catch {
+    // ignore
+  }
+}
+
+export function getPreferredAniPmTrack(): AniPmTrack {
+  if (typeof window === 'undefined') return 'sub'
+  try {
+    const saved = localStorage.getItem(ANIPM_TRACK_KEY)
+    if (saved === 'sub' || saved === 'dub' || saved === 'vostfr') return saved
+  } catch {
+    // ignore
+  }
+  return 'sub'
+}
+
+export function setPreferredAniPmTrack(track: AniPmTrack): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(ANIPM_TRACK_KEY, track)
+  } catch {
+    // ignore
+  }
+}
+
+export function getPreferredAniPmAmbient(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return localStorage.getItem(ANIPM_AMBIENT_KEY) === '1'
+  } catch {
+    // ignore
+  }
+  return false
+}
+
+export function setPreferredAniPmAmbient(on: boolean): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(ANIPM_AMBIENT_KEY, on ? '1' : '0')
+  } catch {
+    // ignore
+  }
+}
+
+export function getPreferredStrmTrack(): StrmTrack {
+  if (typeof window === 'undefined') return 'sub'
+  try {
+    const saved = localStorage.getItem(STRM_TRACK_KEY)
+    if (saved === 'sub' || saved === 'ssub' || saved === 'hsub' || saved === 'dub') {
+      return saved
+    }
+  } catch {
+    // ignore
+  }
+  return 'sub'
+}
+
+export function setPreferredStrmTrack(track: StrmTrack): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(STRM_TRACK_KEY, track)
+  } catch {
+    // ignore
+  }
+}
+
+export function getPreferredAniSnatchTrack(): AniSnatchTrack {
+  if (typeof window === 'undefined') return 'sub'
+  try {
+    const saved = localStorage.getItem(ANISNATCH_TRACK_KEY)
+    if (saved === 'sub' || saved === 'dub') return saved
+  } catch {
+    // ignore
+  }
+  return 'sub'
+}
+
+export function setPreferredAniSnatchTrack(track: AniSnatchTrack): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(ANISNATCH_TRACK_KEY, track)
+  } catch {
+    // ignore
+  }
+}
+
+export function getPreferredAniSnatchSkipIntro(): boolean {
+  if (typeof window === 'undefined') return true
+  try {
+    return localStorage.getItem(ANISNATCH_SKIP_INTRO_KEY) !== '0'
+  } catch {
+    // ignore
+  }
+  return true
+}
+
+export function setPreferredAniSnatchSkipIntro(on: boolean): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(ANISNATCH_SKIP_INTRO_KEY, on ? '1' : '0')
+  } catch {
+    // ignore
+  }
+}
+
+export function getPreferredAniSnatchSkipOutro(): boolean {
+  if (typeof window === 'undefined') return true
+  try {
+    return localStorage.getItem(ANISNATCH_SKIP_OUTRO_KEY) !== '0'
+  } catch {
+    // ignore
+  }
+  return true
+}
+
+export function setPreferredAniSnatchSkipOutro(on: boolean): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(ANISNATCH_SKIP_OUTRO_KEY, on ? '1' : '0')
   } catch {
     // ignore
   }

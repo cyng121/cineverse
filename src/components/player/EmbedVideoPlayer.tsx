@@ -69,7 +69,7 @@ export default function EmbedVideoPlayer({
           src={embedUrl}
           title={title}
           className="w-full h-full border-0 absolute inset-0 bg-black"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen; screen-wake-lock"
           allowFullScreen
           onLoad={() => {
             setLoadedKey(frameKey)

@@ -16,23 +16,44 @@ import {
   subscribeWatchlist,
 } from '@/services/database/watchlistService'
 import {
+  ANIPM_ORIGIN,
+  STRM_ORIGIN,
   ZOKOANIME_ORIGIN,
+  buildAniPmUrl,
+  buildAniSnatchUrl,
+  buildStrmUrl,
   buildZokoAnimeUrl,
   checkVidlyAvailability,
   getActiveWatchProviders,
+  getPreferredAniPmAmbient,
+  getPreferredAniPmTrack,
+  getPreferredAniSnatchSkipIntro,
+  getPreferredAniSnatchSkipOutro,
+  getPreferredAniSnatchTrack,
+  getPreferredStrmTrack,
   getPreferredWatchProvider,
   getPreferredZokoAutoNext,
   getPreferredZokoAutoSkip,
   getPreferredZokoTrack,
   getProviderById,
+  isAniPmOrigin,
   isVidlyOrigin,
   isZokoAnimeOrigin,
+  setPreferredAniPmAmbient,
+  setPreferredAniPmTrack,
+  setPreferredAniSnatchSkipIntro,
+  setPreferredAniSnatchSkipOutro,
+  setPreferredAniSnatchTrack,
   setPreferredProviderId,
+  setPreferredStrmTrack,
   setPreferredZokoAutoNext,
   setPreferredZokoAutoSkip,
   setPreferredZokoTrack,
   type ActiveWatchProviderId,
+  type AniPmTrack,
+  type AniSnatchTrack,
   type ProviderAvailability,
+  type StrmTrack,
   type ZokoTrack,
 } from '@/services/providers/providerRegistry'
 import {
@@ -84,7 +105,7 @@ export default function WatchPage() {
   const [isLoadingSeason, setIsLoadingSeason] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // ─── Multi-Server Provider State (VidRift + Vidly + Anime-only ZokoAnime) ───
+  // ─── Multi-Server Provider State (VidRift + Vidly + Anime-only ZokoAnime / AniPM) ───
   const isAnime = useMemo(
     () => isAnimeMetadata(movie || tvShow),
     [movie, tvShow],
@@ -94,10 +115,17 @@ export default function WatchPage() {
     getPreferredWatchProvider(true),
   )
   const effectiveProvider: ActiveWatchProviderId =
-    activeProvider === 'zokoanime' && !isAnime ? 'vidrift' : activeProvider
+    (activeProvider === 'zokoanime' ||
+      activeProvider === 'anipm' ||
+      activeProvider === 'strm' ||
+      activeProvider === 'anisnatch') &&
+    !isAnime
+      ? 'vidrift'
+      : activeProvider
 
   const playerWrapRef = useRef<HTMLDivElement | null>(null)
   const playerIframeRef = useRef<HTMLIFrameElement | null>(null)
+  const strmPortRef = useRef<MessagePort | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
   const [availabilityEntry, setAvailabilityEntry] = useState<{
     key: string
@@ -115,6 +143,19 @@ export default function WatchPage() {
   const [initialZokoAutoNext] = useState<boolean>(zokoAutoNext)
   const zokoAutoSkipRef = useRef(zokoAutoSkip)
   const zokoAutoNextRef = useRef(zokoAutoNext)
+  const [aniPmTrack, setAniPmTrack] = useState<AniPmTrack>(() => getPreferredAniPmTrack())
+  const [aniPmAmbient, setAniPmAmbient] = useState<boolean>(() => getPreferredAniPmAmbient())
+  const aniPmAmbientRef = useRef(aniPmAmbient)
+  const [strmTrack, setStrmTrack] = useState<StrmTrack>(() => getPreferredStrmTrack())
+  const [aniSnatchTrack, setAniSnatchTrack] = useState<AniSnatchTrack>(() =>
+    getPreferredAniSnatchTrack(),
+  )
+  const [aniSnatchSkipIntro, setAniSnatchSkipIntro] = useState<boolean>(() =>
+    getPreferredAniSnatchSkipIntro(),
+  )
+  const [aniSnatchSkipOutro, setAniSnatchSkipOutro] = useState<boolean>(() =>
+    getPreferredAniSnatchSkipOutro(),
+  )
   const hasRealProgressRef = useRef(false)
   const lastPostMsgSyncRef = useRef(0)
   const [autoFailoverEntry, setAutoFailoverEntry] = useState<{
@@ -129,6 +170,10 @@ export default function WatchPage() {
   useEffect(() => {
     zokoAutoNextRef.current = zokoAutoNext
   }, [zokoAutoNext])
+
+  useEffect(() => {
+    aniPmAmbientRef.current = aniPmAmbient
+  }, [aniPmAmbient])
 
   const currentMediaKey =
     mediaType === 'movie'
@@ -425,8 +470,21 @@ export default function WatchPage() {
       })
       if (!mapping) {
         setActiveProvider((prev) => {
-          if (prev === 'zokoanime') {
-            showToast('Not matched on ZokoAnime — switched to VidRift')
+          if (
+            prev === 'zokoanime' ||
+            prev === 'anipm' ||
+            prev === 'strm' ||
+            prev === 'anisnatch'
+          ) {
+            const label =
+              prev === 'anipm'
+                ? 'AniPM'
+                : prev === 'strm'
+                  ? 'STRM'
+                  : prev === 'anisnatch'
+                    ? 'AniSnatch'
+                    : 'ZokoAnime'
+            showToast(`Not matched on ${label} — switched to VidRift`)
             return 'vidrift'
           }
           return prev
@@ -442,6 +500,22 @@ export default function WatchPage() {
       { channel: 'zokoanime', ...msg },
       ZOKOANIME_ORIGIN,
     )
+  }, [])
+
+  const sendAniPmAmbient = useCallback((on: boolean) => {
+    playerIframeRef.current?.contentWindow?.postMessage(
+      { type: 'setAmbient', ambient: on },
+      ANIPM_ORIGIN,
+    )
+  }, [])
+
+  const sendStrmCommand = useCallback((command: string, payload?: Record<string, unknown>) => {
+    strmPortRef.current?.postMessage({
+      protocol: 'strmcx/v1',
+      type: 'command',
+      command,
+      payload,
+    })
   }, [])
 
   const tellZokoFullscreen = useCallback(() => {
@@ -584,7 +658,7 @@ export default function WatchPage() {
     }
   }, [mediaId, mediaType, currentSeason, currentEpisode, movie, tvShow])
 
-  // ─── Active Embed URL (VidRift, Vidly, or Anime-only ZokoAnime) ───
+  // ─── Active Embed URL (VidRift, Vidly, or Anime-only ZokoAnime / AniPM) ───
   const embedUrl = useMemo(() => {
     if (isNaN(mediaId)) return ''
     if (effectiveProvider === 'zokoanime') {
@@ -597,6 +671,51 @@ export default function WatchPage() {
         startTime: resumeStartTime,
         autoSkip: initialZokoAutoSkip,
         autoNext: initialZokoAutoNext,
+      })
+    }
+
+    if (effectiveProvider === 'anipm') {
+      if (!zokoMapping) return ''
+      const source: 'anilist' | 'mal' = zokoMapping.anilistId
+        ? 'anilist'
+        : zokoMapping.source
+      const id = zokoMapping.anilistId ?? zokoMapping.id
+      return buildAniPmUrl({
+        source,
+        id,
+        episode: mediaType === 'movie' ? 1 : currentEpisode,
+        track: aniPmTrack,
+      })
+    }
+
+    if (effectiveProvider === 'strm') {
+      if (!zokoMapping) return ''
+      const source: 'anilist' | 'mal' = zokoMapping.anilistId
+        ? 'anilist'
+        : zokoMapping.source
+      const id = zokoMapping.anilistId ?? zokoMapping.id
+      return buildStrmUrl({
+        source,
+        id,
+        episode: mediaType === 'movie' ? 1 : currentEpisode,
+        track: strmTrack,
+        startTime: resumeStartTime,
+      })
+    }
+
+    if (effectiveProvider === 'anisnatch') {
+      if (!zokoMapping) return ''
+      const source: 'anilist' | 'mal' = zokoMapping.malId
+        ? 'mal'
+        : zokoMapping.source
+      const id = zokoMapping.malId ?? zokoMapping.id
+      return buildAniSnatchUrl({
+        source,
+        id,
+        episode: mediaType === 'movie' ? 1 : currentEpisode,
+        track: aniSnatchTrack,
+        skipIntro: aniSnatchSkipIntro,
+        skipOutro: aniSnatchSkipOutro,
       })
     }
 
@@ -621,13 +740,26 @@ export default function WatchPage() {
     zokoTrack,
     initialZokoAutoSkip,
     initialZokoAutoNext,
+    aniPmTrack,
+    strmTrack,
+    aniSnatchTrack,
+    aniSnatchSkipIntro,
+    aniSnatchSkipOutro,
   ])
 
   const handleSelectProvider = useCallback(
     (providerId: ActiveWatchProviderId) => {
       if (providerId === effectiveProvider) return
       if (providerId === 'vidly' && vidlyAvailability === 'unavailable') return
-      if (providerId === 'zokoanime' && zokoStatus === 'unavailable') return
+      if (
+        (providerId === 'zokoanime' ||
+          providerId === 'anipm' ||
+          providerId === 'strm' ||
+          providerId === 'anisnatch') &&
+        zokoStatus === 'unavailable'
+      ) {
+        return
+      }
 
       hasRealProgressRef.current = false
       lastPostMsgSyncRef.current = 0
@@ -669,6 +801,63 @@ export default function WatchPage() {
     })
   }, [sendZokoMessage])
 
+  const handleSelectAniPmTrack = useCallback(
+    (track: AniPmTrack) => {
+      if (track === aniPmTrack) return
+      setAniPmTrack(track)
+      setPreferredAniPmTrack(track)
+      showToast(`AniPM: ${track === 'vostfr' ? 'VOSTFR' : track === 'dub' ? 'Dub' : 'Sub'}`)
+    },
+    [aniPmTrack, showToast],
+  )
+
+  const handleToggleAniPmAmbient = useCallback(() => {
+    setAniPmAmbient((prev) => {
+      const next = !prev
+      setPreferredAniPmAmbient(next)
+      sendAniPmAmbient(next)
+      return next
+    })
+  }, [sendAniPmAmbient])
+
+  const handleSelectStrmTrack = useCallback(
+    (track: StrmTrack) => {
+      if (track === strmTrack) return
+      setStrmTrack(track)
+      setPreferredStrmTrack(track)
+      const label =
+        track === 'ssub' ? 'Soft-Sub' : track === 'hsub' ? 'Hard-Sub' : track === 'dub' ? 'Dub' : 'Sub'
+      showToast(`STRM: ${label}`)
+    },
+    [strmTrack, showToast],
+  )
+
+  const handleSelectAniSnatchTrack = useCallback(
+    (track: AniSnatchTrack) => {
+      if (track === aniSnatchTrack) return
+      setAniSnatchTrack(track)
+      setPreferredAniSnatchTrack(track)
+      showToast(`AniSnatch: ${track === 'dub' ? 'Dub' : 'Sub'}`)
+    },
+    [aniSnatchTrack, showToast],
+  )
+
+  const handleToggleAniSnatchSkipIntro = useCallback(() => {
+    setAniSnatchSkipIntro((prev) => {
+      const next = !prev
+      setPreferredAniSnatchSkipIntro(next)
+      return next
+    })
+  }, [])
+
+  const handleToggleAniSnatchSkipOutro = useCallback(() => {
+    setAniSnatchSkipOutro((prev) => {
+      const next = !prev
+      setPreferredAniSnatchSkipOutro(next)
+      return next
+    })
+  }, [])
+
   const handleReloadPlayer = useCallback(() => {
     setReloadKey((k) => k + 1)
   }, [])
@@ -679,7 +868,7 @@ export default function WatchPage() {
     if (prevFailed.includes(effectiveProvider)) return
 
     const candidateOrder: ActiveWatchProviderId[] = isAnime
-      ? ['vidrift', 'vidly', 'zokoanime']
+      ? ['vidrift', 'vidly', 'zokoanime', 'anipm', 'strm', 'anisnatch']
       : ['vidrift', 'vidly']
 
     const currentIdx = candidateOrder.indexOf(effectiveProvider)
@@ -692,7 +881,15 @@ export default function WatchPage() {
       rotated.find((id) => {
         if (prevFailed.includes(id)) return false
         if (id === 'vidly' && vidlyAvailability === 'unavailable') return false
-        if (id === 'zokoanime' && zokoStatus !== 'ready') return false
+        if (
+          (id === 'zokoanime' ||
+            id === 'anipm' ||
+            id === 'strm' ||
+            id === 'anisnatch') &&
+          zokoStatus !== 'ready'
+        ) {
+          return false
+        }
         return true
       }) || null
 
@@ -883,6 +1080,240 @@ export default function WatchPage() {
     showToast,
   ])
 
+  // ─── AniPM postMessage Events (ambient sync + playback progress) ───
+  useEffect(() => {
+    if (effectiveProvider !== 'anipm' || isNaN(mediaId)) return
+
+    const syncProgress = (progress: number, duration: number, force = false) => {
+      if (!Number.isFinite(progress) || progress < 0) return
+      if (!Number.isFinite(duration) || duration <= 0) return
+
+      hasRealProgressRef.current = true
+      const now = Date.now()
+      if (!force && now - lastPostMsgSyncRef.current < 10000) return
+      lastPostMsgSyncRef.current = now
+
+      updateWatchProgress(mediaId, mediaType, {
+        season: mediaType === 'tv' ? currentSeason : undefined,
+        episode: mediaType === 'tv' ? currentEpisode : undefined,
+        progress: Math.floor(progress),
+        duration: Math.floor(duration),
+        title: movie?.title || tvShow?.name,
+        poster_path: movie?.poster_path || tvShow?.poster_path,
+        backdrop_path: movie?.backdrop_path || tvShow?.backdrop_path,
+        vote_average: movie?.vote_average || tvShow?.vote_average,
+      })
+    }
+
+    const handleMessage = (event: MessageEvent) => {
+      if (!isAniPmOrigin(event.origin)) return
+      const raw = event.data as Record<string, unknown> | null
+      if (!raw || typeof raw !== 'object') return
+
+      const eventType =
+        typeof raw.type === 'string'
+          ? raw.type
+          : typeof raw.event === 'string'
+            ? raw.event
+            : ''
+      const data =
+        raw.data && typeof raw.data === 'object'
+          ? (raw.data as Record<string, unknown>)
+          : raw
+
+      switch (eventType) {
+        case 'ready':
+        case 'loaded':
+          if (aniPmAmbientRef.current) {
+            sendAniPmAmbient(true)
+          }
+          break
+        case 'ambientchange':
+          if (typeof data.ambient === 'boolean') {
+            setAniPmAmbient(data.ambient)
+            setPreferredAniPmAmbient(data.ambient)
+          }
+          break
+        case 'play':
+        case 'playing':
+        case 'pause':
+        case 'seeked': {
+          const pos =
+            typeof data.currentTime === 'number'
+              ? data.currentTime
+              : typeof data.time === 'number'
+                ? data.time
+                : typeof data.position === 'number'
+                  ? data.position
+                  : NaN
+          const dur =
+            typeof data.duration === 'number' ? data.duration : NaN
+          if (Number.isFinite(pos) && Number.isFinite(dur) && dur > 0) {
+            syncProgress(pos, dur, eventType === 'pause' || eventType === 'seeked')
+          }
+          break
+        }
+      }
+    }
+
+    window.addEventListener('message', handleMessage)
+    return () => window.removeEventListener('message', handleMessage)
+  }, [
+    effectiveProvider,
+    mediaId,
+    mediaType,
+    currentSeason,
+    currentEpisode,
+    movie,
+    tvShow,
+    sendAniPmAmbient,
+  ])
+
+  // ─── STRM MessageChannel (strmcx/v1) Lifecycle, Fullscreen & F shortcut ───
+  const connectStrmChannel = useCallback(() => {
+    const frame = playerIframeRef.current
+    if (!frame?.contentWindow) return
+
+    strmPortRef.current?.close()
+    const protocol = 'strmcx/v1'
+    const channel = new MessageChannel()
+    strmPortRef.current = channel.port1
+
+    channel.port1.onmessage = ({ data }: MessageEvent) => {
+      if (!data || data.protocol !== protocol || data.type !== 'event') return
+      const payload = (data.payload || {}) as Record<string, unknown>
+
+      switch (data.event) {
+        case 'strmcx-fullscreen-request': {
+          const target = playerWrapRef.current || frame
+          if (document.fullscreenElement === target && document.exitFullscreen) {
+            void document.exitFullscreen().catch(() => {})
+          } else if (target.requestFullscreen) {
+            void target.requestFullscreen().catch(() => {})
+          }
+          break
+        }
+        case 'strmcx-keydown':
+          if (typeof payload.id === 'number') {
+            sendStrmCommand('resolve-keydown', { id: payload.id, consumed: false })
+          }
+          break
+        case 'strmcx-time-update':
+        case 'strmcx-state-change': {
+          const pos =
+            typeof payload.currentTime === 'number'
+              ? payload.currentTime
+              : typeof payload.time === 'number'
+                ? payload.time
+                : typeof payload.position === 'number'
+                  ? payload.position
+                  : NaN
+          const dur = typeof payload.duration === 'number' ? payload.duration : NaN
+          if (Number.isFinite(pos) && Number.isFinite(dur) && dur > 0) {
+            hasRealProgressRef.current = true
+            const now = Date.now()
+            const force =
+              data.event === 'strmcx-state-change' && payload.paused === true
+            if (force || now - lastPostMsgSyncRef.current >= 10000) {
+              lastPostMsgSyncRef.current = now
+              updateWatchProgress(mediaId, mediaType, {
+                season: mediaType === 'tv' ? currentSeason : undefined,
+                episode: mediaType === 'tv' ? currentEpisode : undefined,
+                progress: Math.floor(pos),
+                duration: Math.floor(dur),
+                title: movie?.title || tvShow?.name,
+                poster_path: movie?.poster_path || tvShow?.poster_path,
+                backdrop_path: movie?.backdrop_path || tvShow?.backdrop_path,
+                vote_average: movie?.vote_average || tvShow?.vote_average,
+              })
+            }
+          }
+          break
+        }
+        case 'strmcx-ended': {
+          if (mediaType !== 'tv' || !tvShow) break
+          const currentEps = seasonDetails?.episodes || []
+          const nextEp = currentEps.find((e) => e.episode_number === currentEpisode + 1)
+          if (nextEp) {
+            showToast(`Playing Episode ${nextEp.episode_number}`)
+            handleSelectEpisode(currentSeason, nextEp.episode_number)
+          } else {
+            const nextSeason = tvShow.seasons
+              ?.filter((s) => s.season_number > currentSeason && s.episode_count > 0)
+              .sort((a, b) => a.season_number - b.season_number)[0]
+            if (nextSeason) {
+              showToast(`Starting Season ${nextSeason.season_number}, Episode 1`)
+              handleSelectEpisode(nextSeason.season_number, 1)
+            }
+          }
+          break
+        }
+      }
+    }
+
+    frame.contentWindow.postMessage({ protocol, type: 'connect' }, STRM_ORIGIN, [
+      channel.port2,
+    ])
+  }, [
+    sendStrmCommand,
+    mediaId,
+    mediaType,
+    currentSeason,
+    currentEpisode,
+    movie,
+    tvShow,
+    seasonDetails,
+    handleSelectEpisode,
+    showToast,
+  ])
+
+  useEffect(() => {
+    if (effectiveProvider !== 'strm') {
+      strmPortRef.current?.close()
+      strmPortRef.current = null
+      return
+    }
+
+    const handleFullscreenChange = () => {
+      const target = playerWrapRef.current || playerIframeRef.current
+      sendStrmCommand('set-external-fullscreen', {
+        active: Boolean(target && document.fullscreenElement === target),
+      })
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.key.toLowerCase() !== 'f' ||
+        event.repeat ||
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      ) {
+        return
+      }
+      const el = event.target as HTMLElement | null
+      if (el?.closest?.('input, textarea, select, [contenteditable]')) return
+      event.preventDefault()
+      const target = playerWrapRef.current || playerIframeRef.current
+      if (!target) return
+      if (document.fullscreenElement === target && document.exitFullscreen) {
+        void document.exitFullscreen().catch(() => {})
+      } else if (target.requestFullscreen) {
+        void target.requestFullscreen().catch(() => {})
+      }
+    }
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange)
+      document.removeEventListener('keydown', handleKeyDown)
+      strmPortRef.current?.close()
+      strmPortRef.current = null
+    }
+  }, [effectiveProvider, sendStrmCommand])
+
   const episodes = seasonDetails?.episodes || []
 
   // Recommendations / Similar
@@ -1044,10 +1475,16 @@ export default function WatchPage() {
               onIframeLoad={() => {
                 if (effectiveProvider === 'zokoanime') {
                   tellZokoFullscreen()
+                } else if (effectiveProvider === 'strm') {
+                  connectStrmChannel()
                 }
               }}
               emptyMessage={
-                effectiveProvider === 'zokoanime' && zokoStatus === 'resolving'
+                (effectiveProvider === 'zokoanime' ||
+                  effectiveProvider === 'anipm' ||
+                  effectiveProvider === 'strm' ||
+                  effectiveProvider === 'anisnatch') &&
+                zokoStatus === 'resolving'
                   ? 'Matching anime on AniList / MyAnimeList...'
                   : 'Loading player...'
               }
@@ -1062,10 +1499,22 @@ export default function WatchPage() {
               zokoTrack={zokoTrack}
               zokoAutoSkip={zokoAutoSkip}
               zokoAutoNext={zokoAutoNext}
+              aniPmTrack={aniPmTrack}
+              aniPmAmbient={aniPmAmbient}
+              strmTrack={strmTrack}
+              aniSnatchTrack={aniSnatchTrack}
+              aniSnatchSkipIntro={aniSnatchSkipIntro}
+              aniSnatchSkipOutro={aniSnatchSkipOutro}
               onSelectProvider={handleSelectProvider}
               onSelectZokoTrack={handleSelectZokoTrack}
               onToggleZokoAutoSkip={handleToggleZokoAutoSkip}
               onToggleZokoAutoNext={handleToggleZokoAutoNext}
+              onSelectAniPmTrack={handleSelectAniPmTrack}
+              onToggleAniPmAmbient={handleToggleAniPmAmbient}
+              onSelectStrmTrack={handleSelectStrmTrack}
+              onSelectAniSnatchTrack={handleSelectAniSnatchTrack}
+              onToggleAniSnatchSkipIntro={handleToggleAniSnatchSkipIntro}
+              onToggleAniSnatchSkipOutro={handleToggleAniSnatchSkipOutro}
               onReload={handleReloadPlayer}
             />
 
